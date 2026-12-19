@@ -5,3 +5,7 @@ dist/
 !.env.example
 .dev.vars
 .dev.vars.*
+
+.wrangler/
+node_modules/
+!.dev.vars.example
