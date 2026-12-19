@@ -1,0 +1,6 @@
+{
+  "enabledByDefault": false,
+  "model": "gpt-5",
+  "requestsPerHour": 12,
+  "maxOutputTokens": 900
+}

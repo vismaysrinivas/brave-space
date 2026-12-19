@@ -1,0 +1,871 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Brave Space</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff5f5;color:#192c39;font:16px/1.55 system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e0a94f;outline-offset:3px}header{background:#fff;border-bottom:1px solid #d7e4e6;padding:14px max(20px,calc((100% - 1020px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{white-space:nowrap;font-weight:850;font-size:1.22rem;display:flex;align-items:center;gap:10px}.mark{background:#10645b;border-radius:11px;color:white;padding:5px 10px}nav{display:flex;gap:5px;flex-wrap:wrap}nav button{border:0;border-radius:10px;background:transparent;color:#34505b;padding:9px 14px}nav button[aria-pressed=true]{background:#e0f0ec;color:#07554b;font-weight:750}main{max-width:1060px;margin:auto;padding:26px 20px 40px}.notice{border:1px solid #d3e2df;background:#fff;border-radius:12px;padding:11px 15px;margin-bottom:15px;color:#38535a}.tag{display:inline-block;font-size:.71rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 7px;background:#d9eee7;color:#12564b;margin-right:5px}.hero{background:linear-gradient(117deg,#112e3d,#15594f);color:#fff;border-radius:22px;padding:clamp(22px,5vw,49px);margin-bottom:17px}h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:clamp(2rem,5.5vw,3.65rem);line-height:1.06;letter-spacing:-.04em;max-width:16ch;margin:9px 0 13px}.hero p{max-width:57ch;color:#e5f1ef}.kicker{font-weight:800;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:#b0e5d3}.primary,.secondary{border:0;border-radius:10px;padding:10px 16px;font-weight:750}.primary{background:#10645b;color:#fff}.hero .primary{background:#dbf9ee;color:#123d35;margin-top:8px}.secondary{background:#eef5f4;color:#12554c}.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}.card{background:#fff;border:1px solid #d7e4e6;border-radius:16px;padding:20px}.help{background:#fff8e8;border-color:#e7d7ad}.help p,.muted{color:#465c62}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}label{display:block;font-weight:700;color:#294551}input,select{width:100%;min-width:0;background:white;border:1px solid #95aeb2;border-radius:9px;padding:9px;color:#182f3b;margin-top:4px}small{display:block;color:#4a626a}#receipt:not(:empty){padding:11px;background:#e4f3ea;border-radius:9px;margin-top:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}.metric strong{display:block;font-size:1.9rem;line-height:1.1;color:#155a50}.panel{margin-top:14px}.entry{padding:12px 0;border-top:1px solid #dce8e8}.entry p{margin:3px 0}.entry button{margin-top:4px}.entry details{margin:5px 0;color:#2b5158}.entry summary{cursor:pointer;font-weight:700}.badge{font-size:.74rem;font-weight:800;padding:3px 7px;border-radius:8px;color:#684410;background:#faeac5}.ok{color:#1a5847;background:#dcefe7}.review-choice{margin-bottom:14px}.choices{margin:0 0 14px;min-width:0;padding:8px 0;border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choices legend{font-weight:750;color:#294551}.choices label{position:relative}.choices input{position:absolute;opacity:0;width:1px;height:1px}.choices span{display:block;padding:9px 12px;border:1px solid #95aeb2;border-radius:9px;cursor:pointer;background:#fff}.choices input:checked+span{background:#d9eee7;border-color:#10645b;color:#07554b}.choices input:focus-visible+span{outline:3px solid #e0a94f;outline-offset:2px}.report-table{width:100%;border-collapse:collapse;margin:12px 0}.report-table td,.report-table th{text-align:left;padding:8px;border-bottom:1px solid #d7e4e6}.report-table td:last-child,.report-table th:last-child{text-align:right}.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:15px 0}.chart{background:#f3f8f7;border:1px solid #d1e2de;border-radius:12px;padding:14px}.chart h3{font-size:1rem}.bar-row{display:grid;grid-template-columns:minmax(106px,1fr) minmax(52px,1.1fr) 30px;align-items:center;gap:8px;margin:8px 0;font-size:.88rem}.bar-track{height:13px;background:#dce9e7;border-radius:8px;overflow:hidden}.bar-fill{display:block;height:100%;background:#1b7568;border-radius:8px}.chart-trend .bar-fill{background:#375a7f}.bar-value{text-align:right;font-variant-numeric:tabular-nums;font-weight:750}.heat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,418px),1fr));gap:12px;margin-top:14px}.heat-card{min-width:0;background:#f5f8f8;border:1px solid #d7e4e6;border-radius:12px;padding:10px}.heat-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--heat-dot);margin-right:7px}.mapScroll{overflow-x:auto;padding:10px 3px}.tileMap{display:grid;grid-template-columns:repeat(11,minmax(33px,1fr));grid-template-rows:repeat(8,minmax(36px,auto));gap:4px;min-width:403px}.tileMap button{border:1px solid #91a9af;border-radius:7px;background:#edf3f5;color:#233a43;padding:1px;font-size:.76rem;font-weight:850;line-height:1.15;min-height:36px}.tileMap button[data-bin="1"]{background:var(--heat-1)}.tileMap button[data-bin="2"]{background:var(--heat-2)}.tileMap button[data-bin="3"]{background:var(--heat-3);color:#fff}.tileMap button[data-bin="4"]{background:var(--heat-4);color:#fff}.tileMap button[aria-pressed="true"]{outline:3px solid #a96310;outline-offset:1px;z-index:1}.map-value{font-size:.63rem;color:inherit}.districtList{list-style:none;margin:8px 0;padding:0}.districtList li{padding:8px 0;border-bottom:1px solid #d7e4e6}.districtList small{font-size:.82rem}.geo-map{width:100%;height:auto;display:block;background:#f8fbfc;border-radius:9px}.geo-map path{cursor:pointer;stroke:#566c75;stroke-width:.7;vector-effect:non-scaling-stroke}.geo-map path[data-empty="true"]{stroke-dasharray:2 1}.geo-map path:hover,.geo-map path:focus-visible,.geo-map path[aria-pressed=true]{stroke:#ad5b08;stroke-width:2.4;outline:none}.geo-map text{pointer-events:none;fill:#233a43;font-size:13px;font-weight:800}.county-map{max-width:720px}footer{padding-top:17px;color:#4a626a;font-size:.88rem}[hidden]{display:none!important}@media(max-width:680px){header{padding:9px 12px;flex-wrap:wrap}nav button{padding:7px 10px}main{padding:14px 12px 32px}.grid{grid-template-columns:1fr}.card{padding:15px}.metric{padding:11px}.fields{gap:9px}.hero{margin-bottom:12px}}
+
+#report .classic-concerns{border:0;padding:0;margin:1rem 0 .4rem;min-inline-size:0}
+#report .classic-concerns legend{font-size:1.15rem;font-weight:850;color:#14213b;margin-bottom:.65rem}
+.classic-concerns .groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;justify-items:center}
+#report .classic-concerns .choice{--pop:#ff4238;--edge:#9d181b;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;margin:0;width:100%;max-width:9.2rem;min-width:0;aspect-ratio:1;border-radius:50%;border:2px solid var(--edge);box-shadow:0 4px 0 var(--edge);background:var(--pop);color:#14213b;font-weight:850;text-align:center;line-height:1.13;padding:.4rem;cursor:pointer;font-size:clamp(.79rem,1.6vw,1.08rem)}
+#report .classic-concerns .choice.saw{--pop:#ff861c;--edge:#a64109}
+#report .classic-concerns .choice.substance{--pop:#62f535;--edge:#287d12}
+#report .classic-concerns .choice.cleanup{--pop:#f2ff32;--edge:#777d0a}
+.classic-concerns .choice input{position:absolute;opacity:0;width:1px;height:1px;padding:0;margin:0}
+.classic-concerns .choice-icon{display:grid;place-items:center;width:1.95rem;height:1.95rem;flex-shrink:0;border-radius:50%;background:#ffffffa0}
+.classic-concerns .choice-icon svg{width:1.18rem;height:1.18rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#report .classic-concerns .choice:has(input:checked){border-color:#172f54;box-shadow:inset 0 0 0 3px white,0 0 0 2px #172f54,0 4px 0 #172f54}
+#report .classic-concerns .choice:has(input:focus-visible){outline:3px solid #813c16;outline-offset:5px}
+#substanceDetail[hidden]{display:none!important}
+@media(max-width:760px){.classic-concerns .groups{grid-template-columns:repeat(2,minmax(0,1fr))}#report .classic-concerns .choice{max-width:8rem;font-size:.96rem}}
+
+body:has(#studentView:not([hidden])){background:#eff3fb;color:#142b4b}
+.simple-report{color:#142b4b}
+.simple-report .report-hero{position:relative;isolation:isolate;overflow:hidden;background:#172e51;color:#fff;border-radius:1.25rem;padding:clamp(1.3rem,4vw,2.25rem);margin:1rem 0}
+.simple-report .report-hero svg{position:absolute;right:0;bottom:0;height:auto;width:min(37%,240px);z-index:-1}
+.simple-report .report-hero h1{margin:.45rem 0;font-weight:900;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05}
+.simple-report .report-hero p{margin:.35rem 0 0;font-size:1rem}
+
+.simple-report .report-card{background:white;border:1px solid #d3dff0;border-radius:1.25rem;box-shadow:0 5px 20px #172e510d;padding:clamp(1rem,3vw,1.6rem)}
+.simple-report .report-campus,.simple-report .report-submit{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.simple-report .report-secondary{background:#fff;color:#224368;border:1px solid #9db0cc;border-radius:.65rem;min-height:2.75rem;padding:.5rem .75rem;font-weight:800}
+.simple-report .report-submit{align-items:end;margin:1.05rem 0 .6rem}
+.simple-report .report-submit label{flex:1;min-width:12rem;margin:0;font-weight:800}
+.simple-report .report-submit button{background:#126253;color:white;min-height:2.75rem;font-weight:800}
+.simple-report .report-geo{margin-top:.85rem}.simple-report .report-location-check{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;margin:0;font-weight:800}.report-location-check input{width:1.2rem;height:1.2rem;accent-color:#126253;margin:0}
+.simple-report .report-geo p{margin:.25rem 0 0;color:#425875}
+.simple-report #classicGeoStatus:empty{display:none}
+.simple-report .report-foot{margin:.9rem 0;color:#425875}
+.simple-report details{margin-top:.65rem}
+.simple-report summary{cursor:pointer;font-weight:750;color:#314b70}
+.simple-report [hidden]{display:none!important}
+@media(max-width:530px){.simple-report .report-hero svg{opacity:.27}.simple-report .report-submit button{width:100%}}
+
+body{background:#eff3fb;color:#142b4b}
+header{background:#fff;border-color:#d3dff0}
+header .mark{background:#172e51;color:#d1f3e9}
+header nav button{background:#fff;color:#224368;border-color:#adbed6}
+header nav button[aria-pressed=true]{background:#d1f3e9;color:#17483e;border-color:#80b4a7;font-weight:850}
+main .card{border-color:#d3dff0;border-radius:1.15rem;box-shadow:0 5px 20px #172e510d}
+main .secondary{border-color:#9db0cc;color:#224368;background:white}
+main .primary{background:#126253;color:#fff}
+main .themed-hero{position:relative;isolation:isolate;overflow:hidden;background:#172e51;color:#fff;border-radius:1.25rem;border:0;min-height:0;padding:clamp(1.3rem,4vw,2.25rem);margin:1rem 0}
+main .themed-hero .themed-copy{max-width:72%}
+main .themed-hero>svg{position:absolute;right:0;bottom:0;height:auto;width:min(34%,240px);z-index:-1}
+main .themed-hero .kicker{display:inline-block;color:#17483e;background:#d1f3e9;border-radius:2rem;padding:.24rem .65rem;font-size:.875rem;font-weight:800;text-transform:none;letter-spacing:normal}
+main .themed-hero h1{color:white;margin:.45rem 0;font-weight:900;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.08}
+main .themed-hero p{color:#edf3ff;margin:.35rem 0 0;font-size:1rem}
+@media(max-width:600px){main .themed-hero .themed-copy{max-width:100%}main .themed-hero>svg{opacity:.24}}
+.brand-copy{display:grid;gap:.15rem;line-height:1.15}.brand-copy small{color:#3f5672;font-size:.875rem;font-weight:650;font-style:italic}
+.monthly-heat{padding:clamp(.85rem,3vw,1.55rem);background:#f4f8fd;border:1px solid #d3dff0;border-radius:1rem;margin:1rem 0}
+.monthly-heat h2{color:#172e51;margin:0 0 .25rem}.monthly-controls{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.monthly-geo-map{display:block;width:100%;max-width:790px;margin:.5rem auto;max-height:none}
+.monthly-heat-legend,.monthly-legend-item{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .75rem}
+.monthly-legend-item i{display:inline-block;width:1.1rem;height:1.1rem;border:1px solid #6a7b90;border-radius:.2rem}
+.monthly-heat-detail{color:#172e51;font-weight:750;margin:.65rem 0 0}
+.monthly-trends{margin:.7rem 0}.monthly-trends summary{cursor:pointer;font-weight:750;color:#224368}
+@media(max-width:480px){.monthly-controls{grid-template-columns:1fr}.monthly-heat-legend{font-size:.9rem}}
+
+.simple-report .report-submit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.85rem}
+.simple-report .place-picker{border:0;margin:0;padding:0;min-width:0}
+.simple-report .place-picker legend{font-weight:850;padding:0;margin-bottom:.45rem}
+.simple-report .place-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+.simple-report .place-picker .place-tile{display:flex;align-items:center;gap:.45rem;min-width:0;min-height:2.75rem;border:1px solid #9db0cc;background:#f4f8fd;border-radius:.7rem;padding:.45rem .6rem;font-weight:680;line-height:1.25;cursor:pointer;color:#224368}
+.simple-report .place-tile input{width:1rem;height:1rem;flex:none;margin:0;accent-color:#126253}
+.simple-report .place-tile:has(input:checked){background:#d1f3e9;border-color:#126253;box-shadow:inset 0 0 0 1px #126253;color:#17483e}
+.simple-report .place-tile:has(input:focus-visible){outline:2px solid #813c16;outline-offset:2px}
+.simple-report #morePlaces .place-grid{margin-top:.45rem}
+@media(max-width:600px){.simple-report .report-submit{grid-template-columns:1fr}}
+
+.simple-report .place-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.simple-report .place-picker .place-tile{min-height:3.6rem;position:relative;display:flex;gap:.52rem;padding:.46rem .58rem;border:1px solid #c4d4e9;border-radius:.78rem;background:#f7faff}
+.simple-report .place-picker .place-tile:has(input:checked){border-color:#126253;background:#e0f7ef}
+.simple-report .place-tile input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.place-icon{display:grid;place-items:center;width:1.95rem;height:1.95rem;flex:0 0 1.95rem;border-radius:.6rem;background:var(--tile-icon,#dce9ff);color:#1b3759}
+.place-icon svg{width:1.21rem;height:1.21rem;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.place-name{min-width:0;font-size:.95rem;line-height:1.15;overflow-wrap:anywhere}
+@media(max-width:750px){.simple-report .place-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.simple-report .report-submit{grid-template-columns:minmax(0,1fr);justify-items:start}
+.simple-report .report-submit .place-picker{width:100%}
+.simple-report .place-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.simple-report .report-submit>button{justify-self:end}
+@media(max-width:900px){.simple-report .place-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.simple-report .place-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Raised choice controls; layout and radio semantics are unchanged. */
+#report .classic-concerns .groups{padding-bottom:.65rem}
+#report .classic-concerns .choice{
+ background:linear-gradient(158deg,#ffffff40,transparent 55%),var(--pop);
+ box-shadow:inset 0 3px 0 #ffffff65,0 7px 0 var(--edge),0 10px 12px #14213b30;
+ transition:transform .12s ease,box-shadow .12s ease;
+}
+#report .classic-concerns .choice:active{transform:translateY(5px);box-shadow:inset 0 2px 0 #ffffff60,0 2px 0 var(--edge)}
+#report .classic-concerns .choice:has(input:checked){transform:translateY(4px);box-shadow:inset 0 0 0 3px white,0 0 0 2px #172f54,0 3px 0 #172f54}
+#report .classic-concerns .choice:has(input:checked) .choice-icon{outline:2px solid #172f54}
+@media(prefers-reduced-motion:reduce){#report .classic-concerns .choice{transition:none;transform:none!important}}
+#staffView .follow-summary{margin:.75rem 0;padding:.8rem 1rem;border-radius:.75rem;background:#e0f7ef;color:#17483e}
+#staffView .follow-queue{display:grid;gap:.6rem}
+#staffView .follow-row{padding:.85rem;border:1px solid #c4d4e9;border-radius:.75rem;background:#f7faff}
+#staffView .follow-row p{margin:.25rem 0}
+#staffView .follow-row .actions{margin-top:.55rem}
+#staffView .follow-row .badge{margin-bottom:.3rem}
+#staffView .follow-row .due{background:#fff0cf;color:#633710}
+#campusResults:not(:empty){max-height:min(44vh,24rem);overflow:auto;overscroll-behavior:contain;border:1px solid #c4d4e9;border-radius:.75rem;padding:.45rem}.campus-option{display:block;width:100%;text-align:left;margin:.2rem 0;border-radius:.45rem}
+</style>
+<header><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><path d="M4 5h20v14H12l-6 4v-4H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h10m-10 4h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div class="brand-copy">Brave Space<small>Safe space to speak up</small></div></div><nav aria-label="Demo views"><button id="studentTab" aria-pressed="true">Student</button><button id="staffTab" aria-pressed="false">Staff demo</button><button id="boardTab" aria-pressed="false">Board demo</button><button id="monthlyTab" aria-pressed="false">Monthly reports</button><button id="policyTab" aria-pressed="false">Policy changes</button><button id="usTab" aria-pressed="false">U.S. Admin</button><button id="emailTab" aria-pressed="false">Email outbox</button><button id="specialTab" aria-pressed="false">Special Education</button></nav></header>
+<main>
+<section id="studentView" class="simple-report"><div class="report-hero"><div><h1>Brave Space</h1><p>Safe space to speak up</p></div><svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true"><circle cx="151" cy="64" r="60" fill="#24486d"/><path d="M28 72q0-13 13-13h50q12 0 12 12v27q0 12-12 12H65l-19 11v-11h-5q-13 0-13-13z" fill="#6ca9be"/><path d="M81 21q0-14 14-14h91q15 0 15 15v44q0 15-15 15h-12v17l-27-17H96q-15 0-15-15z" fill="#d1f3e9"/><path d="M142 31c-8-11-22-3-18 7 3 9 18 19 18 19s15-10 18-19c4-10-10-18-18-7z" fill="#d15573"/><path d="M47 81h35M47 93h23" stroke="#172e51" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="87" r="5" fill="#ffc653"/><circle cx="70" cy="33" r="4" fill="#ffc653"/></svg></div>
+<div class="report-card" id="formCard"><form id="report"><div class="report-campus" id="reportCampus"><strong id="simpleCampusName">No school selected</strong><button type="button" class="report-secondary" id="simpleSchool" aria-expanded="false" aria-controls="simpleSchoolPicker">Choose school</button><span aria-hidden="true">or</span><label class="report-location-check"><input id="classicGeo" type="checkbox" aria-describedby="classicGeoHelp"> Use my location</label></div>
+<details id="campusNickname" hidden><summary>Set a nickname on this device</summary><div class="fields"><label>Nickname<input id="campusAlias" maxlength="60" placeholder="Any name you choose"></label><button type="button" id="saveCampusAlias" class="secondary">Save nickname</button></div><p class="muted">Leave blank to use the school’s directory name. Only this browser sees your nickname.</p></details><div id="simpleSchoolPicker" class="card panel" hidden>
+<div class="fields">
+<label>State or territory<select id="campusState"><option value="">Choose a state</option></select></label>
+<label>County (optional)<select id="campusCounty" disabled><option value="">All counties</option></select></label>
+<label>School name<input id="campusQuery" type="search" placeholder="Search public and private schools" maxlength="100" disabled></label>
+</div><input type="hidden" id="school">
+<p id="campusStatus" class="muted" role="status">Choose a state to search for a school.</p>
+<div id="campusResults" aria-label="Matching schools"></div><p><a id="campusXml" hidden>Download this state’s school directory (XML)</a></p>
+<details id="addCampus" hidden><summary>School missing? Add it</summary>
+<p class="muted">Enter the public school name and city only. Added schools are visible to everyone with access to Brave Space.</p>
+<div class="fields"><label>School name<input id="customCampusName" maxlength="100"></label><label>City<input id="customCampusCity" maxlength="64"></label><label>School type<select id="customCampusType"><option>Public</option><option>Private</option></select></label></div>
+<button class="secondary" type="button" id="saveCampus">Add school</button></details>
+</div>
+<fieldset class="classic-concerns"><legend>Pick a concern</legend><div class="groups"><label class="choice self"><input type="radio" name="kind" value="I was bullied" required><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 10h10M7 14h6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-5 3V5Z"/></svg></span><span>I got bullied</span></label><label class="choice saw"><input type="radio" name="kind" value="I saw bullying"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg></span><span>I saw bullying</span></label><label class="choice substance"><input type="radio" name="kind" value="I saw drugs or vaping"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 2.6 20h18.8L12 3Z M12 9v4m0 3v1"/></svg></span><span>I saw drugs or vaping</span></label><label class="choice cleanup"><input type="radio" name="kind" value="A restroom needs cleaning"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 3h7v8H4z M11 11h10c0 4-2 7-6 8v2H8l1-5-4-5 M6 6h2"/></svg></span><span>I saw a dirty restroom</span></label></div></fieldset>
+<div class="report-geo"><a id="classicGeoTab" href="./" target="_blank" rel="noopener noreferrer" hidden>Open in a new tab</a><p id="classicGeoStatus" role="status"></p><p id="classicGeoHelp">Choose a school or use your nearby city instead. The city is saved only in this browser with your practice report. GPS coordinates are never saved or sent.</p></div>
+<div class="report-submit"><fieldset class="place-picker"><legend>Where was it?</legend><div class="place-grid"><label class="place-tile"><input type="radio" name="incidentPlace" value="Playground" required><span class="place-icon" style="--tile-icon:#d5efe8" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 21h20M4 20l4-15h6l3 15M7 9h8m-9 4h10m-11 4h12M14 7h3l5 10"/></svg></span><span class="place-name">Playground</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Restroom"><span class="place-icon" style="--tile-icon:#dce9ff" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 3h7v8H4z M11 11h10c0 4-2 7-6 8v2H8l1-5-4-5 M6 6h2"/></svg></span><span class="place-name">Restroom</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Hallway"><span class="place-icon" style="--tile-icon:#e9e1ff" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 3h18v18H3zM10 3v18m7-18v18M7 11h1m5 0h2m4 0h1"/></svg></span><span class="place-name">Hallway</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Classroom"><span class="place-icon" style="--tile-icon:#fce9cb" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 4h18v11H3z M8 20l4-5 4 5M7 8h10m-10 4h6"/></svg></span><span class="place-name">Classroom</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Cafeteria"><span class="place-icon" style="--tile-icon:#fae2e8" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 3v6q0 3 3 3t3-3V3M8 3v18M18 3c-2 2-3 5-3 9h4m0-9v18"/></svg></span><span class="place-name">Cafeteria</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Bus area"><span class="place-icon" style="--tile-icon:#d8eff3" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 7q0-3 3-3h10q3 0 3 3v11H4zm0 5h16m-4 3h1M7 15h1M6 18v3m12-3v3M9 4v8m6-8v8"/></svg></span><span class="place-name">Bus area</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Other school area"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 22s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span><span class="place-name">Other school area</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="On a school bus"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 7q0-3 3-3h10q3 0 3 3v11H4zm0 5h16m-4 3h1M7 15h1M6 18v3m12-3v3M9 4v8m6-8v8"/></svg></span><span class="place-name">On a school bus</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Walking to or from school"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M14 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM14 6l-4 4H6m6-3 3 6h5m-9-2-2 5-5 5m8-8 4 4v4"/></svg></span><span class="place-name">Walking to or from school</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Field trip or off-campus event"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 22s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span><span class="place-name">Field trip or off-campus event</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Off-campus after-school program"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 22s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span><span class="place-name">Off-campus after-school program</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Online or in a group chat"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 5h18v12H9l-6 4zM7 9h10m-10 4h7"/></svg></span><span class="place-name">Online or in a group chat</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Other off-campus location"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 22s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span><span class="place-name">Other off-campus location</span></label></div></fieldset><button class="primary" type="submit">Save report</button></div>
+<details id="simpleExtras"><summary>More details (optional)</summary><div class="fields"><label>Date<input id="day" type="date" required></label><label>Time<input id="time" type="time" required></label></div><label class="review-choice">Who should review this?<select id="reviewer" required><option value="">Choose a role</option><option>Principal</option><option>Teacher</option><option>Counselor</option><option>Yard-duty staff</option><option>Facilities staff</option><option>FUSD Board (pattern summary)</option><option>Not sure</option></select><small>Board view shows totals only, not individual reports.</small></label></details>
+<div id="receipt" role="status"></div></form></div>
+<p class="report-foot">Saving a report doesn’t notify your school. For a real concern, tell a trusted adult.</p></section>
+<section id="staffView" hidden><div class="hero themed-hero"><div class="themed-copy"><div class="kicker">Staff demo</div><h1>See where support is needed.</h1><p>This inbox shows what a staff alert could look like. A flag is a lead for staff to review, not proof that bullying happened or that anyone is responsible.</p></div><svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true"><circle cx="151" cy="64" r="60" fill="#24486d"/><path d="M28 72q0-13 13-13h50q12 0 12 12v27q0 12-12 12H65l-19 11v-11h-5q-13 0-13-13z" fill="#6ca9be"/><path d="M81 21q0-14 14-14h91q15 0 15 15v44q0 15-15 15h-12v17l-27-17H96q-15 0-15-15z" fill="#d1f3e9"/><path d="M142 31c-8-11-22-3-18 7 3 9 18 19 18 19s15-10 18-19c4-10-10-18-18-7z" fill="#d15573"/><path d="M47 81h35M47 93h23" stroke="#172e51" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="87" r="5" fill="#ffc653"/><circle cx="70" cy="33" r="4" fill="#ffc653"/></svg></div>
+<div class="card panel"><label>View reports for<select id="staffSchool"></select></label></div><div class="metrics panel"><div class="card metric"><strong id="nReports">0</strong>Reports</div><div class="card metric"><strong id="nPatterns">0</strong>Patterns flagged</div><div class="card metric"><strong id="nOpen">0</strong>New reports</div></div>
+<div class="grid"><section class="card"><h2>Pattern alerts</h2><p class="muted">Flags 3 or more reports for the same concern, school, location, and clock hour in the last 14 calendar days, including today.</p><label>Preview recipient<select id="role"><option>Principal</option><option>Teacher</option><option>Yard-duty staff</option><option>Facilities staff</option></select></label><div id="alerts" class="panel" aria-live="polite"></div></section>
+<aside class="card"><h2>Try it out</h2><p class="muted">Use fictional scenarios when testing. Save reports for the same school, place, concern and hour to test pattern alerts.</p><button class="secondary" id="reset">Reset demo data</button></aside></div>
+<section class="card panel" aria-labelledby="followTitle"><h2 id="followTitle">Staff follow-up queue</h2>
+<p class="muted">Review each report, record when action is taken, and verify the outcome before closing it. Assignments and reminders are shown here only. Nothing is sent.</p>
+<div class="follow-summary"><strong id="followRate"></strong><p class="muted" id="followScope"></p></div>
+<label>Show reports<select id="followFilter"><option value="all">All reports</option><option value="attention">Need attention</option><option value="resolved">Verified resolved</option></select></label>
+<p id="followNotice" role="status"></p><div id="recent" class="follow-queue"></div></section></section>
+<section id="boardView" hidden><div class="hero themed-hero"><div class="themed-copy"><div class="kicker">FUSD Board demo</div><h1>District patterns at a glance.</h1><p>Totals from fictional practice reports entered for real school choices. Individual reports, exact times, and locations are not shown here.</p></div><svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true"><circle cx="151" cy="64" r="60" fill="#24486d"/><path d="M28 72q0-13 13-13h50q12 0 12 12v27q0 12-12 12H65l-19 11v-11h-5q-13 0-13-13z" fill="#6ca9be"/><path d="M81 21q0-14 14-14h91q15 0 15 15v44q0 15-15 15h-12v17l-27-17H96q-15 0-15-15z" fill="#d1f3e9"/><path d="M142 31c-8-11-22-3-18 7 3 9 18 19 18 19s15-10 18-19c4-10-10-18-18-7z" fill="#d15573"/><path d="M47 81h35M47 93h23" stroke="#172e51" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="87" r="5" fill="#ffc653"/><circle cx="70" cy="33" r="4" fill="#ffc653"/></svg></div><section class="card"><h2>Patterns by concern</h2><p class="muted">Shows the last 14 days. Each campus must first meet the pattern rule on its own. The fictional Demo School is excluded.</p><div id="boardPatterns" aria-live="polite"></div><button type="button" class="secondary" id="policyFromBoard">Explore state policies and trends</button></section></section>
+<section id="monthlyView" hidden><div class="hero themed-hero"><div class="themed-copy"><div class="kicker">FUSD Student Support Services · demo</div><h1>Monthly school report</h1><p>Pick a school and calendar month to generate a report from the practice entries in this browser. Nothing is sent automatically.</p></div><svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true"><circle cx="151" cy="64" r="60" fill="#24486d"/><path d="M28 72q0-13 13-13h50q12 0 12 12v27q0 12-12 12H65l-19 11v-11h-5q-13 0-13-13z" fill="#6ca9be"/><path d="M81 21q0-14 14-14h91q15 0 15 15v44q0 15-15 15h-12v17l-27-17H96q-15 0-15-15z" fill="#d1f3e9"/><path d="M142 31c-8-11-22-3-18 7 3 9 18 19 18 19s15-10 18-19c4-10-10-18-18-7z" fill="#d15573"/><path d="M47 81h35M47 93h23" stroke="#172e51" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="87" r="5" fill="#ffc653"/><circle cx="70" cy="33" r="4" fill="#ffc653"/></svg></div>
+<section class="card"><div class="fields"><label>School<select id="monthlySchool"></select></label><label>Month<input type="month" id="reportMonth" required></label></div><section class="monthly-heat" aria-labelledby="monthlyHeatTitle"><h2 id="monthlyHeatTitle">U.S. heat map</h2><p class="muted"><strong>Simulated examples, not real incidents.</strong> This map is separate from the selected school’s practice reports.</p><div class="monthly-controls"><label>Concern<select id="monthlyHeatMetric"><option>Bullying</option><option>Vaping</option><option>Drugs</option><option>Restroom cleanliness</option><option>Drugs or vaping</option></select></label><label>State or territory<select id="monthlyHeatArea"><option value="">Choose an area</option></select></label></div><div id="monthlyHeatMap"></div><div id="monthlyHeatLegend" class="monthly-heat-legend"></div><p id="monthlyHeatDetail" class="monthly-heat-detail" role="status"></p><button type="button" class="secondary" id="policyFromMonthly">Explore state policies and trends</button></section><div id="monthlyReport" aria-live="polite"></div><div class="actions"><button id="downloadMonthly" class="primary">Download summary CSV</button><button id="previewMonthly" class="secondary">Preview email route</button></div></section></section>
+<section id="policyView" hidden>
+<div class="hero themed-hero"><div class="themed-copy"><div class="kicker">Public sources</div><h1>Policy changes</h1><p>Explore what governments and districts have documented, next to a separate map of report counts.</p></div></div>
+<section class="card panel" aria-labelledby="helperTitle"><h2 id="helperTitle">Policy explainer</h2>
+<p class="muted">Get a plain-language explanation or compare two states using public sources. Student reports are never used.</p>
+<div class="fields"><label>State or territory<select id="helperArea"></select></label><label>Compare with<select id="helperCompareArea"></select></label>
+<label>Question<select id="helperFocus"><option value="changes">What changed?</option><option value="handling">How are concerns handled?</option><option value="prevention">What prevention and support measures are listed?</option></select></label></div>
+<label class="report-location-check"><input type="checkbox" id="helperAI"> Use on-device AI if it’s ready in Chrome</label>
+<div class="actions"><button type="button" class="primary" id="helperExplain">Explain a policy</button><button type="button" class="secondary" id="helperCompare">Compare two states</button><button type="button" class="secondary" id="helperGpt" hidden>Compare with GPT</button></div>
+<p id="helperStatus" role="status"></p><div id="helperAnswer"></div></section><section class="card panel"><h2>U.S. report heat map</h2><div class="fields"><label>State or territory<select id="policyArea"></select></label><label>Month<input id="policyMonth" type="month"></label><label>Data source<select id="policyMode"><option value="sample">Simulated examples</option><option value="local">Reports saved on this device</option></select></label><label>Concern<select id="policyMetric"><option value="all">All concerns</option></select></label></div>
+<p id="policySummary" role="status"></p><div id="policyMap"></div><p class="monthly-heat-legend" aria-label="Map legend"><span class="monthly-legend-item"><i style="background:#8cd5a6"></i>Zero reports in selected data</span><span class="monthly-legend-item"><i style="background:#eef1f2"></i>No data</span><span class="monthly-legend-item"><i style="background:#a22a3d"></i>More reports</span></p>
+<p class="muted">These counts are simulated or limited to this device, not statewide school statistics.</p>
+<div id="policyTrend"></div></section><section class="card panel" id="policyInfo" aria-live="polite"></section>
+</section><section id="usView" hidden><div class="hero themed-hero"><div class="themed-copy"><div class="kicker">U.S. administration · demo</div><h1>See the nationwide picture.</h1><p>Compare practice report totals by state or territory. This view shows practice data, not live school reports.</p></div><svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true"><circle cx="151" cy="64" r="60" fill="#24486d"/><path d="M28 72q0-13 13-13h50q12 0 12 12v27q0 12-12 12H65l-19 11v-11h-5q-13 0-13-13z" fill="#6ca9be"/><path d="M81 21q0-14 14-14h91q15 0 15 15v44q0 15-15 15h-12v17l-27-17H96q-15 0-15-15z" fill="#d1f3e9"/><path d="M142 31c-8-11-22-3-18 7 3 9 18 19 18 19s15-10 18-19c4-10-10-18-18-7z" fill="#d15573"/><path d="M47 81h35M47 93h23" stroke="#172e51" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="87" r="5" fill="#ffc653"/><circle cx="70" cy="33" r="4" fill="#ffc653"/></svg></div><section class="card"><div class="fields"><label>Area<select id="usArea"></select></label><label>Data to display<select id="usSource"><option value="sample">Simulated U.S. examples</option><option value="local">Practice reports in this browser</option></select></label><label>Month<input type="month" id="usMonth" required></label></div><div id="usReport" aria-live="polite"></div></section>
+<section class="card panel"><h2>U.S. heat maps</h2><p class="muted">Each concern has its own map and dot color. Darker areas show more practice reports, not higher risk. Select a state or territory to open its county map and filter the directory.</p><div id="usMaps" class="heat-grid"></div><p class="muted">Gray with dashed outlines means no data. A light solid area can have data with zero reports for that concern. Map boundaries: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2025.html" target="_blank" rel="noopener">U.S. Census Bureau, 2025</a>.</p></section>
+<section class="card panel" id="countyPanel"><h2>County drill-down</h2><p class="muted">Select a state on any heat map or in the Area picker. Then choose a county or county equivalent. This view uses the selected report month and data source.</p><div id="countyControls" hidden><div class="fields"><label>County<select id="countyChoice"></select></label><label>Map concern<select id="countyMetric"><option>Bullying</option><option>Vaping</option><option>Drugs</option><option>Restroom cleanliness</option><option>Drugs or vaping</option></select></label></div></div><div id="countyMap"></div><div id="countyDetail" aria-live="polite"></div></section>
+<section class="card panel"><h2>School directory</h2><p class="muted">Search public districts and agencies or individual private schools. A listing does not mean the school uses Brave Space.</p><div class="fields"><label>Directory<select id="directoryKind"><option value="public">Public districts and agencies</option><option value="private">Private schools</option></select></label><label>Name or NCES ID<input id="districtQuery" type="search" placeholder="Search the directory"></label></div><p id="districtStatus" class="muted" role="status"></p><ul id="districtResults" class="districtList"></ul><button type="button" id="districtMore" class="secondary" hidden>Show more results</button><small>Sources: <a href="https://nces.ed.gov/ccd/pau_rev.asp" target="_blank" rel="noopener">NCES public directory, 2024–25</a> and <a href="https://nces.ed.gov/surveys/pss/pssdata.asp" target="_blank" rel="noopener">NCES Private School Universe Survey, 2023–24</a>.</small></section></section>
+<section id="emailView" hidden><div class="hero themed-hero"><div class="themed-copy"><div class="kicker">Delivery preview · sending is off</div><h1>See where email would go.</h1><p>Brave Space has no connected email account, sending service, or delivery schedule. Saved previews stay in this browser and are never sent.</p></div><svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true"><circle cx="151" cy="64" r="60" fill="#24486d"/><path d="M28 72q0-13 13-13h50q12 0 12 12v27q0 12-12 12H65l-19 11v-11h-5q-13 0-13-13z" fill="#6ca9be"/><path d="M81 21q0-14 14-14h91q15 0 15 15v44q0 15-15 15h-12v17l-27-17H96q-15 0-15-15z" fill="#d1f3e9"/><path d="M142 31c-8-11-22-3-18 7 3 9 18 19 18 19s15-10 18-19c4-10-10-18-18-7z" fill="#d15573"/><path d="M47 81h35M47 93h23" stroke="#172e51" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="87" r="5" fill="#ffc653"/><circle cx="70" cy="33" r="4" fill="#ffc653"/></svg></div>
+<div class="grid"><section class="card"><h2>District route</h2><label>School district<select id="emailDistrict"></select></label><div id="emailRoute" class="panel" aria-live="polite"></div><button id="saveEmailPreview" class="secondary">Save unsent preview</button><p id="previewSaved" role="status"></p></section>
+<aside class="card"><h2>Coverage</h2><p>Only contacts published by a district are listed. A published address does not authorize report delivery. For other districts, find the district in U.S. Admin and choose <strong>Check email route</strong>.</p></aside></div>
+<section class="card panel"><h2>Preview history</h2><p class="muted">Only previews appear here. There are no outgoing or scheduled emails.</p><div id="emailHistory"></div></section></section>
+<section id="specialView" hidden><div class="hero themed-hero"><div class="themed-copy"><div class="kicker">School directory</div><h1>Special education schools</h1><p>Find specialized public and private schools, including schools for Deaf and Hard of Hearing and Blind and Low Vision students.</p></div><svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true"><circle cx="151" cy="64" r="60" fill="#24486d"/><path d="M28 72q0-13 13-13h50q12 0 12 12v27q0 12-12 12H65l-19 11v-11h-5q-13 0-13-13z" fill="#6ca9be"/><path d="M81 21q0-14 14-14h91q15 0 15 15v44q0 15-15 15h-12v17l-27-17H96q-15 0-15-15z" fill="#d1f3e9"/><path d="M142 31c-8-11-22-3-18 7 3 9 18 19 18 19s15-10 18-19c4-10-10-18-18-7z" fill="#d15573"/><path d="M47 81h35M47 93h23" stroke="#172e51" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="87" r="5" fill="#ffc653"/><circle cx="70" cy="33" r="4" fill="#ffc653"/></svg></div>
+<section class="card"><div class="fields"><label>State or territory<select id="specialArea"></select></label><label>School sector<select id="specialSector"><option value="">Public and private</option><option>Public</option><option>Private</option></select></label><label>Focus<select id="specialFocus"></select></label><label>Name, city or NCES ID<input type="search" id="specialQuery" placeholder="Try California School for the Deaf"></label></div>
+<p id="specialStatus" class="muted" role="status"></p><div id="specialResults"></div><button type="button" id="specialMore" class="secondary" hidden>Show more schools</button>
+<p class="muted panel">This is a directory of schools the federal files classify as specialized. It doesn’t list every general school that provides disability services or IEP support. Focus labels are based on what the published school name states; check with the school for specific services.</p>
+<small>Sources: <a href="https://nces.ed.gov/ccd/psu_rev.asp" target="_blank" rel="noopener">NCES public schools, 2024–25</a> and <a href="https://nces.ed.gov/surveys/pss/pssdata.asp" target="_blank" rel="noopener">NCES private schools, 2023–24</a>.</small></section></section>
+<footer>Demo records stay in this browser when storage is available. The staff view is a preview, not a secure login. No messages, accounts, or GPS tracking. <a href="https://sd.cde.ca.gov/SchoolDirectory/results?districts=19&amp;items=100&amp;order=-11&amp;status=1" target="_blank" rel="noopener">School directory</a>.</footer></main>
+<script>
+const $=id=>document.getElementById(id), key='school-signal-demo-v1';
+const demo='Demo School', schools={
+'Elementary schools':['Ardenwood Elementary','Joseph Azevada Elementary','John Blacow Elementary','Brier Elementary','Lila Bringhurst Elementary','Brookvale Elementary','Cabrillo Elementary','Joshua Chadbourne Elementary','J. Haley Durham Elementary','Forest Park Elementary','Glenmoor Elementary','John Gomes Elementary','Harvey Green Elementary','E. M. Grimmer Elementary','O. N. Hirsch Elementary','James Leitch Elementary','Tom Maloney Elementary','John G. Mattos Elementary','Steven Millard Elementary','Mission San Jose Elementary','Mission Valley Elementary','Niles Elementary','Oliveira Elementary','Parkmont Elementary','Patterson Elementary','Vallejo Mill Elementary','Warm Springs Elementary','Warwick Elementary','Fred E. Weibel Elementary'],
+'Middle schools':['Centerville Middle School','William Hopkins Middle School','John M. Horner Middle School','Thornton Middle School','G. M. Walters Middle School'],
+'High schools':['American High School','Irvington High School','John F. Kennedy High School','Mission San Jose High School','Robertson High School (Continuation)','Washington High School'],
+'Other public schools and programs':['Circle of Independent Learning','Glankler Early Learning Center','Vista Alternative','Fremont Adult and Continuing Education','Young Adult Program']};
+const fusdSchools=new Set(Object.values(schools).flat());
+const allowedSchools=new Set(fusdSchools);
+function campusFor(key){return db.campuses?.[key]||null}
+function campusLabel(key){const r=campusFor(key);return r?r.name+' · '+r.city+', '+r.state:key}
+function isFusd(key){return fusdSchools.has(key)||campusFor(key)?.district==='0614400'}
+
+function schoolOf(r){return r.school||demo}
+function fillSchools(id){const el=$(id);const option=(p,name,label=name)=>{const o=add(p,'option',label);o.value=name};el.replaceChildren();option(el,'','Choose a school');if(id==='staffSchool')option(el,'Location only');for(const key of Object.keys(db.campuses||{}))if(!fusdSchools.has(key)&&key!==demo)option(el,key,campusLabel(key));for(const [label,names] of Object.entries(schools)){const g=add(el,'optgroup','');g.label=label;for(const name of names)option(g,name)}}
+
+function dateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function daysAgo(n){const d=new Date();d.setDate(d.getDate()-n);return dateKey(d)}
+function seed(){return {rows:[],seen:{},campuses:{}}}
+let db=seed();try{const o=JSON.parse(localStorage.getItem(key));if(o&&Array.isArray(o.rows)&&o.seen)db={...seed(),...o}}catch{}
+for(const id of Object.keys(db.campuses||{}))if(id!==demo)allowedSchools.add(id);
+function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{return false}}
+function category(kind){return ({'I saw drugs':'Drugs','I saw vaping':'Vaping','I saw drugs or vaping':'Drugs or vaping','A restroom needs cleaning':'Restroom cleanliness'})[kind]||'Bullying'}
+function group(rows,today,cutoff){const out=new Map();for(const r of rows){if(r.day<cutoff||r.day>today)continue;const hour=Number(r.time.slice(0,2)),type=category(r.kind),school=schoolOf(r),id=(school===demo?'':school+'|'+(r.city||'')+'|')+r.place+'|'+hour+(type==='Bullying'?'':'|'+type);
+if(!out.has(id))out.set(id,{id,place:r.place,hour,type,school,rows:[]});out.get(id).rows.push(r)}
+return [...out.values()].filter(g=>g.rows.length>=3).sort((a,b)=>b.rows.length-a.rows.length||a.place.localeCompare(b.place)||a.hour-b.hour)}
+function clock(h,m){return (h%12||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'AM':'PM')}
+function add(parent,tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;parent.append(e);return e}
+function sig(rows){return rows.map(r=>[r.day,r.time,r.kind].join('|')).sort().join(';')}
+const followLabels={new:'New',reviewed:'Reviewed',acted:'Action taken',resolved:'Verified resolved'};
+const followMoves={new:['reviewed','Mark reviewed'],reviewed:['acted','Record action taken'],acted:['resolved','Verify and close'],resolved:['reviewed','Reopen for follow-up']};
+function followStatus(r){return Object.hasOwn(followLabels,r.follow?.state)?r.follow.state:'new'}
+function followRole(r){
+ if(schoolOf(r)==='Location only')return 'Needs school assignment';
+ const c=category(r.kind);
+ return c==='Bullying'?'Student support team':c==='Restroom cleanliness'?'Facilities team':'School administrator';
+}
+function followDay(n,days){
+ const d=new Date(n);
+ while(days>0){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)days--}
+ return dateKey(d);
+}
+function followDue(r,now){
+ const state=followStatus(r), fallback=Date.parse(r.day+'T'+r.time);
+ const started=r.receivedAt||fallback;
+ if(state==='resolved')return null;
+ const base=state==='new'?started:r.follow?.updatedAt||started;
+ if(!Number.isFinite(base))return null;
+ return {overdue:dateKey(new Date(now))>followDay(base,state==='new'?1:2),
+   backup:state==='new'&&dateKey(new Date(now))>followDay(base,2),
+   label:state==='new'?'Review':state==='reviewed'?'Check for action':'Verify outcome'};
+}
+function followTally(rows){
+ const eligible=rows.filter(r=>!r.sample);
+ const count=eligible.filter(r=>followStatus(r)==='resolved').length;
+ return {count,total:eligible.length,pct:eligible.length?Math.round(100*count/eligible.length):null};
+}
+function followRank(r,now){
+ const state=followStatus(r),due=followDue(r,now);
+ if(due?.backup)return 0;
+ if(due?.overdue)return 1;
+ if(state==='new'&&category(r.kind)!=='Restroom cleanliness')return 2;
+ return ({new:3,reviewed:4,acted:5,resolved:6})[state];
+}
+function paintFollow(rows,recent){
+ const t=followTally(rows),now=Date.now(),filter=$('followFilter').value;
+ $('followRate').textContent=t.pct===null?'No saved practice reports to measure yet':t.count+' of '+t.total+' verified resolved ('+t.pct+'%)';
+ $('followScope').textContent='Practice reports for this selection only; built-in examples excluded. 40% is a pilot goal, not a real-world result.';
+ const all=[...rows].filter(r=>filter==='resolved'?followStatus(r)==='resolved':filter==='attention'?followRank(r,now)<=2||followStatus(r)==='new':true)
+  .sort((a,b)=>followRank(a,now)-followRank(b,now)||(a.day+a.time).localeCompare(b.day+b.time));
+ if(!all.length)add(recent,'p','No reports match this view.','muted');
+ for(const r of all){
+  const state=followStatus(r),due=followDue(r,now);
+  const line=add(recent,'article','','follow-row');
+  add(line,'span',followLabels[state],state==='resolved'?'badge ok':'badge');
+  if(due?.overdue)add(line,'span',due.backup?'Backup reviewer needed':due.label+' overdue','badge due');
+  add(line,'p',(r.city?r.city+' · ':'')+r.place+' · '+r.kind);
+  add(line,'small',r.day+' · '+clock(Number(r.time.slice(0,2)),Number(r.time.slice(3)))+(r.sample?' · Sample':' · Practice'));
+  add(line,'p','Suggested reviewer: '+followRole(r));
+  if(r.reviewer&&r.reviewer!=='Not sure')add(line,'small','Requested reviewer: '+r.reviewer);
+  const [next,label]=followMoves[state],actions=add(line,'div','','actions');
+  if(state==='acted')add(line,'p',category(r.kind)==='Restroom cleanliness'?'Close only after checking that the restroom is clean.':'Close only after checking that the concern no longer needs action.','muted');
+  const btn=add(actions,'button',label,'secondary');
+  btn.onclick=()=>{
+   r.follow={state:next,updatedAt:Date.now()};
+   const persisted=save();paint();
+   $('followNotice').textContent=followLabels[next]+(persisted?'. Saved in this browser.':'. Saved for this session only.');
+   const target=recent.querySelector('[data-follow-index="'+db.rows.indexOf(r)+'"]');
+   (target||$('followFilter')).focus();
+  };
+  btn.dataset.followIndex=String(db.rows.indexOf(r));
+ }
+}
+function paint(){const rows=db.rows.filter(r=>schoolOf(r)===$('staffSchool').value),gs=group(rows,daysAgo(0),daysAgo(13)), alerts=$('alerts'),recent=$('recent');alerts.replaceChildren();recent.replaceChildren();
+$('nReports').textContent=rows.length;$('nPatterns').textContent=gs.length;$('nOpen').textContent=rows.filter(r=>followStatus(r)==='new').length;
+if(!gs.length)add(alerts,'p','No pattern alerts yet.','muted');
+for(const g of gs){const box=add(alerts,'div','','entry'),signature=sig(g.rows),seen=db.seen[g.id]===signature;add(box,'span',seen?'Reviewed':'New alert',seen?'badge ok':'badge');
+add(box,'h3',g.type+' · '+g.place+' · '+clock(g.hour,0)+' to '+clock(g.hour,59));
+const days=new Set(g.rows.map(r=>r.day)).size;add(box,'p',g.rows.length+' reports on '+days+' '+(days===1?'day':'days')+'.');
+const details=add(box,'details','');add(details,'summary','Preview alert for '+$('role').value);add(details,'p','Practice alert only. '+(g.type==='Restroom cleanliness'?'Please check whether cleaning is needed at ':'Please review the '+g.type.toLowerCase()+' reports and check in with students at ')+campusLabel(g.school)+' · '+g.place+' around '+clock(g.hour,0)+'. No one has been contacted.');
+if(!seen){const btn=add(box,'button','Mark reviewed','secondary');btn.onclick=()=>{db.seen[g.id]=signature;save();paint();($('role')).focus()}}}
+paintFollow(rows,recent);
+}
+function paintBoard(){const panel=$('boardPatterns');panel.replaceChildren();const sums=new Map();
+for(const g of group(db.rows.filter(r=>isFusd(schoolOf(r))),daysAgo(0),daysAgo(13))){
+ const n=sums.get(g.type)||{patterns:0,reports:0,schools:new Set()};n.patterns++;n.reports+=g.rows.length;n.schools.add(g.school);sums.set(g.type,n)}
+if(!sums.size)add(panel,'p','No district patterns in the demo yet.','muted');
+for(const [type,n] of sums){const entry=add(panel,'div','','entry');add(entry,'strong',type);add(entry,'p',n.patterns+' '+(n.patterns===1?'pattern':'patterns')+' across '+n.schools.size+' '+(n.schools.size===1?'school':'schools')+' · '+n.reports+' practice reports');}}
+function monthSummary(rows,school,month){
+ const counts={'Bullying':0,'Vaping':0,'Drugs':0,'Restroom cleanliness':0,'Drugs or vaping':0};
+ for(const r of rows)if(schoolOf(r)===school&&r.day.slice(0,7)===month)counts[category(r.kind)]++;
+ return {counts,total:Object.values(counts).reduce((a,b)=>a+b,0)};
+}
+function monthChoice(){const school=$('monthlySchool').value,month=$('reportMonth').value;return allowedSchools.has(school)&&/^\d{4}-(0[1-9]|1[0-2])$/.test(month)&&month<=daysAgo(0).slice(0,7)?{school,month}:null}
+function monthTrend(rows,school,month){
+ const [year,n]=month.split('-').map(Number);
+ return Array.from({length:6},(_,i)=>{
+ const d=new Date(year,n-1+i-5,1,12);
+ const key=dateKey(d).slice(0,7);
+ return {key,label:d.toLocaleDateString(undefined,{month:'short',year:'numeric'}),total:monthSummary(rows,school,key).total};
+ });
+}
+function barChart(parent,title,entries,trend=false){
+ const chart=add(parent,'section','',trend?'chart chart-trend':'chart');
+ add(chart,'h3',title);
+ const max=Math.max(1,...entries.map(e=>e[1]));
+ for(const [label,value] of entries){const row=add(chart,'div','','bar-row');
+ add(row,'span',label);const track=add(row,'span','','bar-track');track.setAttribute('aria-hidden','true');
+ const fill=add(track,'span','','bar-fill');fill.style.width=((value/max)*100)+'%';
+ add(row,'span',value,'bar-value');}
+}
+function paintMonthly(){const panel=$('monthlyReport'), selected=monthChoice();panel.replaceChildren();paintMonthlyMap();$('downloadMonthly').disabled=!selected;$('previewMonthly').disabled=!selected||!isFusd(selected.school);
+ if(!selected){add(panel,'p','Choose a school and a valid month.','muted');return}
+ const {school,month}=selected,{counts,total}=monthSummary(db.rows,school,month);
+ const title=new Date(month+'-01T12:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ add(panel,'h2',campusLabel(school)+' · '+title);
+ add(panel,'p','Practice reports for this month: '+total+'. These are report counts, not verified incidents or unique students.','muted');
+ const extras=add(panel,'details','','monthly-trends');add(extras,'summary','Show school charts');
+ const charts=add(extras,'div','','chart-grid');
+ barChart(charts,'Reports by concern',Object.entries(counts));
+ barChart(charts,'Monthly totals · last 6 months',monthTrend(db.rows,school,month).map(m=>[m.label,m.total]),true);
+ add(extras,'small','The trend ends in your selected month. A zero means no practice reports are saved for that month in this browser.');
+ const table=add(panel,'table','','report-table'), top=add(table,'thead',''), head=add(top,'tr','');
+ for(const label of ['Concern','Practice reports']){const cell=add(head,'th',label);cell.scope='col'}
+ const body=add(table,'tbody','');for(const [label,n] of Object.entries(counts)){const row=add(body,'tr','');add(row,'td',label);add(row,'td',n)}
+}
+function csvSummary(rows,school,month){
+ const {counts,total}=monthSummary(rows,school,month);
+ const quote=x=>'"'+String(x).replaceAll('"','""')+'"';
+ return [['Status','School','Month','Concern','Practice reports'],...Object.entries(counts).map(([k,v])=>['DEMO ONLY',campusLabel(school),month,k,v]),['DEMO ONLY',campusLabel(school),month,'Total',total]].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
+}
+function downloadMonthly(){const picked=monthChoice();if(!picked)return;const {school,month}=picked;const u=URL.createObjectURL(new Blob([csvSummary(db.rows,school,month)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='school-buddy-demo-'+campusLabel(school).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')+'-'+month+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+const US='United States', regions='Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|District of Columbia|American Samoa|Guam|Northern Mariana Islands|Puerto Rico|U.S. Virgin Islands'.split('|');
+const concernLabels=['Bullying','Vaping','Drugs','Restroom cleanliness','Drugs or vaping'];
+const usExamples={'California':[12,5,2,8],'District of Columbia':[6,1,0,3],'New York':[10,3,1,6],'Texas':[8,4,1,7],'Washington':[7,2,1,4],'Puerto Rico':[5,1,0,4]};
+function usTallies(rows,month,mode){
+ const map=new Map();
+ if(mode==='sample'){
+  if(month===daysAgo(0).slice(0,7))for(const [state,values] of Object.entries(usExamples))map.set(state,[...values,0]);
+ }else{
+  for(const r of rows){if(r.day.slice(0,7)!==month||schoolOf(r)===demo||!allowedSchools.has(schoolOf(r)))continue;
+   const state=regionByCode[campusFor(r.school)?.state]||(fusdSchools.has(r.school)?'California':null);if(!state)continue;if(!map.has(state))map.set(state,[0,0,0,0,0]);map.get(state)[concernLabels.indexOf(category(r.kind))]++;}
+ }return map;
+}
+const regionCodes='AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC AS GU MP PR VI'.split(' ');
+const regionByCode=Object.fromEntries(regionCodes.map((c,i)=>[c,regions[i]]));
+const codeByRegion=Object.fromEntries(regionCodes.map((c,i)=>[regions[i],c]));
+const tileRows=['AK . . . . . . . . . ME','WA ID MT ND MN . WI MI VT NH MA','OR NV WY SD IA IL IN OH PA NY CT','CA UT CO NE MO KY WV VA MD NJ RI','. AZ NM KS AR TN NC SC DC DE .','. . . OK LA MS AL GA . . .','HI . . TX . . . FL . . .','AS GU MP PR VI . . . . . .'];
+const stateTiles=tileRows.flatMap((line,row)=>line.split(' ').flatMap((code,col)=>code==='.'?[]:[{code,row:row+1,col:col+1}]));
+let districtLimit=24;
+const directories={public:{file:'districts.json',rows:null,loading:false},private:{file:'private-schools.json',rows:null,loading:false}};
+function directoryChoice(){return $('directoryKind').value==='private'?'private':'public'}
+function districtResults(){
+ const panel=$('districtResults'),status=$('districtStatus'),more=$('districtMore'),kind=directoryChoice(),data=directories[kind],isPrivate=kind==='private';
+ panel.replaceChildren();more.hidden=true;
+ if(!data.rows){status.textContent=data.loading?'Loading the directory…':'The directory could not load. Reopen U.S. Admin to try again.';return}
+ const area=$('usArea').value,query=$('districtQuery').value.trim().toLowerCase(),state=codeByRegion[area],mode=$('usSource').value,month=$('usMonth').value;
+ const terms=query.split(/\s+/);const rows=data.rows.filter(([c,n,id,city])=>(!state||c===state)&&(!query||terms.every(term=>(n+' '+id+' '+(city||'')).toLowerCase().includes(term))));
+ status.textContent=rows.length.toLocaleString()+' matching '+(isPrivate?'private schools. No school-level incident counts are shown.':'public districts and agencies. '+(mode==='sample'?'Simulated map totals are not attributed to real districts.':'Only your Fremont Unified practice entries can have local totals.'));
+ for(const [c,n,id,city] of rows.slice(0,districtLimit)){
+  const li=add(panel,'li','');add(li,'strong',n);
+  let note=(city?city+', ':'')+(regionByCode[c]||c)+' · NCES '+id;
+  if(!isPrivate&&mode==='local'&&id==='0614400'){const count=db.rows.filter(r=>r.day.slice(0,7)===month&&isFusd(schoolOf(r))).length;note+=' · '+count+' local practice '+(count===1?'report':'reports');}
+  add(li,'small',note);
+  if(!isPrivate){const button=add(li,'button',emailRoutes[id]?'View published email contact':'Check email route','secondary');button.type='button';button.onclick=()=>openEmailRoute(id,n);}
+ }more.hidden=rows.length<=districtLimit;
+}
+async function loadDistricts(){const data=directories[directoryChoice()];if(data.rows||data.loading)return;data.loading=true;districtResults();try{const res=await fetch(data.file);if(!res.ok)throw Error();const rows=await res.json();if(!Array.isArray(rows)||!rows.length)throw Error();data.rows=rows}catch{}finally{data.loading=false;districtResults()}}
+const heatPalettes=[
+ ['#bc3155','#fae3e9','#edb5c5','#a82346','#741934'],
+ ['#6d42a3','#eee5fa','#d2bce9','#7450ac','#4d2b81'],
+ ['#a15712','#faebd9','#efc48f','#9a4b10','#71390c'],
+ ['#16736a','#d7f0eb','#9ad5ca','#297268','#17453f'],
+ ['#2f5b99','#deebfa','#aac4eb','#4a70af','#204274']
+];
+const svgNS='http://www.w3.org/2000/svg', countsByCounty={
+ CA:['06001','06037'],DC:['11001'],NY:['36061','36047'],TX:['48201','48113'],WA:['53033','53053'],PR:['72127','72021']
+};
+let geo=null,geoPending=false,countyList={},countyPending=new Set(),countyRegion='';
+function svgEl(tag,attributes={},label=''){const el=document.createElementNS(svgNS,tag);for(const [key,val] of Object.entries(attributes))el.setAttribute(key,String(val));if(label)el.textContent=label;return el}
+function choicePath(svg,path,label,filled,active,action){
+ const el=svgEl('path',{d:path,fill:filled||'#eef1f2','data-empty':!filled,'aria-pressed':active,'aria-label':label,role:'button',tabindex:0,'fill-rule':'evenodd'});
+ el.append(svgEl('title',{},label));el.onclick=action;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action()}};svg.append(el);
+}
+function heatFill(i,n,max){
+ if(n===null)return null;
+ if(n===0)return heatPalettes[i][1];
+ return heatPalettes[i][Math.min(4,Math.max(1,Math.ceil(n/Math.max(1,max)*4)))];
+}
+async function loadGeo(){if(geo||geoPending)return;geoPending=true;try{const r=await fetch('us-geography.json');if(!r.ok)throw Error();geo=await r.json()}catch{}finally{geoPending=false;if(!$('usView').hidden)paintUS();if(!$('monthlyView').hidden)paintMonthlyMap(false);if(!$('policyView').hidden)drawPolicy(false)}}
+
+let monthlyArea='';
+function paintMonthlyMap(load=true){
+ const host=$('monthlyHeatMap'),detail=$('monthlyHeatDetail'),legend=$('monthlyHeatLegend'),picker=$('monthlyHeatArea');
+ host.replaceChildren();legend.replaceChildren();
+ if(!geo){detail.textContent=load||geoPending?'Loading the U.S. map…':'The U.S. map didn’t load. Reopen Monthly Reports to retry.';if(load)void loadGeo();return;}
+ const month=$('reportMonth').value,metric=Math.max(0,concernLabels.indexOf($('monthlyHeatMetric').value)),label=concernLabels[metric];
+ const map=usTallies([],month,'sample'),max=Math.max(1,...[...map.values()].map(row=>row[metric]));
+ const svg=svgEl('svg',{viewBox:'0 0 645 528',class:'geo-map monthly-geo-map',role:'group','aria-label':'U.S. heat map of simulated '+label.toLowerCase()+' reports'});
+ function select(area,focus){monthlyArea=area;picker.value=area;paintMonthlyMap(false);if(focus)picker.focus();}
+ for(const [code,name,path] of geo.states){
+  const area=regionByCode[code]||name,row=map.get(area),value=row?row[metric]:null;
+  choicePath(svg,path,area+' · '+(value===null?'No sample data':value+' simulated reports'),heatFill(metric,value,max),monthlyArea===area,()=>select(area,true));
+ }
+ for(const [code,b] of Object.entries(geo.insets))svg.append(svgEl('text',{x:b[0]+b[2]/2,y:b[1]+b[3]+17,'text-anchor':'middle'},code));
+ host.append(svg);
+ for(const [color,txt] of [['#eef1f2','No sample data'],[heatPalettes[metric][1],'Lower count'],[heatPalettes[metric][4],'Higher count']]){
+  const item=add(legend,'span','','monthly-legend-item'),swatch=add(item,'i','');swatch.style.backgroundColor=color;swatch.setAttribute('aria-hidden','true');add(item,'span',txt);
+ }
+ if(!map.size)detail.textContent='No U.S. sample data for this month. Choose the current month to see examples.';
+ else if(!monthlyArea)detail.textContent='Select a state or territory to see its example count.';
+ else detail.textContent=monthlyArea+' · '+label+': '+(map.has(monthlyArea)?map.get(monthlyArea)[metric]+' simulated reports':'No sample data');
+}
+function setupMonthlyHeatMap(){
+ const picker=$('monthlyHeatArea');
+ for(const name of regions.slice().sort((a,b)=>a.localeCompare(b))){const opt=add(picker,'option',name);opt.value=name;}
+ picker.onchange=()=>{monthlyArea=picker.value;paintMonthlyMap();};
+ $('monthlyHeatMetric').onchange=()=>paintMonthlyMap();
+}
+function paintMap(map){
+ const parent=$('usMaps');parent.replaceChildren();
+ if(!geo){add(parent,'p',geoPending?'Loading Census boundaries…':'Census boundaries unavailable. You can still use the Area picker.','muted');return}
+ const selected=$('usArea').value;
+ for(const [i,metric] of concernLabels.entries()){
+  const card=add(parent,'section','','heat-card');card.style.setProperty('--heat-dot',heatPalettes[i][0]);
+  const title=add(card,'h3',''),dot=add(title,'span','','heat-dot');dot.setAttribute('aria-hidden','true');add(title,'span',metric);
+  const svg=svgEl('svg',{viewBox:'0 0 645 528',class:'geo-map','aria-label':metric+' U.S. map'});
+  const max=Math.max(1,...[...map.values()].map(v=>v[i]));
+  for(const [code,name,d] of geo.states){const area=regionByCode[code]||name,c=map.get(area),n=c?c[i]:null;
+   choicePath(svg,d,area+' · '+metric+': '+(n===null?'no data':n+' practice reports'),heatFill(i,n,max),area===selected,()=>{
+    $('usArea').value=area;$('countyMetric').value=metric;districtLimit=24;paintUS();$('countyPanel').scrollIntoView({block:'nearest'});
+   });
+  }
+  for(const [code,b] of Object.entries(geo.insets))svg.append(svgEl('text',{x:b[0]+b[2]/2,y:b[1]+b[3]+17,'text-anchor':'middle'},code));
+  card.append(svg);
+ }
+}
+function countyTally(code,fips,stateCount,mode){
+ if(!stateCount)return null;
+ if(mode==='local'){
+  const rows=db.rows.filter(r=>r.day.slice(0,7)===$('usMonth').value&&((campusFor(r.school)?.state===code&&campusFor(r.school)?.county===fips)||(fusdSchools.has(r.school)&&code==='CA'&&fips==='06001')));
+  if(!rows.length)return null;const out=[0,0,0,0,0];for(const r of rows)out[concernLabels.indexOf(category(r.kind))]++;return out;
+ }
+ const group=countsByCounty[code]||[],i=group.indexOf(fips);if(i<0)return null;
+ return stateCount.map(n=>group.length===1?n:i===0?Math.ceil(n*.6):n-Math.ceil(n*.6));
+}
+async function loadCounties(code){
+ if(!code||countyList[code]||countyPending.has(code))return;
+ countyPending.add(code);
+ try{const res=await fetch('counties/'+code+'.json');countyList[code]=res.ok?await res.json():[];}catch{countyList[code]=[]}
+ finally{countyPending.delete(code);if(!$('usView').hidden&&codeByRegion[$('usArea').value]===code)paintUS()}
+}
+function paintCounty(area,map,mode){
+ const code=codeByRegion[area],controls=$('countyControls'),host=$('countyMap'),detail=$('countyDetail'),picker=$('countyChoice');
+ controls.hidden=true;host.replaceChildren();detail.replaceChildren();
+ if(!code){add(detail,'p','Choose a state or territory to see counties.','muted');countyRegion='';return}
+ const rows=countyList[code];
+ if(!rows){add(detail,'p','Loading counties for '+area+'…','muted');loadCounties(code);return}
+ if(!rows.length){add(detail,'p','County boundaries are unavailable for '+area+'.','muted');return}
+ controls.hidden=false;
+ if(countyRegion!==code){countyRegion=code;picker.replaceChildren();const all=add(picker,'option','Select a county');all.value='';
+  for(const [fips,name] of rows){const o=add(picker,'option',name);o.value=fips}picker.value='';
+ }
+ const i=Math.max(0,concernLabels.indexOf($('countyMetric').value)),metric=concernLabels[i],stateCount=map.get(area);
+ const max=Math.max(1,...rows.map(([fips])=>countyTally(code,fips,stateCount,mode)?.[i]||0));
+ const svg=svgEl('svg',{viewBox:'0 0 640 366',class:'geo-map county-map','aria-label':area+' county heat map for '+metric});
+ for(const [fips,name,d] of rows){if(!d)continue;const c=countyTally(code,fips,stateCount,mode),n=c?c[i]:null;
+  choicePath(svg,d,name+' · '+metric+': '+(n===null?'no data':n+' practice reports'),heatFill(i,n,max),fips===picker.value,()=>{picker.value=fips;paintUS();picker.focus()})
+ }
+ host.append(svg);
+ const current=rows.find(([fips])=>fips===picker.value);
+ if(current){
+  const [fips,name]=current,counts=countyTally(code,fips,stateCount,mode);add(detail,'h3',name+', '+area);
+  if(!counts){add(detail,'p','No data for this county and month.','muted');return}
+  barChart(detail,'Reports by concern',concernLabels.map((label,j)=>[label,counts[j]]));
+  add(detail,'small',mode==='sample'?'Simulated county totals, not real school or county statistics.':'Only browser-local reports linked to schools in this county are included.');
+ }else add(detail,'p','Choose a county to see its totals by concern.','muted');
+}
+function paintUS(){
+ const area=$('usArea').value,mode=$('usSource').value,m=$('usMonth').value,panel=$('usReport');panel.replaceChildren();
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)||m>daysAgo(0).slice(0,7)){add(panel,'p','Choose a valid month.','muted');return}
+ const map=usTallies(db.rows,m,mode), shown=[...map].filter(([name])=>area===US||name===area);
+ paintMap(map);paintCounty(area,map,mode);districtResults();add(panel,'h2',area);
+ add(panel,'p',mode==='sample'?'These numbers are made up for the demo. Example data is available only in the current month for selected locations.':'This shows reports saved in this browser, grouped by the selected school’s state.','muted');
+ if(!shown.length){add(panel,'p','No data for this selection.','muted');return}
+ const breakdown=concernLabels.map((k,i)=>[k,shown.reduce((a,[_,counts])=>a+counts[i],0)]), sum=breakdown.reduce((a,[_,n])=>a+n,0);
+ add(panel,'p',sum+' practice reports across '+shown.length+' '+(shown.length===1?'area with data.':'areas with data.'));
+ const charts=add(panel,'div','','chart-grid');barChart(charts,'Reports by concern',breakdown);
+ if(area===US)barChart(charts,'Totals by area with data',shown.map(([name,counts])=>[name,counts.reduce((a,n)=>a+n,0)]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),true);
+}
+function setupUS(){
+ const picker=$('usArea');for(const area of [US,...regions]){const opt=add(picker,'option',area);opt.value=area}
+ picker.value=US;$('usSource').value='sample';$('usMonth').value=daysAgo(0).slice(0,7);$('usMonth').max=$('usMonth').value;
+ for(const id of ['usArea','usSource','usMonth'])$(id).onchange=()=>{districtLimit=24;paintUS()};
+ $('countyMetric').value='Bullying';$('countyMetric').onchange=paintUS;$('countyChoice').onchange=paintUS;$('directoryKind').value='public';$('directoryKind').onchange=()=>{districtLimit=24;$('districtQuery').value='';districtResults();loadDistricts()};$('districtQuery').oninput=()=>{districtLimit=24;districtResults()};
+ $('districtMore').onclick=()=>{districtLimit+=24;districtResults()};
+}
+const emailRoutes={
+ '0614400':['Fremont Unified School District','sss@fusdk12.net','https://fremontusd.aeries.net/enrollment/Default.aspx','Published Student Support contact for enrollment or address questions. Monthly report routing not confirmed.'],
+ '0601860':['Albany Unified School District','studentservices@ausdk12.org','https://www.ausdk12.org/interdistrict-permit-information','Published Student Services contact for transfer questions. Monthly report routing not confirmed.'],
+ '0684500':['Irvine Unified School District','StudentServices@iusd.org','https://iusd.org/about/departments/education-services/student-support-services/student-services/work-permits','Published Student Services office contact. Monthly report routing not confirmed.'],
+ '0600020':['Pleasanton Unified School District','awallace2@pleasantonusd.net','https://www.pleasantonusd.net/departments/educational-services/student-services','Published work email for the Student Services Director. Monthly report routing not confirmed.'],
+ '0634590':['San José Unified School District','studentservices@sjusd.org','https://www.sjusd.org/about/policies-regulations/student-records','Published Student Services contact for records questions. Monthly report routing not confirmed.']
+};
+const emailPreviewKey='school-buddy-unsent-previews-v1';
+let emailDraftSchool=null,emailDraftMonth=null,previewLog=[],extraDistrict=null;
+try{const cached=JSON.parse(localStorage.getItem(emailPreviewKey));if(Array.isArray(cached))previewLog=cached}catch{}
+function fillRoutes(id){
+ const el=$('emailDistrict');el.replaceChildren();const entries=Object.entries(emailRoutes).map(([key,r])=>[key,r[0]]);
+ if(extraDistrict&&!emailRoutes[extraDistrict[0]])entries.push(extraDistrict);
+ for(const [key,name] of entries.sort((a,b)=>a[1].localeCompare(b[1]))){const o=add(el,'option',name);o.value=key}
+ el.value=id||'0614400';
+}
+function drawEmail(){
+ const id=$('emailDistrict').value, route=emailRoutes[id], panel=$('emailRoute'),history=$('emailHistory');panel.replaceChildren();history.replaceChildren();
+ const district=route?.[0]||extraDistrict?.[1]||'Unlisted district';
+ add(panel,'p','From: Not configured. Brave Space has no sending mailbox.');
+ add(panel,'p',route?'Published contact: '+route[1]:'To: No verified Student Services contact for this district.');
+ if(route){add(panel,'p',route[3]);const src=add(panel,'a','View official district source');src.href=route[2];src.target='_blank';src.rel='noopener'}
+ add(panel,'p','Subject preview: Monthly practice report summary'+(emailDraftSchool?' · '+campusLabel(emailDraftSchool)+' · '+emailDraftMonth:' · '+district));
+ if(emailDraftSchool&&id==='0614400'){
+  const result=monthSummary(db.rows,emailDraftSchool,emailDraftMonth);
+  add(panel,'p',Object.entries(result.counts).map(([k,v])=>k+': '+v).join(' · '));
+ }
+ $('saveEmailPreview').disabled=!route;
+ if(!previewLog.length)add(history,'p','No unsent previews have been saved.','muted');
+ for(const row of previewLog.slice(0,20)){const e=add(history,'div','','entry');add(e,'strong',row.district+' · Not sent');add(e,'small',row.address+' · '+(row.school?row.school+' · '+row.month+' · ':'')+new Date(row.at).toLocaleString());}
+}
+function openEmailRoute(id,name){
+ emailDraftSchool=null;emailDraftMonth=null;$('previewSaved').textContent='';
+ extraDistrict=emailRoutes[id]?null:[id,name];fillRoutes(id);view('email');
+}
+function openMonthlyEmail(){const chosen=monthChoice();if(!chosen||!isFusd(chosen.school))return;
+ emailDraftSchool=chosen.school;emailDraftMonth=chosen.month;$('previewSaved').textContent='';extraDistrict=null;fillRoutes('0614400');view('email');
+}
+function saveEmailPreview(){
+ const entry=emailRoutes[$('emailDistrict').value];if(!entry)return;
+ previewLog.unshift({district:entry[0],address:entry[1],at:new Date().toISOString(),school:emailDraftSchool,month:emailDraftMonth});
+ previewLog=previewLog.slice(0,20);let persisted=true;try{localStorage.setItem(emailPreviewKey,JSON.stringify(previewLog))}catch{persisted=false}
+ drawEmail();$('previewSaved').textContent=persisted?'Preview saved in this browser. Nothing was sent.':'Preview saved for this session. Nothing was sent.';
+}
+const specialGroups=['Deaf, Hard of Hearing, and Blind or Low Vision','Deaf and Hard of Hearing','Blind and Low Vision','Autism','Learning Differences','Other Special Education Schools'];
+let specialRows=null,specialPending=false,specialLimit=30;
+function setupSpecial(){
+ const state=$('specialArea'),first=add(state,'option','All states and territories');first.value='';
+ for(const place of regions){const o=add(state,'option',place);o.value=codeByRegion[place]}state.value='';
+ const select=$('specialFocus'),all=add(select,'option','All focus groups');all.value='';
+ for(const group of specialGroups){const o=add(select,'option',group);o.value=group}select.value='';
+ for(const id of ['specialArea','specialSector','specialFocus'])$(id).onchange=()=>{specialLimit=30;drawSpecial()};
+ $('specialQuery').oninput=()=>{specialLimit=30;drawSpecial()};$('specialMore').onclick=()=>{specialLimit+=30;drawSpecial()};
+}
+function drawSpecial(){
+ const host=$('specialResults'),status=$('specialStatus'),more=$('specialMore');host.replaceChildren();more.hidden=true;
+ if(!specialRows){status.textContent=specialPending?'Loading specialized school listings…':'The directory could not load. Reopen the tab to retry.';return}
+ const area=$('specialArea').value,sector=$('specialSector').value,focus=$('specialFocus').value,term=$('specialQuery').value.trim().toLowerCase();
+ const matched=specialRows.filter(([state,name,id,city,type,group])=>(!area||state===area)&&(!sector||type===sector)&&(!focus||group===focus)&&(!term||term.split(/\s+/).every(word=>(name+' '+city+' '+id+' '+group).toLowerCase().includes(word))));
+ status.textContent=matched.length.toLocaleString()+' matching '+(matched.length===1?'school.':'schools.');
+ let left=specialLimit;
+ for(const group of specialGroups){
+  const selected=matched.filter(r=>r[5]===group);if(!selected.length||left===0)continue;
+  const section=add(host,'section','','entry');add(section,'h3',group+' · '+selected.length);
+  const list=add(section,'ul','','districtList');for(const [code,name,id,city,type] of selected.slice(0,left)){
+   const li=add(list,'li','');add(li,'strong',name);add(li,'small',[city,regionByCode[code]||code,type,'NCES '+id].filter(Boolean).join(' · '));left--;
+  }
+ }more.hidden=matched.length<=specialLimit;
+}
+async function loadSpecial(){
+ if(specialRows||specialPending)return;specialPending=true;drawSpecial();
+ try{const r=await fetch('special-education-schools.json');if(!r.ok)throw Error();specialRows=await r.json()}catch{}finally{specialPending=false;drawSpecial()}
+}
+const policyDated={
+ Oregon:[['July 2021','State law · HB 2631','Oregon added parent or guardian notification requirements for bullying and cyberbullying in public school district policies, with exceptions when notification could put a student at risk.','Oregon Department of Education','https://www.oregon.gov/ode/students-and-family/equity/SSP/Pages/Bullying-and-Harassment-Prevention.aspx']],
+ California:[['January 2026','State law and model policy · AB 772','California published a model policy for certain severe or pervasive off-campus cyberbullying. Districts, county offices of education and charter schools must adopt or update their procedures by July 1, 2027.','California Department of Education','https://www.cde.ca.gov/ls/ss/se/cyberbullying.asp']],
+ Illinois:[['2026–27 school year','State law · School Code 22-110','The definition of cyberbullying now covers posting or distributing an unauthorized digital replica when it has effects that meet the law’s bullying definition.','Illinois General Assembly','https://www.ilga.gov/ftp/ILCS/Ch%200105/Act%200005/010500050K22-110.html']],
+ 'New York':[['July 2025','District regulation · New York City schools, A-413','New York City Public Schools updated its rules to prohibit student use of personal internet-enabled electronic devices during the school day. This is a city district measure, not a statewide policy entry.','New York City Public Schools','https://www.schools.nyc.gov/docs/default-source/default-document-library/a-413-english.pdf']]
+};
+const policyLabels=['Clear prohibition','Definition of bullying','Where the policy applies','Protected groups','Districts must adopt a policy','Reporting and investigation steps','Consequences','Communicating the policy','Support and safeguards','Reviewing and updating policies','Student prevention education','Employee training','Parent involvement'];
+const policyDemoHistory={Oregon:[[2,1,0,0,0],[1,0,0,0,0],[0,0,0,0,0]],California:[[8,4,1,6,0],[10,5,1,7,0],[12,5,2,8,0]]};
+let policySource=null,policyLoading=false,policySourceError=false;
+function policyMonth(end,delta){const [y,m]=end.split('-').map(Number);const d=new Date(y,m-1+delta,1);return {key:dateKey(d).slice(0,7),label:d.toLocaleDateString(undefined,{month:'short',year:'numeric'})}}
+function policyTally(month,mode){
+ if(mode==='local')return usTallies(db.rows,month,'local');
+ const current=daysAgo(0).slice(0,7),map=usTallies([],month,'sample');
+ for(const [area,series] of Object.entries(policyDemoHistory)){
+  const index=[policyMonth(current,-2).key,policyMonth(current,-1).key,current].indexOf(month);
+  if(index>=0)map.set(area,series[index]);
+ }
+ return map;
+}
+function policyCount(tallies,area,metric){
+ const row=tallies.get(area);
+ return row ? metric==='all'?row.reduce((a,b)=>a+b,0):row[Number(metric)] : null;
+}
+function policyLink(parent,label,url){const link=add(parent,'a',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';return link}
+function policyTint(n,max){return n===null?null:n===0?'#8cd5a6':n/max>.66?'#a22a3d':n/max>.33?'#e38351':'#ffe0ac'}
+function drawPolicy(load=true){
+ const section=$('policyView');if(section.hidden)return;
+ const area=$('policyArea').value,month=$('policyMonth').value,mode=$('policyMode').value,metric=$('policyMetric').value;
+ const host=$('policyMap'),info=$('policyInfo'),trend=$('policyTrend'),summary=$('policySummary');
+ host.replaceChildren();info.replaceChildren();trend.replaceChildren();
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||month>daysAgo(0).slice(0,7)){summary.textContent='Choose a valid month.';return}
+ const map=policyTally(month,mode),max=Math.max(1,...[...map.keys()].map(a=>policyCount(map,a,metric)));
+ const selected=policyCount(map,area,metric),metricLabel=metric==='all'?'All concerns':concernLabels[Number(metric)];
+ summary.textContent=area+' · '+metricLabel+': '+(selected===null?'No data for this month':selected+(mode==='sample'?' simulated':' device-saved')+' '+(selected===1?'report':'reports'));
+ if(geo){
+  const svg=svgEl('svg',{viewBox:'0 0 645 528',class:'geo-map monthly-geo-map',role:'group','aria-label':'State report-count map'});
+  for(const [code,name,path] of geo.states){const a=regionByCode[code]||name,n=policyCount(map,a,metric);choicePath(svg,path,a+' · '+(n===null?'No data':n+' reports'),policyTint(n,max),a===area,()=>{$('policyArea').value=a;drawPolicy(false);$('policyArea').focus()})}
+  for(const [code,b] of Object.entries(geo.insets))svg.append(svgEl('text',{x:b[0]+b[2]/2,y:b[1]+b[3]+17,'text-anchor':'middle'},code));
+  host.append(svg);
+ }else{add(host,'p',load||geoPending?'Loading map…':'Map unavailable. You can still select a state below.','muted');if(load)void loadGeo()}
+ add(trend,'h3','Six-month reporting trend · '+area);
+ const months=Array.from({length:6},(_,i)=>policyMonth(month,i-5));
+ const values=months.map(m=>policyCount(policyTally(m.key,mode),area,metric)), top=Math.max(1,...values.filter(n=>n!==null));
+ const list=add(trend,'div','','chart');
+ months.forEach((m,i)=>{const n=values[i],line=add(list,'div','','bar-row'),track=add(line,'span',m.label);const bar=add(line,'span','','bar-track');bar.setAttribute('aria-hidden','true');
+ if(n!==null&&n>0){const fill=add(bar,'span','','bar-fill');fill.style.width=(100*n/top)+'%'}
+ add(line,'span',n===null?'No data':String(n));});
+ const prev=values[4];
+ add(trend,'p',selected===null||prev===null?'Month-over-month change is unavailable when either month has no data.':selected===prev?'No change from the previous month.':(selected>prev?'+':'')+(selected-prev)+' '+(Math.abs(selected-prev)===1?'report':'reports')+' compared with the previous month.','muted');
+ add(info,'h3','Published policies · '+area);
+ const dated=policyDated[area]||[];
+ if(!dated.length)add(info,'p','No dated changes have been added for this state yet. That doesn’t mean its policies haven’t changed.','muted');
+ for(const [date,scope,change,publisher,url] of dated){const card=add(info,'article','','entry');add(card,'strong',date+' · '+scope);add(card,'p',change);policyLink(card,'Official source: '+publisher,url)}
+ const record=policySource?.[area];
+ if(!record){
+  if(policySourceError)policyLink(info,'Open the federal state-by-state directory','https://www.stopbullying.gov/resources/laws');
+  else add(info,'p','Loading the federal policy comparison…','muted');
+ }else{
+  const details=add(info,'details','');add(details,'summary','Measures in the federal bullying-policy comparison');
+  add(details,'p','These are documented policy provisions, not proof of what every school implemented or a list of recent changes.','muted');
+  const list=add(details,'ul','');for(const i of record.measures)add(list,'li',policyLabels[i]);
+  policyLink(details,'Federal comparison and definitions','https://www.stopbullying.gov/resources/laws/key-components');
+  add(info,'p','');policyLink(info,'State laws and policies: '+area,record.source);
+ }
+ add(info,'p','The policy sources and report counts are separate. Neither zero reports nor a change in counts shows whether a policy worked.','muted');
+ if(!policySource&&!policyLoading&&!policySourceError){policyLoading=true;fetch('policy-reference.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{policySource=d}).catch(()=>{policySourceError=true}).finally(()=>{policyLoading=false;drawPolicy(false)})}
+}
+function setupPolicy(){
+ for(const a of [...regions].sort())add($('policyArea'),'option',a).value=a;
+ concernLabels.forEach((a,i)=>add($('policyMetric'),'option',a).value=String(i));
+ $('policyArea').value='Oregon';$('policyMonth').value=daysAgo(0).slice(0,7);$('policyMonth').max=$('policyMonth').value;
+ for(const id of ['policyArea','policyMonth','policyMode','policyMetric'])$(id).onchange=()=>drawPolicy();
+ $('policyTab').onclick=()=>view('policy');
+ $('policyFromBoard').onclick=()=>view('policy');
+ $('policyFromMonthly').onclick=()=>{const m=$('reportMonth').value;if(m)$('policyMonth').value=m;if($('monthlyHeatArea').value)$('policyArea').value=$('monthlyHeatArea').value;$('policyMetric').value=String(Math.max(0,concernLabels.indexOf($('monthlyHeatMetric').value)));view('policy')};
+}
+
+const policyAIOptions={expectedInputs:[{type:'text',languages:['en']}],expectedOutputs:[{type:'text',languages:['en']}]};
+const policyCompareQuestions={changes:'What changed?',handling:'How are concerns reported and handled?',prevention:'What prevention and support measures are documented?'};
+const policyThemes={
+ 4:'The comparison lists a requirement for districts to adopt a bullying policy.',
+ 5:'The comparison lists reporting and investigation procedures.',
+ 6:'The comparison lists consequences or corrective responses.',
+ 8:'The comparison lists safeguards or student support.',
+ 9:'The comparison lists periodic review or updating of local policies.',
+ 10:'The comparison lists bullying-prevention education for students.',
+ 11:'The comparison lists employee training.',
+ 12:'The comparison lists parent involvement.'
+};
+const policyFocusOrder={changes:[9,4,5],handling:[5,8,6,4,12],prevention:[10,11,8,12,9,4]};
+let helperVersion=0, policyHelperReference=null;
+async function helperReference(){
+ if(policySource)return policySource;
+ if(!policyHelperReference)policyHelperReference=fetch('policy-reference.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{policyHelperReference=null;throw e});
+ return policyHelperReference;
+}
+function policyEvidence(area,focus,ref){
+ const facts=[];
+ for(const [idx,[date,scope,detail,publisher,url]] of (policyDated[area]||[]).entries()){
+  if(focus==='handling'&&!['Oregon','California'].includes(area))continue;
+  if(focus==='prevention'&&area!=='New York')continue;
+  facts.push({id:'date'+idx,text:date+' · '+detail,scope,publisher,url});
+ }
+ const ids=ref[area]?.measures||[];
+ for(const id of policyFocusOrder[focus])if(ids.includes(id))facts.push({id:'policy'+id,text:policyThemes[id],scope:'Federal comparison · policy provision, not a dated change',publisher:'StopBullying.gov state reference',url:ref[area].source});
+ return facts;
+}
+async function modelPolicyPicks(groups,question,model){
+ const choices=Object.fromEntries(groups.map((g,i)=>['s'+i,{type:'array',items:{type:'string',enum:g.facts.map(x=>x.id)},minItems:1,maxItems:Math.min(2,g.facts.length)}]));
+ const keys=Object.keys(choices),schema={type:'object',properties:choices,required:keys,additionalProperties:false};
+ const session=await model.create(policyAIOptions);
+ try{
+  const data=groups.map((g,i)=>({group:'s'+i,area:g.area,facts:g.facts.map(({id,text,scope})=>({id,text,scope}))}));
+  const res=await session.prompt('From the verified public policy snippets, select up to two fact IDs for each group that best answer: '+question+' Prefer a dated measure when asked what changed. Never output a claim, URL, or ID outside the supplied schema. Evidence: '+JSON.stringify(data),{responseConstraint:schema});
+  const parsed=JSON.parse(res);
+  if(!parsed||!keys.every(k=>Array.isArray(parsed[k])&&parsed[k].length>=1&&parsed[k].length<=choices[k].maxItems&&parsed[k].every(id=>choices[k].items.enum.includes(id))))throw Error('Invalid evidence selection');
+  return keys.map(k=>[...new Set(parsed[k])]);
+ }finally{session.destroy?.()}
+}
+function policyHelperResults(panel,groups,focus,ref){
+ for(const g of groups){
+  const e=add(panel,'section','','entry');
+  add(e,'h3',g.area);
+  if(focus==='changes'&&!g.facts.some(f=>f.id.startsWith('date')))add(e,'p','No dated policy change is verified in this app for this state yet. The items below describe existing provisions, not recent changes.','muted');
+  for(const row of g.facts){add(e,'p',row.text);add(e,'small',row.scope+' · ');policyLink(e,row.publisher,row.url)}
+  if(ref[g.area]?.source)policyLink(add(e,'p',''),'Open full state reference',ref[g.area].source);
+ }
+ if(groups.length===2){
+  const overlap=policyFocusOrder[focus].filter(id=>groups.every(g=>ref[g.area]?.measures?.includes(id)));
+  if(overlap.length)add(panel,'p','Both state references list: '+overlap.map(id=>policyLabels[id].toLowerCase()).join(', ')+'.');
+  add(panel,'p','This compares written policies, not how well they work or what individual schools did.','muted');
+ }
+}
+async function runPolicyHelper(compare){
+ const area=$('helperArea').value,other=$('helperCompareArea').value,focus=$('helperFocus').value||'changes', status=$('helperStatus'),panel=$('helperAnswer');
+ const seq=++helperVersion;panel.replaceChildren();
+ if(compare&&area===other){status.textContent='Choose two different states to compare.';return}
+ status.textContent='Loading official policy references…';
+ let ref;
+ try{ref=await helperReference()}catch{if(seq===helperVersion)status.textContent='Couldn’t load the policy references. Try again.';return}
+ if(seq!==helperVersion)return;
+ const groups=(compare?[area,other]:[area]).map(area=>({area,facts:policyEvidence(area,focus,ref)}));
+ const render=(selected,message)=>{
+  if(seq!==helperVersion)return;
+  panel.replaceChildren();status.textContent=message;
+  policyHelperResults(panel,groups.map((g,i)=>({...g,facts:selected?selected[i].map(id=>g.facts.find(f=>f.id===id)):g.facts.slice(0,2)})),focus,ref);
+ };
+ render(null,'Source-based '+(compare?'comparison.':'explanation.'));
+ if(!$('helperAI').checked)return;
+ const model=globalThis.LanguageModel;
+ if(!model?.availability||groups.some(g=>g.facts.length===0)){render(null,'AI unavailable for this request. Showing source-based results.');return}
+ try{
+  const available=await model.availability(policyAIOptions);
+  if(seq!==helperVersion)return;
+  if(available!=='available'){
+   render(null,available==='downloadable'||available==='downloading'?'Chrome’s AI model isn’t ready on this device. Showing source-based results.':'On-device AI isn’t available here. Showing source-based results.');return;
+  }
+  status.textContent='On-device AI is picking relevant source details…';
+  const picked=await modelPolicyPicks(groups,policyCompareQuestions[focus],model);
+  render(picked,'AI-assisted '+(compare?'comparison':'explanation')+' · details selected from official sources.');
+ }catch{render(null,'On-device AI couldn’t finish. Showing source-based results.')}
+}
+async function runHostedPolicyGpt(){
+ const status=$('helperStatus'),panel=$('helperAnswer'),areas=[$('helperArea').value,$('helperCompareArea').value],focus=$('helperFocus').value;
+ const seq=++helperVersion;panel.replaceChildren();
+ if(areas[0]===areas[1]){status.textContent='Choose two different states to compare.';return}
+ status.textContent='GPT is comparing the public policy references…';
+ try{
+  const res=await fetch('api/policy-ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({areas,focus})});
+  const data=await res.json();if(seq!==helperVersion)return;
+  if(!res.ok){status.textContent=data.error||'GPT was unavailable. Use Compare two states for the source-based version.';return}
+  status.textContent='GPT comparison based on published policy notes. Check the original sources for details.';
+  for(const item of data.points){const entry=add(panel,'div','','entry');add(entry,'p',item.text);const list=add(entry,'ul','');for(const link of item.sources)policyLink(add(list,'li',''),link.label,link.url)}
+ }catch{if(seq===helperVersion)status.textContent='GPT was unavailable. The source-based comparison still works.'}
+}
+let checkedPolicyGpt=false;
+function checkHostedPolicyGpt(){
+ if(checkedPolicyGpt)return;checkedPolicyGpt=true;
+ fetch('api/policy-ai').then(r=>{if(!r.ok)throw Error();return r.json()}).then(x=>{$('helperGpt').hidden=!x.available}).catch(()=>{checkedPolicyGpt=false});
+}
+function setupPolicyHelper(){
+ for(const a of [...regions].sort())for(const id of ['helperArea','helperCompareArea'])add($(id),'option',a).value=a;
+ $('helperArea').value='Oregon';$('helperCompareArea').value='California';
+ $('helperGpt').onclick=runHostedPolicyGpt;
+ $('helperExplain').onclick=()=>runPolicyHelper(false);$('helperCompare').onclick=()=>runPolicyHelper(true);
+ for(const id of ['helperArea','helperCompareArea','helperFocus','helperAI'])$(id).onchange=()=>{
+  ++helperVersion;$('helperAnswer').replaceChildren();$('helperStatus').textContent='Choose Explain a policy or Compare two states.';
+ };
+}
+
+function view(mode){const staff=mode===true,board=mode==='board',monthly=mode==='monthly',us=mode==='us',email=mode==='email',special=mode==='special',policy=mode==='policy',student=!staff&&!board&&!monthly&&!us&&!email&&!special&&!policy;$('policyView').hidden=!policy;$('studentView').hidden=!student;$('staffView').hidden=!staff;$('boardView').hidden=!board;$('monthlyView').hidden=!monthly;$('usView').hidden=!us;$('emailView').hidden=!email;$('specialView').hidden=!special;for(const [id,active] of [['studentTab',student],['staffTab',staff],['boardTab',board],['monthlyTab',monthly],['usTab',us],['emailTab',email],['specialTab',special],['policyTab',policy]])$(id).setAttribute('aria-pressed',String(active));if(staff)paint();if(board)paintBoard();if(monthly)paintMonthly();if(us){loadGeo();paintUS();loadDistricts()}if(email)drawEmail();if(policy){drawPolicy();checkHostedPolicyGpt()}if(special){loadSpecial();drawSpecial()}}
+function dates(){const d=new Date();$('day').max=dateKey(d);$('day').value=dateKey(d);$('time').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+setupUS();setupMonthlyHeatMap();setupSpecial();setupPolicy();setupPolicyHelper();$('specialTab').onclick=()=>view('special');fillRoutes('0614400');$('emailTab').onclick=()=>view('email');$('previewMonthly').onclick=openMonthlyEmail;$('saveEmailPreview').onclick=saveEmailPreview;$('emailDistrict').onchange=()=>{emailDraftSchool=null;emailDraftMonth=null;$('previewSaved').textContent='';drawEmail()};fillSchools('staffSchool');fillSchools('monthlySchool');setupCampusSearch();$('reportMonth').value=daysAgo(0).slice(0,7);$('reportMonth').max=$('reportMonth').value;$('monthlySchool').onchange=paintMonthly;$('reportMonth').onchange=paintMonthly;$('downloadMonthly').onclick=downloadMonthly;$('staffSchool').onchange=paint;dates();
+$('studentTab').onclick=()=>view(false);$('staffTab').onclick=()=>view(true);$('boardTab').onclick=()=>view('board');$('monthlyTab').onclick=()=>view('monthly');$('usTab').onclick=()=>view('us');$('role').onchange=paint;
+$('followFilter').onchange=()=>{$('followNotice').textContent='';paint()};
+$('staffSchool').addEventListener('change',()=>{$('followNotice').textContent=''});
+$('reset').onclick=()=>{if(!confirm('Clear saved reports on this device? The shared school directory stays unchanged.'))return;db={...seed(),campuses:db.campuses};save();$('report').reset();$('staffSchool').value='';dates();$('receipt').textContent='';paint()};
+
+let simpleTimeEdited=false, simpleIndex, simpleGeoRun=0, simpleCity=null;
+let aliases={};try{aliases=JSON.parse(localStorage.getItem('bs-campus-alias-v1'))||{}}catch{}
+function simpleSchoolText(){
+ const city=$('classicGeo').checked,k=$('school').value;
+ $('simpleCampusName').textContent=city?(simpleCity||'Location selected'):(k?(Object.hasOwn(aliases,k)?aliases[k]:campusLabel(k)):'No school selected');
+ $('campusNickname').hidden=city||!k;$('campusAlias').value=Object.hasOwn(aliases,k)?aliases[k]:'';
+}
+$('saveCampusAlias').onclick=()=>{const id=$('school').value;if(!id)return;const name=$('campusAlias').value.trim();if(name)aliases[id]=name;else delete aliases[id];try{localStorage.setItem('bs-campus-alias-v1',JSON.stringify(aliases));$('receipt').textContent='Nickname updated on this device.'}catch{$('receipt').textContent='Nickname updated for this session only.'}simpleSchoolText();$('campusNickname').open=false;};
+
+$('simpleSchool').onclick=()=>{
+ const picker=$('simpleSchoolPicker');if($('classicGeo').checked){$('classicGeo').checked=false;$('classicGeo').onchange();}
+ picker.hidden=!picker.hidden;
+ $('simpleSchool').setAttribute('aria-expanded',String(!picker.hidden));
+ if(!picker.hidden)$('campusState').focus();
+};
+
+for(const id of ['day','time'])$(id).onchange=()=>{simpleTimeEdited=true;};
+function simpleDefaults(){
+ $('classicGeo').checked=false;if($('classicGeo').onchange)$('classicGeo').onchange();$('school').value='';$('reviewer').value='Not sure';simpleTimeEdited=false;dates();simpleSchoolText();
+}
+simpleDefaults();$('report').addEventListener('reset',()=>setTimeout(simpleDefaults,0));
+function setupCampusSearch(){
+ const state=$('campusState'),county=$('campusCounty'),query=$('campusQuery'),status=$('campusStatus'),results=$('campusResults'),custom=$('addCampus');
+ const cache=new Map();let serial=0,timer;
+ for(const code of regionCodes){const item=add(state,'option',regionByCode[code]);item.value=code}
+ function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+ function registered(item){
+  const [id,name,city,county,type,district]=item;
+  const prior=district==='0614400'?[...fusdSchools].find(x=>norm(x)===norm(name)):null;
+  return {key:prior||id,name:prior||name,city,county,type,district,state:state.value};
+ }
+ function pick(c){
+  db.campuses[c.key]=c;allowedSchools.add(c.key);save();
+  for(const id of ['staffSchool','monthlySchool']){const prev=$(id).value;fillSchools(id);$(id).value=prev}
+  $('school').value=c.key;simpleSchoolText();$('simpleSchoolPicker').hidden=true;
+  $('simpleSchool').setAttribute('aria-expanded','false');$('simpleSchool').focus();$('receipt').textContent='';
+ }
+ async function show(){
+  const turn=++serial,code=state.value,selected=county.value,q=norm(query.value);
+  results.replaceChildren();
+  if(!code||!q){status.textContent=code?'Type the first letter or more of the school name.':'Choose a state to search for a school.';return}
+  status.textContent='Searching schools…';
+  try{
+   if(!cache.has(code))cache.set(code,fetch('campuses/'+code+'.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{cache.delete(code);throw e}));
+   const shared=fetch('api/schools?state='+encodeURIComponent(code)+'&q='+encodeURIComponent(query.value.trim())).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>null);
+   const [raw,extras]=await Promise.all([cache.get(code),shared]);
+   const base=raw.map(([id,n,c,f,p])=>[p?'private:'+id:'public:'+id,n,c,f,p?'Private':'Public',p?'':id.slice(0,7)]);
+   const extra=extras||[],sharedOK=extras!==null;
+   if(turn!==serial)return;
+   const words=q.split(' '), all=[...base,...extra], matched=all.filter(([,name,,co])=>(!selected||selected===co)&&(q.length===1?norm(name).startsWith(q):words.every(w=>norm(name).includes(w))));
+   matched.sort((a,b)=>Number(!norm(a[1]).startsWith(q))-Number(!norm(b[1]).startsWith(q))||a[1].localeCompare(b[1]));
+   status.textContent=(matched.length?matched.length+' matching '+(matched.length===1?'school.':'schools.'):'No matches. Try another spelling or all counties.')+(!sharedOK?' Shared additions could not be loaded.':'');
+   for(const row of matched){const c=registered(row),button=add(results,'button',c.name+' · '+c.city+' · '+c.type+(c.key.startsWith('shared:')?' · community-added':''),'secondary campus-option');button.type='button';button.onclick=()=>pick(c)}
+  }catch{if(turn===serial)status.textContent='Couldn’t load the directory. Try again in a moment.'}
+ }
+ state.onchange=async()=>{
+  ++serial;const code=state.value;query.disabled=!code;custom.hidden=!code;custom.open=false;county.disabled=true;county.replaceChildren();add(county,'option','All counties').value='';show();
+  $('campusXml').hidden=!code;if(code)$('campusXml').href='api/schools.xml?state='+encodeURIComponent(code);
+  if(!code)return;
+  try{const r=await fetch('counties/'+code+'.json');const items=await r.json();if(state.value!==code)return;for(const [id,name] of items)add(county,'option',name).value=id;county.disabled=false}catch{}
+ };
+ county.onchange=show;
+ query.oninput=()=>{++serial;clearTimeout(timer);timer=setTimeout(show,180)};
+ $('saveCampus').onclick=async()=>{
+  const name=$('customCampusName').value.trim(),city=$('customCampusCity').value.trim(),code=state.value,co=county.value,btn=$('saveCampus');
+  if(!code||name.length<2||city.length<2){status.textContent='Choose a state, then enter the school name and city.';return}
+  btn.disabled=true;try{
+   const r=await fetch('api/schools',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,city,state:code,county:co,type:$('customCampusType').value})});const data=await r.json();if(!r.ok){status.textContent=data.error||'Couldn’t add the school.';return}
+   pick({...data,state:code});$('receipt').textContent='School saved to the shared directory.';
+  }catch{status.textContent='Couldn’t connect to the shared directory. The school was not saved.'}finally{btn.disabled=false}
+ };
+}
+
+function classicNearestArea(coords,index){
+ const {latitude:lat,longitude:lon,accuracy}=coords;
+ if(![lat,lon,accuracy].every(Number.isFinite)||accuracy<0||accuracy>3000)return null;
+ const lonScale=111320*Math.cos(lat*Math.PI/180);let best=15000**2,which=null;
+ for(const [y,x,city] of index.points){
+  const north=(y/10000-lat)*111320;if(north*north>best)continue;
+  const delta=x/10000-lon,d=north*north+(((delta+540)%360-180)*lonScale)**2;
+  if(d<=best){best=d;which=city;}
+ }
+ return which===null?null:index.areas[which];
+}
+$('classicGeo').onchange=async()=>{
+ const box=$('classicGeo'),run=++simpleGeoRun;
+ const status=$('classicGeoStatus'),tab=$('classicGeoTab');tab.hidden=true;status.textContent='';simpleCity=null;simpleSchoolText();
+ if(!box.checked)return;
+ $('simpleSchoolPicker').hidden=true;$('simpleSchool').setAttribute('aria-expanded','false');
+ if(window.self!==window.top){tab.hidden=false;status.textContent='Open in a new tab to use your city, or choose a school instead.';return;}
+ if(!navigator.geolocation){status.textContent='Location isn’t available. Choose a school instead.';return;}
+ status.textContent='Choose Allow if your browser asks.';
+ try{
+  const fix=await new Promise((ok,fail)=>navigator.geolocation.getCurrentPosition(ok,fail,{enableHighAccuracy:false,timeout:5500,maximumAge:0}));
+  if(run!==simpleGeoRun||!box.checked)return;
+  if(fix.coords.accuracy>3000){status.textContent='The location estimate is too broad. Choose a school instead.';return;}
+  if(!simpleIndex){const resp=await fetch('./location-index.bin');if(!resp.ok||!resp.body)throw Error('Location lookup unavailable');simpleIndex=await new Response(resp.body.pipeThrough(new DecompressionStream('gzip'))).json();}
+  if(run!==simpleGeoRun||!box.checked)return;
+  const area=classicNearestArea(fix.coords,simpleIndex);
+  simpleCity=area;simpleSchoolText();status.textContent=area?'Using nearby city: '+area+'. No school selected.':'No nearby city found. Choose a school instead.';
+ }catch(e){if(run!==simpleGeoRun||!box.checked)return;status.textContent=e?.code===1?'Location wasn’t allowed. You can choose a school instead.':'Couldn’t find your area. Choose a school instead.';}
+};
+$('report').onsubmit=e=>{e.preventDefault();if(!simpleTimeEdited)dates();const get=id=>$(id).value;const byLocation=$('classicGeo').checked;if(byLocation&&!simpleCity){$('receipt').textContent='Wait for a nearby city or choose a school instead.';return;}const r={school:byLocation?'Location only':get('school'),day:get('day'),time:get('time'),place:document.querySelector('input[name=incidentPlace]:checked')?.value||'',reviewer:get('reviewer'),kind:document.querySelector('input[name=kind]:checked')?.value||''};if(byLocation)r.city=simpleCity;
+if(!['Principal','Teacher','Counselor','Yard-duty staff','Facilities staff','FUSD Board (pattern summary)','Not sure'].includes(r.reviewer)){$('receipt').textContent='Choose who should review this, or select Not sure.';return}
+if(!byLocation&&!allowedSchools.has(r.school)){$('receipt').textContent='Choose a school or use your location.';if($('simpleSchoolPicker').hidden)$('simpleSchool').click();else $('campusState').focus();return}const now=new Date(),when=new Date(r.day+'T'+r.time);
+if(!r.place||!['I saw drugs','I saw vaping','I saw drugs or vaping','I saw bullying','I was bullied','A restroom needs cleaning'].includes(r.kind)||!Number.isFinite(when.getTime())||when>now){$('receipt').textContent='Choose a valid incident date and time that is not in the future.';return}
+if(db.rows.some(o=>schoolOf(o)===r.school&&o.day===r.day&&o.time===r.time&&o.place===r.place&&o.kind===r.kind&&(o.city||'')===(r.city||''))){$('receipt').textContent='That same report is already recorded on this device.';return}
+r.receivedAt=Date.now();db.rows.push(r);$('staffSchool').value=r.school;if(!byLocation)$('monthlySchool').value=r.school;const persisted=save();$('receipt').textContent=(persisted?'Report saved on this device.':'Report saved for this session only.')+' Review choice: '+r.reviewer+'.';const placeChosen=document.querySelector('input[name=incidentPlace]:checked');if(placeChosen)placeChosen.checked=false;const chosen=document.querySelector('input[name=kind]:checked');if(chosen)chosen.checked=false;if(byLocation){$('classicGeo').checked=false;$('classicGeo').onchange();}paint()};
+</script></html>
