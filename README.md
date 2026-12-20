@@ -1,25 +1,36 @@
 # Brave Space
 
-Safe space to speak up. Brave Space is an SI Challenge school reporting demo. Reports stay in the browser. The app doesn't send them to schools or districts. Use fictional scenarios when testing.
+Safe space to speak up. Brave Space is an SI Challenge school reporting demo.
+Use fictional scenarios: reports stay in your browser and are not sent to schools or districts.
 
 ## Run locally on your Mac
 
-Have Python 3, Node.js with npm, and Git installed. Start with:
+Clone this repository, or use **Code → Download ZIP** on GitHub and unzip it.
+Open Terminal in the project folder and run:
 
 ```sh
-git clone https://github.com/vismaysrinivas/brave-space.git
-cd brave-space
+python3 -m http.server 8787 --bind 127.0.0.1 --directory web
+```
+
+Leave Terminal open and visit [Brave Space on this computer](http://localhost:8787/).
+No API key is needed. The static preview includes reporting, analysis, and public policy
+sources. Shared school additions require the optional local server below.
+
+## Optional local server
+
+To try the school directory database locally, install Python 3 and Node.js/npm, then run:
+
+```sh
 python3 scripts/build-worker.py
 npx wrangler@4 d1 migrations apply DB --config wrangler.local.jsonc --local
 npx wrangler@4 dev --config wrangler.local.jsonc
 ```
 
-Keep Terminal running and open [Brave Space on this computer](http://localhost:8787/). The database is local; it does not connect to the hosted app. To run just the student demo and public-data views with no Node setup or GPT, run `python3 -m http.server 8787 --bind 127.0.0.1 --directory web` instead.
+This database is only on your computer. It does not connect to the hosted app.
 
-## Optional: turn on GPT for policy comparisons
+## Policy tools
 
-1. If you've shared an API key in a message before, revoke it. Create a fresh project key under an account you are allowed to use. API calls can cost money.
-2. Run `cp .dev.vars.example .dev.vars`. Open `.dev.vars` in a text editor, put the new key between the quotes next to `OPENAI_API_KEY`, and change `POLICY_AI_ENABLED` to `"true"`.
-3. Restart Wrangler. Open **Policy changes → Compare with GPT**. Student reports are not sent to the model.
-
-The root `.dev.vars` is ignored by Git. Never put a key in GitHub, browser code, or a chat message. See [Cloudflare's local secrets guide](https://developers.cloudflare.com/workers/local-development/environment-variables/) and [policy configuration](config/README.md).
+**Compare sources** and **Compare two states** use public policy references.
+The Policy explainer also offers optional on-device assistance in supported
+Chrome browsers. It does not use student reports. Hosted GPT comparison is not
+available, and no OpenAI key is needed.

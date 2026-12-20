@@ -1,3 +1,0 @@
-# Copy this file to .dev.vars. Keep the real key out of Git, even in a private repository.
-OPENAI_API_KEY=""
-POLICY_AI_ENABLED="false"

@@ -2,7 +2,7 @@ const clean=s=>typeof s==='string'?s.trim().replace(/\s+/g,' '):'';
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 function bytes(chunk){return Uint8Array.from(atob(chunk),c=>c.charCodeAt(0))}
-const mime={html:'text/html; charset=utf-8',json:'application/json',bin:'application/octet-stream'};
+const mime={html:'text/html; charset=utf-8',json:'application/json',webp:'image/webp',bin:'application/octet-stream'};
 function asset(path){
  const ext=path.split('.').at(-1), raw=bytes(ASSETS[path]);
  return new Response(raw,{encodeBody:'manual',headers:{'Content-Type':mime[ext]||mime.bin,...(ext==='bin'?{}:{'Content-Encoding':'gzip'}),'Cache-Control':ext==='html'?'no-cache':'private, max-age=3600','X-Content-Type-Options':'nosniff'}});
@@ -62,23 +62,36 @@ async function policyGpt(req,url,env){
  const decoder=new TextDecoder();let bytes=0,body='';
  while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.length;if(bytes>1024){await reader.cancel();return json({error:'Selection is too long.'},413)}body+=decoder.decode(value,{stream:true})}body+=decoder.decode();
  let selected;try{selected=JSON.parse(body)}catch{return json({error:'Invalid selection.'},400)}
- const ref=await decode('policy-reference.json'),areas=selected?.areas,focus=selected?.focus;
- if(!Array.isArray(areas)||areas.length<1||areas.length>2||new Set(areas).size!==areas.length||areas.some(a=>typeof a!=='string'||!Object.hasOwn(ref,a))||!Object.hasOwn(policyGptQuestions,focus))return json({error:'Choose one or two states and a listed question.'},400);
- const evidence=areas.flatMap(area=>[
-  ...(POLICY_NOTES.dated[area]||[]).map(([date,scope,text,label,url])=>({area,kind:'Dated change',text:date+' · '+scope+' · '+text,label,url})),
-  {area,kind:'Existing provisions, not a dated change',text:ref[area].measures.map(i=>POLICY_NOTES.labels[i]).join('; '),label:'StopBullying.gov · '+area,url:ref[area].source}
- ]).map((e,i)=>({...e,id:'S'+(i+1)}));
+ const isLocal=Array.isArray(selected?.local),areas=isLocal?selected.local:selected?.areas,focus=selected?.focus;
+ const ref=await decode(isLocal?'local-policy-reference.json':'policy-reference.json');
+ if(!Array.isArray(areas)||areas.length<(isLocal?2:1)||areas.length>2||new Set(areas).size!==areas.length||areas.some(a=>typeof a!=='string'||!Object.hasOwn(ref,a))||!Object.hasOwn(policyGptQuestions,focus))return json({error:'Choose different listed places and a listed question.'},400);
+ const evidence=areas.flatMap(area=>isLocal
+  ? ref[area].rows.map(([date,kind,text,label,url])=>({area:ref[area].name,kind:ref[area].scope+' · '+kind,text:date+' · '+text,label,url}))
+  : [...(POLICY_NOTES.dated[area]||[]).map(([date,scope,text,label,url])=>({area,kind:'Dated change',text:date+' · '+scope+' · '+text,label,url})),
+    {area,kind:'Existing provisions, not a dated change',text:ref[area].measures.map(i=>POLICY_NOTES.labels[i]).join('; '),label:'StopBullying.gov · '+area,url:ref[area].source}]
+ ).map((e,i)=>({...e,id:'S'+(i+1)}));
  const hour=Math.floor(Date.now()/3600000);
  const slot=await env.DB.prepare('INSERT INTO policy_ai_usage(id,hour_slot,request_count) VALUES(1,?,1) ON CONFLICT(id) DO UPDATE SET hour_slot=excluded.hour_slot,request_count=CASE WHEN hour_slot=excluded.hour_slot THEN request_count+1 ELSE 1 END WHERE hour_slot<>excluded.hour_slot OR request_count<? RETURNING request_count').bind(hour,POLICY_AI.requestsPerHour).first();
  if(!slot)return json({error:'The shared GPT limit was reached. Try again later or use the source-based comparison.'},429);
  const ids=evidence.map(x=>x.id),schema={type:'object',properties:{points:{type:'array',items:{type:'object',properties:{text:{type:'string'},sources:{type:'array',items:{type:'string',enum:ids}}},required:['text','sources'],additionalProperties:false}}},required:['points'],additionalProperties:false};
  const response=await fetch('https://api.openai.com/v1/responses',{method:'POST',signal:AbortSignal.timeout(20000),headers:{'Authorization':'Bearer '+env.OPENAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({
   model:POLICY_AI.model,store:false,reasoning:{effort:'minimal'},max_output_tokens:POLICY_AI.maxOutputTokens,
-  instructions:'Summarize school bullying policies for a middle-school audience. Compare the meaning even when wording differs. Write up to three short plain-text points. Cite each point with the source IDs supplied. Distinguish dated changes from existing provisions and state rules from a local district rule. Never infer that unlisted provisions do not exist or that policies are effective. State what the supplied excerpts do not establish. Do not add dates, obligations, or timelines not stated in the supplied source notes. Do not include links in generated prose.',
-  input:JSON.stringify({question:policyGptQuestions[focus],states:areas,evidence:evidence.map(({id,area,kind,text})=>({id,area,kind,text}))}),
+  instructions:'Summarize school bullying policies for a middle-school audience. Compare the meaning even when wording differs. Write up to three short plain-text points. Cite each point with the source IDs supplied. Distinguish dated policy changes, existing procedures, and program announcements. Identify the scope: a school practice, district rule, city law, or state policy. Do not imply a retail rule governs school discipline or that a government reporting requirement is a student complaint route. Never infer that unlisted provisions do not exist or that policies are effective. State what the supplied excerpts do not establish. Do not add dates, obligations, or timelines not stated in the supplied source notes. Do not include links in generated prose.',
+  input:JSON.stringify({question:policyGptQuestions[focus],places:areas.map(a=>isLocal?ref[a].name:a),evidence:evidence.map(({id,area,kind,text})=>({id,area,kind,text}))}),
   text:{format:{type:'json_schema',name:'policy_comparison',strict:true,schema}}
  })});
- if(!response.ok)return json({error:'GPT could not complete this request. The source-based comparison is still available.'},502);
+ if(!response.ok){
+  const failure=await response.json().catch(()=>null);
+  const code=failure?.error?.code;
+  const message=typeof failure?.error?.message==='string'?failure.error.message:'';
+  const issue=response.status===401?'key_rejected'
+   :code==='insufficient_quota'?'quota'
+   :response.status===429?'rate_limited'
+   :response.status===403||code==='model_not_found'||/organization must be verified|verify your organization/i.test(message)?'model_access'
+   :response.status===400?'request_rejected':'upstream_unavailable';
+  const help={key_rejected:'GPT could not authenticate the saved key.',quota:'GPT API quota or billing is unavailable for this project.',rate_limited:'GPT is temporarily rate limited.',model_access:'This API project does not have access to the configured GPT model.',request_rejected:'GPT rejected the comparison request.',upstream_unavailable:'GPT is temporarily unavailable.'};
+  return json({error:help[issue],issue},502);
+ }
  const result=await response.json(),raw=result.output?.flatMap(x=>x.type==='message'?x.content||[]:[]).filter(x=>x.type==='output_text').map(x=>x.text).join('');
  let points;try{points=JSON.parse(raw).points}catch{}
  if(!Array.isArray(points)||!points.length||points.length>3||points.some(x=>typeof x.text!=='string'||!x.text.trim()||x.text.length>650||!Array.isArray(x.sources)||!x.sources.length||!x.sources.every(id=>ids.includes(id))))return json({error:'GPT did not return a usable, source-linked answer.'},502);
@@ -87,7 +100,6 @@ async function policyGpt(req,url,env){
 
 export default {async fetch(req,env){
  const url=new URL(req.url);
- if(url.pathname==='/api/policy-ai')try{return await policyGpt(req,url,env)}catch{return json({error:'The GPT option is temporarily unavailable. You can still use the source-based comparison.'},503)}
 
  if(url.pathname==='/api/schools'||url.pathname==='/api/schools.xml')try{return await shared(req,url,env)}catch{return json({error:'Shared directory is temporarily unavailable.'},503)}
  if(req.method!=='GET'&&req.method!=='HEAD')return new Response('Method not allowed',{status:405});

@@ -1,0 +1,94 @@
+{
+  "ps59": {
+    "name": "P.S. 059 Beekman Hill International",
+    "scope": "School · Manhattan, New York City",
+    "rows": [
+      [
+        "Current school listing",
+        "Campus reporting route",
+        "The school's official profile identifies a Respect for All liaison and links to the school's bullying-reporting guidance.",
+        "NYC Public Schools · P.S. 059 profile",
+        "https://www.schools.nyc.gov/schools/M059"
+      ]
+    ]
+  },
+  "ps198": {
+    "name": "P.S. 198 Isidor E. Ida Straus",
+    "scope": "School · Manhattan, New York City",
+    "rows": [
+      [
+        "Current school listing",
+        "Campus reporting route",
+        "The school's official profile lists a Respect for All liaison and links to guidance for reporting bullying.",
+        "NYC Public Schools · P.S. 198 profile",
+        "https://www.schools.nyc.gov/schools/M198"
+      ]
+    ]
+  },
+  "sfusd": {
+    "name": "San Francisco Unified School District",
+    "scope": "School district · California",
+    "rows": [
+      [
+        "March 28, 2024",
+        "District policy update",
+        "SFUSD announced updates to bullying and harassment guidance, including cyber sexual bullying and routes for a student, guardian, or witness to report to school staff.",
+        "SFUSD · District policy updates",
+        "https://www.sfusd.edu/announcements/2024-03-28-important-updates-district-policies-and-procedures"
+      ],
+      [
+        "Current guidance",
+        "District reporting and response",
+        "The district regulation directs school employees who observe an incident to report it to the principal within one business day, even if the student has not filed a complaint.",
+        "SFUSD · Administrative regulation on bullying",
+        "https://www.sfusd.edu/know-your-rights/bullying-harassment/administrative-regulation-bullying"
+      ]
+    ]
+  },
+  "nycps": {
+    "name": "New York City Public Schools",
+    "scope": "School system · New York",
+    "rows": [
+      [
+        "April 3, 2025",
+        "Program announcement",
+        "NYC Public Schools announced a student-led anti-bullying and anti-vaping initiative for the 2025–26 school year, with particular attention to cyberbullying.",
+        "NYC Public Schools · NYCPS Cares launch",
+        "https://www.schools.nyc.gov/home/2025/04/03/schools-chancellor-aviles-ramos-announces-signature-initiative-to-address-systemic-inequities-in-schools"
+      ],
+      [
+        "Current guidance",
+        "School-system reporting and response",
+        "Families can report to a school's Respect for All liaison or through the online complaint form. NYC Public Schools describes investigation and follow-up with the family of the student targeted.",
+        "NYC Public Schools · Respect for All",
+        "https://www.schools.nyc.gov/school-life/school-environment/respect-for-all"
+      ]
+    ]
+  },
+  "nyc": {
+    "name": "City of New York",
+    "scope": "City government · New York",
+    "rows": [
+      [
+        "January 11, 2018",
+        "Municipal law enacted",
+        "Local Law 51 required the education department to report twice a year on student-to-student bullying and related complaints and include an annual summary of resources, trends and training completion.",
+        "New York City Council · Local Law 51 of 2018",
+        "https://legistar.council.nyc.gov/LegislationDetail.aspx?GUID=A49E6BA9-F767-461E-9DF7-A60671249819&ID=3196969"
+      ]
+    ]
+  },
+  "sf": {
+    "name": "City and County of San Francisco",
+    "scope": "City government · California",
+    "rows": [
+      [
+        "June 25, 2019",
+        "Municipal ordinance passed",
+        "Ordinance 122-19 restricted sale and distribution of e-cigarettes that require but lack federal marketing authorization. This is a retail rule, not a school discipline policy.",
+        "San Francisco Department of Public Health · Regulations for Retail Tobacco Sales",
+        "https://www.sf.gov/sites/default/files/2024-03/Rules_for_SFHC_19_Tobacco_Retail_Permits.pdf#page=12"
+      ]
+    ]
+  }
+}
