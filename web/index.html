@@ -304,7 +304,7 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 .policy-extra>summary{font-weight:700;cursor:pointer;margin-bottom:.55rem}
 </style>
 <a class="skip-to-main" href="#mainContent">Skip to main content</a>
-<header id="siteHeader"><div class="brand"><img class="brave-logo" src="brave-space-shield.webp" alt="Brave Space" width="550" height="376"><small class="brand-tagline">Safe space to speak up</small></div><div class="header-controls"><nav aria-label="Main navigation"><button type="button" id="studentTab" aria-pressed="true" aria-controls="studentView">Report a concern</button><button type="button" id="analysisTab" aria-pressed="false" aria-controls="analysisView">Analysis</button><button type="button" id="alertsTab" aria-pressed="false" aria-controls="analysisPatterns">Alert Subscriptions</button></nav><label class="theme-control" for="siteTheme"><span>Theme</span><select id="siteTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
+<header id="siteHeader"><div class="brand"><img class="brave-logo" src="brave-space-shield.webp" alt="Brave Space" width="550" height="376"><small class="brand-tagline">Safe space to speak up</small></div><div class="header-controls"><nav aria-label="Main navigation"><button type="button" id="studentTab" aria-pressed="true" aria-controls="studentView">Report a concern</button><button type="button" id="analysisTab" aria-pressed="false" aria-controls="analysisView">Safety Dashboard</button><button type="button" id="alertsTab" aria-pressed="false" aria-controls="analysisPatterns">Alert Subscriptions</button></nav><label class="theme-control" for="siteTheme"><span>Theme</span><select id="siteTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
 <script>
 (()=>{const control=document.getElementById('siteTheme'),root=document.documentElement;control.value=root.dataset.theme||'light';control.addEventListener('change',()=>{const theme=control.value==='dark'?'dark':'light';root.dataset.theme=theme;try{localStorage.setItem('brave-space-theme',theme)}catch{}})})();
 </script>
@@ -332,7 +332,7 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <div id="receipt" role="status" aria-live="polite" aria-atomic="true"></div></div></form></div>
 <p class="report-foot">Saving a report doesn’t notify your school. For a real concern, tell a trusted adult.</p></section>
 <section id="analysisView" hidden>
-<div class="hero themed-hero"><div class="themed-copy"><h1 id="analysisHeading" tabindex="-1">U.S.-wide analysis</h1><p>Zoom in from the country to a state or city, or look up a school’s data.</p></div></div>
+<div class="hero themed-hero"><div class="themed-copy"><h1 id="analysisHeading" tabindex="-1">Safety Dashboard</h1><p>Zoom in from the country to a state or city, or look up a school’s data.</p></div></div>
 <section class="card panel" aria-label="Analysis filters">
 <div class="drill-picker">
 <div class="drill-intro">
@@ -409,7 +409,7 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <details class="card panel" id="policyView" aria-labelledby="policyHeading">
 <summary id="policyHeading">Policy changes · last 12 months</summary>
 <p class="muted">Dated changes and implementation milestones from official sources. This is a starter list, not a scan of every school. It is separate from report counts and does not show whether a policy worked.</p>
-<label>Policy location<select id="policyTimelineArea"><option value="current">Current Analysis area</option><option value="all">All listed locations</option></select></label>
+<label>Policy location<select id="policyTimelineArea"><option value="current">Current dashboard area</option><option value="all">All listed locations</option></select></label>
 <p id="policyTimelineStatus" class="muted" role="status"></p>
 <ol id="policyTimeline" class="policy-timeline"></ol>
 <details class="policy-extra"><summary>Compare or explain public policy sources</summary>
