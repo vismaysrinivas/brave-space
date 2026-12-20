@@ -291,9 +291,20 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 [data-theme="dark"] .drill-toggle-track{background:#2e3d5e}
 [data-theme="dark"] .drill-toggle input:checked + .drill-toggle-track{background:#6049b8}
 @media(prefers-reduced-motion:reduce){.drill-toggle-track,.drill-toggle-track::after,.drill-segments::before{transition:none}}
+
+#policyView>summary{font-size:clamp(1.1rem,3.8vw,1.45rem);font-weight:830;cursor:pointer}
+#policyView>label{max-width:25rem;margin-top:.65rem}
+.policy-timeline{padding:0 0 0 .9rem;list-style:none;border-left:3px solid #8e68cc}
+.policy-timeline li{position:relative;margin:0 0 .65rem;padding:.55rem .7rem;border:1px solid #8295aa88;border-radius:.55rem}
+.policy-timeline li::before{content:"";position:absolute;left:-1.29rem;top:.83rem;width:.63rem;height:.63rem;background:#7048b2;border-radius:50%;border:2px solid #f3e8ff}
+.policy-timeline h3{margin:.22rem 0;font-size:1.05rem}
+.policy-timeline p{margin:.3rem 0}
+.policy-timeline time{font-weight:760}
+.policy-extra{margin-top:.9rem}
+.policy-extra>summary{font-weight:700;cursor:pointer;margin-bottom:.55rem}
 </style>
 <a class="skip-to-main" href="#mainContent">Skip to main content</a>
-<header id="siteHeader"><div class="brand"><img class="brave-logo" src="brave-space-shield.webp" alt="Brave Space" width="550" height="376"><small class="brand-tagline">Safe space to speak up</small></div><div class="header-controls"><nav aria-label="Main navigation"><button type="button" id="studentTab" aria-pressed="true" aria-controls="studentView">Report a concern</button><button type="button" id="analysisTab" aria-pressed="false" aria-controls="analysisView">Analysis</button><button type="button" id="policyTab" aria-pressed="false" aria-controls="policyView">Policy changes</button><button type="button" id="alertsTab" aria-pressed="false" aria-controls="analysisPatterns">Alert Subscriptions</button></nav><label class="theme-control" for="siteTheme"><span>Theme</span><select id="siteTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
+<header id="siteHeader"><div class="brand"><img class="brave-logo" src="brave-space-shield.webp" alt="Brave Space" width="550" height="376"><small class="brand-tagline">Safe space to speak up</small></div><div class="header-controls"><nav aria-label="Main navigation"><button type="button" id="studentTab" aria-pressed="true" aria-controls="studentView">Report a concern</button><button type="button" id="analysisTab" aria-pressed="false" aria-controls="analysisView">Analysis</button><button type="button" id="alertsTab" aria-pressed="false" aria-controls="analysisPatterns">Alert Subscriptions</button></nav><label class="theme-control" for="siteTheme"><span>Theme</span><select id="siteTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
 <script>
 (()=>{const control=document.getElementById('siteTheme'),root=document.documentElement;control.value=root.dataset.theme||'light';control.addEventListener('change',()=>{const theme=control.value==='dark'?'dark':'light';root.dataset.theme=theme;try{localStorage.setItem('brave-space-theme',theme)}catch{}})})();
 </script>
@@ -346,6 +357,7 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <label class="map-filter">Data to display<select id="usSource"><option value="sample">Fictional sample data</option><option value="local">Reports in this browser</option></select></label>
 <label class="map-filter">Month<input type="month" id="usMonth" required></label>
 </div>
+<div class="actions"><button type="button" class="secondary" id="analysisPolicyJump">Policy changes · last 12 months</button></div>
 <div class="actions" id="usDrillNav" aria-label="Map drill-down"><button type="button" class="secondary" id="usBackCountry" hidden>Back to U.S. map</button><button type="button" class="secondary" id="usBackState" hidden>Back to state map</button></div>
 </section>
 <section id="analysisAreaPane" aria-label="School data" hidden>
@@ -394,6 +406,27 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 </section>
 <section id="monthlyView" aria-labelledby="usMonthlyHeading" hidden><div class="card panel"><h2 id="usMonthlyHeading" tabindex="-1">Monthly school report</h2><p class="muted">Pick a school and month to review reports saved in this browser. Nothing is sent automatically.</p></div>
 <section class="card"><div class="fields"><label>School<select id="monthlySchool"></select></label><label>Month<input type="month" id="reportMonth" required></label></div><section class="monthly-heat" aria-labelledby="monthlyHeatTitle"><h2 id="monthlyHeatTitle">U.S. heat map</h2><p class="muted"><strong>Simulated examples, not real incidents.</strong> This map is separate from the selected school’s practice reports.</p><div class="monthly-controls"><label>Concern<select id="monthlyHeatMetric"><option>Bullying</option><option>Vaping</option><option>Drugs</option><option>Restroom cleanliness</option><option>Drugs or vaping</option><option>Bad touch</option></select></label><label>State or territory<select id="monthlyHeatArea"><option value="">Choose an area</option></select></label></div><div id="monthlyHeatMap"></div><div id="monthlyHeatLegend" class="monthly-heat-legend"></div><p id="monthlyHeatDetail" class="monthly-heat-detail" role="status"></p><button type="button" class="secondary" id="policyFromMonthly">Explore state policies and trends</button></section><div id="monthlyReport" aria-live="polite"></div><div class="actions"><button id="downloadMonthly" class="primary">Download summary CSV</button><button id="previewMonthly" class="secondary">Preview email route</button></div></section></section>
+<details class="card panel" id="policyView" aria-labelledby="policyHeading">
+<summary id="policyHeading">Policy changes · last 12 months</summary>
+<p class="muted">Dated changes and implementation milestones from official sources. This is a starter list, not a scan of every school. It is separate from report counts and does not show whether a policy worked.</p>
+<label>Policy location<select id="policyTimelineArea"><option value="current">Current Analysis area</option><option value="all">All listed locations</option></select></label>
+<p id="policyTimelineStatus" class="muted" role="status"></p>
+<ol id="policyTimeline" class="policy-timeline"></ol>
+<details class="policy-extra"><summary>Compare or explain public policy sources</summary>
+<section class="card panel" aria-labelledby="localPolicyTitle">
+<h2 id="localPolicyTitle" tabindex="-1">School, district, and city policies</h2>
+<p class="muted">Compare two places from this starter set of official sources. A campus listing shows how to report; it does not prove the school changed its policy.</p>
+<div class="fields"><label>First place<select id="localPolicyFirst"></select></label><label>Second place<select id="localPolicySecond"></select></label></div>
+<div class="actions"><button type="button" class="secondary" id="localPolicySources">Compare sources</button></div>
+<p id="localPolicyStatus" role="status"></p><div id="localPolicyFacts" class="chart-grid"></div>
+</section>
+<section class="card panel" aria-labelledby="helperTitle"><h2 id="helperTitle">Policy explainer</h2>
+<p class="muted">Get a plain-language explanation or compare two states using public sources. Student reports are never used.</p>
+<div class="fields"><label>State or territory<select id="helperArea"></select></label><label>Compare with<select id="helperCompareArea"></select></label>
+<label>Question<select id="helperFocus"><option value="changes">What changed?</option><option value="handling">How are concerns handled?</option><option value="prevention">What prevention and support measures are listed?</option></select></label></div>
+<label class="report-location-check"><input type="checkbox" id="helperAI"> Use on-device AI if it’s ready in Chrome</label>
+<div class="actions"><button type="button" class="primary" id="helperExplain">Explain a policy</button><button type="button" class="secondary" id="helperCompare">Compare two states</button></div>
+<p id="helperStatus" role="status"></p><div id="helperAnswer"></div></section></details></details>
 </section>
 <section id="analysisPatterns" aria-labelledby="analysisPatternsTitle" hidden>
 <div class="hero themed-hero"><div class="themed-copy"><h1 id="analysisPatternsTitle" tabindex="-1">Alert Subscriptions</h1><p>Set thresholds for repeat reports by area and concern.</p></div></div>
@@ -435,32 +468,7 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <label>Show reports<select id="followFilter"><option value="all">All reports</option><option value="attention">Need attention</option><option value="resolved">Verified resolved</option></select></label>
 <p id="followNotice" role="status"></p><div id="recent" class="follow-queue"></div></section></section>
 <section id="boardView" hidden><div class="hero themed-hero"><div class="themed-copy"><div class="kicker">FUSD Board demo</div><h1>District patterns at a glance.</h1><p>Totals from fictional practice reports entered for real school choices. Individual reports, exact times, and locations are not shown here.</p></div><svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true"><circle cx="151" cy="64" r="60" fill="#24486d"/><path d="M28 72q0-13 13-13h50q12 0 12 12v27q0 12-12 12H65l-19 11v-11h-5q-13 0-13-13z" fill="#6ca9be"/><path d="M81 21q0-14 14-14h91q15 0 15 15v44q0 15-15 15h-12v17l-27-17H96q-15 0-15-15z" fill="#d1f3e9"/><path d="M142 31c-8-11-22-3-18 7 3 9 18 19 18 19s15-10 18-19c4-10-10-18-18-7z" fill="#d15573"/><path d="M47 81h35M47 93h23" stroke="#172e51" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="87" r="5" fill="#ffc653"/><circle cx="70" cy="33" r="4" fill="#ffc653"/></svg></div><section class="card"><h2>District analysis</h2><p class="muted">District pattern totals are now in Analysis.</p><button type="button" class="secondary" id="boardOpenPatterns">Open district alert subscriptions</button> <button type="button" class="secondary" id="policyFromBoard">Explore state policies and trends</button></section></section>
-<section id="policyView" hidden>
-<div class="hero themed-hero"><div class="themed-copy"><div class="kicker">Public sources</div><h1 id="policyHeading" tabindex="-1">Policy changes</h1><p>Explore what governments and districts have documented, next to a separate map of report counts.</p></div></div>
-<section class="card page-links" aria-labelledby="policyJumpsHeading">
-<h2 id="policyJumpsHeading">Go directly to</h2>
-<div class="page-link-grid" id="policyJumps">
-<button type="button" data-heading="localPolicyTitle"><strong>Compare local policies</strong><span>Schools, districts, and cities.</span></button>
-<button type="button" data-heading="statePolicyHeading"><strong>State report map</strong><span>Choose a state and see the report trend.</span></button>
-</div></section>
-<section class="card panel" aria-labelledby="localPolicyTitle">
-<h2 id="localPolicyTitle" tabindex="-1">School, district, and city policies</h2>
-<p class="muted">Compare two places from this starter set of official sources. A campus listing shows how to report; it does not prove the school changed its policy.</p>
-<div class="fields"><label>First place<select id="localPolicyFirst"></select></label><label>Second place<select id="localPolicySecond"></select></label></div>
-<div class="actions"><button type="button" class="secondary" id="localPolicySources">Compare sources</button></div>
-<p id="localPolicyStatus" role="status"></p><div id="localPolicyFacts" class="chart-grid"></div>
-</section>
-<section class="card panel" aria-labelledby="helperTitle"><h2 id="helperTitle">Policy explainer</h2>
-<p class="muted">Get a plain-language explanation or compare two states using public sources. Student reports are never used.</p>
-<div class="fields"><label>State or territory<select id="helperArea"></select></label><label>Compare with<select id="helperCompareArea"></select></label>
-<label>Question<select id="helperFocus"><option value="changes">What changed?</option><option value="handling">How are concerns handled?</option><option value="prevention">What prevention and support measures are listed?</option></select></label></div>
-<label class="report-location-check"><input type="checkbox" id="helperAI"> Use on-device AI if it’s ready in Chrome</label>
-<div class="actions"><button type="button" class="primary" id="helperExplain">Explain a policy</button><button type="button" class="secondary" id="helperCompare">Compare two states</button></div>
-<p id="helperStatus" role="status"></p><div id="helperAnswer"></div></section><section class="card panel"><h2 id="statePolicyHeading" tabindex="-1">U.S. report heat map</h2><div class="fields"><label>State or territory<select id="policyArea"></select></label><label>Month<input id="policyMonth" type="month"></label><label>Data source<select id="policyMode"><option value="sample">Simulated examples</option><option value="local">Reports saved on this device</option></select></label><label>Concern<select id="policyMetric"><option value="all">All concerns</option></select></label></div>
-<p id="policySummary" role="status"></p><div id="policyMap"></div><p class="monthly-heat-legend" aria-label="Map legend"><span class="monthly-legend-item"><i style="background:#8cd5a6"></i>Zero reports in selected data</span><span class="monthly-legend-item"><i style="background:#eef1f2"></i>No data</span><span class="monthly-legend-item"><i style="background:#a22a3d"></i>More reports</span></p>
-<p class="muted">These counts are simulated or limited to this device, not statewide school statistics.</p>
-<div id="policyTrend"></div></section><section class="card panel" id="policyInfo" aria-live="polite"></section>
-</section><section id="emailView" hidden><div class="hero themed-hero"><div class="themed-copy"><div class="kicker">Delivery preview · sending is off</div><h1>See where email would go.</h1><p>Brave Space has no connected email account, sending service, or delivery schedule. Saved previews stay in this browser and are never sent.</p></div><svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true"><circle cx="151" cy="64" r="60" fill="#24486d"/><path d="M28 72q0-13 13-13h50q12 0 12 12v27q0 12-12 12H65l-19 11v-11h-5q-13 0-13-13z" fill="#6ca9be"/><path d="M81 21q0-14 14-14h91q15 0 15 15v44q0 15-15 15h-12v17l-27-17H96q-15 0-15-15z" fill="#d1f3e9"/><path d="M142 31c-8-11-22-3-18 7 3 9 18 19 18 19s15-10 18-19c4-10-10-18-18-7z" fill="#d15573"/><path d="M47 81h35M47 93h23" stroke="#172e51" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="87" r="5" fill="#ffc653"/><circle cx="70" cy="33" r="4" fill="#ffc653"/></svg></div>
+<section id="emailView" hidden><div class="hero themed-hero"><div class="themed-copy"><div class="kicker">Delivery preview · sending is off</div><h1>See where email would go.</h1><p>Brave Space has no connected email account, sending service, or delivery schedule. Saved previews stay in this browser and are never sent.</p></div><svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true"><circle cx="151" cy="64" r="60" fill="#24486d"/><path d="M28 72q0-13 13-13h50q12 0 12 12v27q0 12-12 12H65l-19 11v-11h-5q-13 0-13-13z" fill="#6ca9be"/><path d="M81 21q0-14 14-14h91q15 0 15 15v44q0 15-15 15h-12v17l-27-17H96q-15 0-15-15z" fill="#d1f3e9"/><path d="M142 31c-8-11-22-3-18 7 3 9 18 19 18 19s15-10 18-19c4-10-10-18-18-7z" fill="#d15573"/><path d="M47 81h35M47 93h23" stroke="#172e51" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="87" r="5" fill="#ffc653"/><circle cx="70" cy="33" r="4" fill="#ffc653"/></svg></div>
 <div class="grid"><section class="card"><h2>District route</h2><label>School district<select id="emailDistrict"></select></label><div id="emailRoute" class="panel" aria-live="polite"></div><button id="saveEmailPreview" class="secondary">Save unsent preview</button><p id="previewSaved" role="status"></p></section>
 <aside class="card"><h2>Coverage</h2><p>Only contacts published by a district are listed. A published address does not authorize report delivery.</p></aside></div>
 <section class="card panel"><h2>Preview history</h2><p class="muted">Only previews appear here. There are no outgoing or scheduled emails.</p><div id="emailHistory"></div></section></section>
@@ -678,7 +686,7 @@ function heatFill(i,n,max){
  if(n===0)return heatPalettes[i][1];
  return heatPalettes[i][Math.min(4,Math.max(1,Math.ceil(n/Math.max(1,max)*4)))];
 }
-async function loadGeo(){if(geo||geoPending)return;geoPending=true;try{const r=await fetch('us-geography.json');if(!r.ok)throw Error();geo=await r.json()}catch{}finally{geoPending=false;if(!$('analysisView').hidden&&!$('usView').hidden)paintUS();if(!$('analysisView').hidden&&!$('monthlyView').hidden)paintMonthlyMap(false);if(!$('policyView').hidden)drawPolicy(false)}}
+async function loadGeo(){if(geo||geoPending)return;geoPending=true;try{const r=await fetch('us-geography.json');if(!r.ok)throw Error();geo=await r.json()}catch{}finally{geoPending=false;if(!$('analysisView').hidden&&!$('usView').hidden)paintUS();if(!$('analysisView').hidden&&!$('monthlyView').hidden)paintMonthlyMap(false);if($('policyView').open)paintPolicyTimeline()}}
 
 let monthlyArea='';
 function paintMonthlyMap(load=true){
@@ -872,7 +880,7 @@ function setupUS(){
  picker.value=US;$('usLevel').value='country';$('usSource').value='sample';$('usMonth').value=daysAgo(0).slice(0,7);$('usMonth').max=$('usMonth').value;
  $('drillToggle').onchange=()=>chooseDrillLevel($('drillToggle').checked?lastDrillLevel:'country');
  $('drillLevelGroup').onchange=e=>{if(e.target.name==='drillLevel')chooseDrillLevel(e.target.value)};
- $('usArea').onchange=()=>{$('usCity').value='';paintUS()};
+ $('usArea').onchange=()=>{$('usCity').value='';paintUS();if($('policyView').open)paintPolicyTimeline()};
  $('usCity').onchange=()=>{const c=heatCities(db.rows,$('usMonth').value,$('usSource').value).find(c=>heatCityKey(c)===$('usCity').value);if(c)drillCity(c);else paintUS()};
  for(const id of ['usSource','usMonth','usConcern'])$(id).onchange=paintUS;
  $('usBackCountry').onclick=()=>{$('usArea').value=US;$('usCity').value='';chooseDrillLevel('country');$('drillToggle').focus()};
@@ -958,74 +966,50 @@ const policyDated={
  'New York':[['July 2025','District regulation · New York City schools, A-413','New York City Public Schools updated its rules to prohibit student use of personal internet-enabled electronic devices during the school day. This is a city district measure, not a statewide policy entry.','New York City Public Schools','https://www.schools.nyc.gov/docs/default-source/default-document-library/a-413-english.pdf']]
 };
 const policyLabels=['Clear prohibition','Definition of bullying','Where the policy applies','Protected groups','Districts must adopt a policy','Reporting and investigation steps','Consequences','Communicating the policy','Support and safeguards','Reviewing and updating policies','Student prevention education','Employee training','Parent involvement'];
-const policyDemoHistory={Oregon:[[2,1,0,0,0],[1,0,0,0,0],[0,0,0,0,0]],California:[[8,4,1,6,0],[10,5,1,7,0],[12,5,2,8,0]]};
-let policySource=null,policyLoading=false,policySourceError=false;
-function policyMonth(end,delta){const [y,m]=end.split('-').map(Number);const d=new Date(y,m-1+delta,1);return {key:dateKey(d).slice(0,7),label:d.toLocaleDateString(undefined,{month:'short',year:'numeric'})}}
-function policyTally(month,mode){
- if(mode==='local')return usTallies(db.rows,month,'local');
- const current=daysAgo(0).slice(0,7),map=usTallies([],month,'sample');
- for(const [area,series] of Object.entries(policyDemoHistory)){
-  const index=[policyMonth(current,-2).key,policyMonth(current,-1).key,current].indexOf(month);
-  if(index>=0)map.set(area,concernLabels.map((_,i)=>series[index][i]??0));
- }
- return map;
+let policySource=null;
+const recentPolicyEvents=[
+ {state:'New York',place:'New York City Public Schools',date:'2026-10-01',when:'By Oct 1, 2026',stage:'Plan submitted',title:'2026–27 code of conduct and safety plan',description:'The district reports that it adopted the plan after its June public hearing and submitted it to the state by October 1. The district page does not list individual edits from the prior plan.',publisher:'NYC Public Schools',url:'https://www.schools.nyc.gov/school-life/know-your-rights/discipline-code'},
+ {state:'Washington',place:'Washington State',date:'2026-06-11',stage:'Law took effect',title:'Public-school mobile device policies',description:'SSB 5346 asks the state education agency to study district device limits and make recommendations. It does not impose a statewide phone ban.',publisher:'Washington State Legislature',url:'https://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5346-S.SL.htm'},
+ {state:'California',place:'California',date:'2026-01-01',stage:'Law took effect',title:'Off-campus cyberbullying model policy',description:'AB 772 requires the state education department to provide a model for responding to qualifying off-campus cyberbullying. A statewide requirement is not proof that a particular school adopted a new policy.',publisher:'California Department of Education',url:'https://www.cde.ca.gov/ls/ss/se/bullyres.asp'},
+ {state:'Oregon',place:'Oregon',date:'2026-01-01',stage:'Implementation deadline',title:'Personal devices during the school day',description:'The 2025 executive order required Oregon public school districts to implement policies limiting personal devices throughout the school day by January 1, 2026.',publisher:'Oregon Department of Education',url:'https://www.oregon.gov/ode/educator-resources/teachingcontent/Pages/pedtoolkit.aspx'}
+];
+function policyWindow(now=new Date()){
+ const year=now.getFullYear()-1,month=now.getMonth(),day=Math.min(now.getDate(),new Date(year,month+1,0).getDate());
+ return [dateKey(new Date(year,month,day)),dateKey(now)];
 }
-function policyCount(tallies,area,metric){
- const row=tallies.get(area);
- return row ? metric==='all'?row.reduce((a,b)=>a+b,0):row[Number(metric)] : null;
+function policiesInWindow(events,state,now=new Date()){
+ const [start,end]=policyWindow(now);
+ return events.filter(e=>(state==='all'||e.state===state)&&e.date>=start&&e.date<=end).sort((a,b)=>b.date.localeCompare(a.date)||a.place.localeCompare(b.place));
+}
+function activePolicyState(){
+ const level=$('usLevel').value;
+ if(level==='school')return regionByCode[campusFor($('analysisPlace').value)?.state||$('analysisBrowseState').value]||'all';
+ return level==='country'||$('usArea').value===US?'all':$('usArea').value;
+}
+function formatPolicyDate(key){const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d,12).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}
+function paintPolicyTimeline(){
+ const field=$('policyTimelineArea'),host=$('policyTimeline'),fromAnalysis=activePolicyState(),state=field.value==='current'?fromAnalysis:field.value;
+ const [start,end]=policyWindow(),rows=policiesInWindow(recentPolicyEvents,state);
+ $('policyTimelineStatus').textContent=(state==='all'?'All listed U.S. locations':state)+' · '+formatPolicyDate(start)+' to '+formatPolicyDate(end)+(field.value==='current'&&['city','school'].includes($('usLevel').value)&&state!=='all'?' · Includes state and district entries where listed.':'');
+ host.replaceChildren();
+ if(!rows.length){add(host,'li','No documented changes are listed for this location in this period. That does not mean no policy changed.');return}
+ for(const e of rows){
+  const li=add(host,'li',''),date=add(li,'time',e.when||formatPolicyDate(e.date));date.dateTime=e.date;
+  add(li,'span',' · '+e.stage+' · '+e.place,'muted');
+  add(li,'h3',e.title);add(li,'p',e.description);policyLink(li,'Official source: '+e.publisher,e.url);
+ }
 }
 function policyLink(parent,label,url){const link=add(parent,'a',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';return link}
-function policyTint(n,max){return n===null?null:n===0?'#8cd5a6':n/max>.66?'#a22a3d':n/max>.33?'#e38351':'#ffe0ac'}
-function drawPolicy(load=true){
- const section=$('policyView');if(section.hidden)return;
- const area=$('policyArea').value,month=$('policyMonth').value,mode=$('policyMode').value,metric=$('policyMetric').value;
- const host=$('policyMap'),info=$('policyInfo'),trend=$('policyTrend'),summary=$('policySummary');
- host.replaceChildren();info.replaceChildren();trend.replaceChildren();
- if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||month>daysAgo(0).slice(0,7)){summary.textContent='Choose a valid month.';return}
- const map=policyTally(month,mode),max=Math.max(1,...[...map.keys()].map(a=>policyCount(map,a,metric)));
- const selected=policyCount(map,area,metric),metricLabel=metric==='all'?'All concerns':concernLabels[Number(metric)];
- summary.textContent=area+' · '+metricLabel+': '+(selected===null?'No data for this month':selected+(mode==='sample'?' simulated':' device-saved')+' '+(selected===1?'report':'reports'));
- if(geo){
-  const svg=svgEl('svg',{viewBox:'0 0 645 528',class:'geo-map monthly-geo-map',role:'group','aria-label':'State report-count map'});
-  for(const [code,name,path] of geo.states){const a=regionByCode[code]||name,n=policyCount(map,a,metric);choicePath(svg,path,a+' · '+(n===null?'No data':n+' reports'),policyTint(n,max),a===area,()=>{$('policyArea').value=a;drawPolicy(false);$('policyArea').focus()})}
-  for(const [code,b] of Object.entries(geo.insets))svg.append(svgEl('text',{x:b[0]+b[2]/2,y:b[1]+b[3]+17,'text-anchor':'middle'},code));
-  host.append(svg);
- }else{add(host,'p',load||geoPending?'Loading map…':'Map unavailable. You can still select a state below.','muted');if(load)void loadGeo()}
- add(trend,'h3','Six-month reporting trend · '+area);
- const months=Array.from({length:6},(_,i)=>policyMonth(month,i-5));
- const values=months.map(m=>policyCount(policyTally(m.key,mode),area,metric)), top=Math.max(1,...values.filter(n=>n!==null));
- const list=add(trend,'div','','chart');
- months.forEach((m,i)=>{const n=values[i],line=add(list,'div','','bar-row'),track=add(line,'span',m.label);const bar=add(line,'span','','bar-track');bar.setAttribute('aria-hidden','true');
- if(n!==null&&n>0){const fill=add(bar,'span','','bar-fill');fill.style.width=(100*n/top)+'%'}
- add(line,'span',n===null?'No data':String(n));});
- const prev=values[4];
- add(trend,'p',selected===null||prev===null?'Month-over-month change is unavailable when either month has no data.':selected===prev?'No change from the previous month.':(selected>prev?'+':'')+(selected-prev)+' '+(Math.abs(selected-prev)===1?'report':'reports')+' compared with the previous month.','muted');
- add(info,'h3','Published policies · '+area);
- const dated=policyDated[area]||[];
- if(!dated.length)add(info,'p','No dated changes have been added for this state yet. That doesn’t mean its policies haven’t changed.','muted');
- for(const [date,scope,change,publisher,url] of dated){const card=add(info,'article','','entry');add(card,'strong',date+' · '+scope);add(card,'p',change);policyLink(card,'Official source: '+publisher,url)}
- const record=policySource?.[area];
- if(!record){
-  if(policySourceError)policyLink(info,'Open the federal state-by-state directory','https://www.stopbullying.gov/resources/laws');
-  else add(info,'p','Loading the federal policy comparison…','muted');
- }else{
-  const details=add(info,'details','');add(details,'summary','Measures in the federal bullying-policy comparison');
-  add(details,'p','These are documented policy provisions, not proof of what every school implemented or a list of recent changes.','muted');
-  const list=add(details,'ul','');for(const i of record.measures)add(list,'li',policyLabels[i]);
-  policyLink(details,'Federal comparison and definitions','https://www.stopbullying.gov/resources/laws/key-components');
-  add(info,'p','');policyLink(info,'State laws and policies: '+area,record.source);
- }
- add(info,'p','The policy sources and report counts are separate. Neither zero reports nor a change in counts shows whether a policy worked.','muted');
- if(!policySource&&!policyLoading&&!policySourceError){policyLoading=true;fetch('policy-reference.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{policySource=d}).catch(()=>{policySourceError=true}).finally(()=>{policyLoading=false;drawPolicy(false)})}
+function openPolicyTimeline(){
+ const details=$('policyView');details.open=true;paintPolicyTimeline();openLocalPolicies();jumpToHeading('policyHeading');
 }
 function setupPolicy(){
- for(const a of [...regions].sort())add($('policyArea'),'option',a).value=a;
- concernLabels.forEach((a,i)=>add($('policyMetric'),'option',a).value=String(i));
- $('policyArea').value='Oregon';$('policyMonth').value=daysAgo(0).slice(0,7);$('policyMonth').max=$('policyMonth').value;
- for(const id of ['policyArea','policyMonth','policyMode','policyMetric'])$(id).onchange=()=>drawPolicy();
- $('policyTab').onclick=()=>goToView('policy','policyHeading');
- $('policyFromBoard').onclick=()=>view('policy');
- $('policyFromMonthly').onclick=()=>{const m=$('reportMonth').value;if(m)$('policyMonth').value=m;if($('monthlyHeatArea').value)$('policyArea').value=$('monthlyHeatArea').value;$('policyMetric').value=String(Math.max(0,concernLabels.indexOf($('monthlyHeatMetric').value)));view('policy')};
+ const picker=$('policyTimelineArea');
+ for(const state of [...regions].sort())add(picker,'option',state).value=state;
+ picker.onchange=paintPolicyTimeline;
+ $('policyView').ontoggle=()=>{if($('policyView').open){paintPolicyTimeline();openLocalPolicies()}};
+ $('analysisPolicyJump').onclick=openPolicyTimeline;
+ $('policyFromBoard').onclick=$('policyFromMonthly').onclick=()=>view('policy');
 }
 
 const policyAIOptions={expectedInputs:[{type:'text',languages:['en']}],expectedOutputs:[{type:'text',languages:['en']}]};
@@ -1049,6 +1033,12 @@ async function helperReference(){
 }
 function policyEvidence(area,focus,ref){
  const facts=[];
+ if(focus==='changes'){
+  for(const [idx,e] of policiesInWindow(recentPolicyEvents,area).entries()){
+   facts.push({id:'date'+idx,text:(e.when||formatPolicyDate(e.date))+' · '+e.description,scope:e.stage+' · '+e.place,publisher:e.publisher,url:e.url});
+  }
+  return facts;
+ }
  for(const [idx,[date,scope,detail,publisher,url]] of (policyDated[area]||[]).entries()){
   if(focus==='handling'&&!['Oregon','California'].includes(area))continue;
   if(focus==='prevention'&&area!=='New York')continue;
@@ -1488,11 +1478,12 @@ function renderAnalysis(){
  const comparable=selected.length===2&&selected[0][0]!==selected[1][0]&&groups.every(g=>g.facts.length);
  status.textContent=selected.length<2?'Choose a second place to compare published policies.':!comparable?'Choose two different places with published sources to compare policies.':'Both places have published sources to compare.';
  renderAnalysisPatterns(selected);
+ if($('policyView').open)paintPolicyTimeline();
 }
 $('analysisModes').onclick=e=>{const b=e.target.closest('button[data-scope]');if(b){if(analysisMode!==b.dataset.scope){analysisMode=b.dataset.scope;$('analysisQuery').value='';loadAnalysisDirectory()}}};
 for(const id of ['analysisPlace','analysisPeer'])$(id).onchange=()=>{const pins=new Map(analysisRows().map(x=>[x[0],x]));analysisPinned.set(analysisMode,pins);renderAnalysis()};
 $('analysisMonth').onchange=renderAnalysis;
-$('analysisOpenPolicies').onclick=()=>{view('policy');$('policyTab').focus()};
+$('analysisOpenPolicies').onclick=openPolicyTimeline;
 
 function mountAreaPicker(paneId,alerts){
  const pane=$(paneId),picker=$('localAnalysis');
@@ -1533,6 +1524,7 @@ function showAnalysisSection(){
   if(state&&$('analysisBrowseState').value!==state){$('analysisBrowseState').value=state;$('analysisBrowseCounty').value='';$('analysisQuery').value=''}
   initAnalysis();
  }else{loadGeo();paintUS()}
+ if($('policyView').open)paintPolicyTimeline();
 }
 function jumpToHeading(id){
  const target=$(id);
@@ -1540,15 +1532,15 @@ function jumpToHeading(id){
  target.scrollIntoView({block:'start'});
 }
 function goToView(mode,heading){view(mode);jumpToHeading(heading)}
-$('policyJumps').onclick=e=>{const heading=e.target.closest('button[data-heading]')?.dataset.heading;if(heading)jumpToHeading(heading)};
 function view(mode){
- const analysis=mode==='analysis',email=mode==='email',policy=mode==='policy',alerts=mode==='alerts',student=!analysis&&!email&&!policy&&!alerts;
+ if(mode==='policy'){view('analysis');openPolicyTimeline();return}
+ const analysis=mode==='analysis',email=mode==='email',alerts=mode==='alerts',student=!analysis&&!email&&!alerts;
  $('analysisView').hidden=!analysis;$('analysisPatterns').hidden=!alerts;
- $('policyView').hidden=!policy;$('studentView').hidden=!student;$('emailView').hidden=!email;
- for(const [id,active] of [['studentTab',student],['analysisTab',analysis],['policyTab',policy],['alertsTab',alerts]])$(id).setAttribute('aria-pressed',String(active));
+ $('studentView').hidden=!student;$('emailView').hidden=!email;
+ for(const [id,active] of [['studentTab',student],['analysisTab',analysis],['alertsTab',alerts]])$(id).setAttribute('aria-pressed',String(active));
  if(analysis)showAnalysisSection();
  if(alerts){mountAreaPicker('alertsAreaPicker',true);initAnalysis();}
- if(email)drawEmail();if(policy){drawPolicy();openLocalPolicies()}
+ if(email)drawEmail();
 }
 
 function dates(){const d=new Date();$('day').max=dateKey(d);$('day').value=dateKey(d);$('time').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
