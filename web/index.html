@@ -132,7 +132,7 @@ main .themed-hero p{color:#edf3ff;margin:.35rem 0 0;font-size:1rem}
 /* Keep the main routes easy to find without crowding the report form. */
 .skip-to-main{position:fixed;top:.6rem;left:.6rem;z-index:30;transform:translateY(-150%);padding:.65rem 1rem;border-radius:.5rem;background:#172e51;color:white;font-weight:750}
 .skip-to-main:focus{transform:none}
-#siteHeader nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+#siteHeader nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}
 #siteHeader nav button{min-height:44px;white-space:normal;padding:.5rem .75rem;font-weight:650}
 #siteHeader nav button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 #126253}
 :where(button,summary,a,input,select):focus-visible{outline:3px solid #163e75;outline-offset:3px;box-shadow:0 0 0 3px #fff}
@@ -177,7 +177,7 @@ main .card{border-color:#d9dff0}
 @media(max-width:759px){
  #siteHeader{grid-template-columns:minmax(0,1fr) auto}
  .header-controls{display:contents}
- #siteHeader nav{grid-column:1/-1;grid-row:2}
+ #siteHeader nav{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))}
  .theme-control{grid-column:2;grid-row:1;align-self:start;margin-top:.55rem}
 }
 html[data-theme="dark"]{
@@ -238,7 +238,7 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 #report .classic-concerns .choice:has(input:checked) .choice-icon::after{content:"";position:absolute;width:.64rem;height:.36rem;border:solid white;border-width:0 0 3px 3px;transform:translateY(-1px) rotate(-45deg)}
 </style>
 <a class="skip-to-main" href="#mainContent">Skip to main content</a>
-<header id="siteHeader"><div class="brand"><img class="brave-logo" src="brave-space-shield.webp" alt="Brave Space" width="550" height="376"><small class="brand-tagline">Safe space to speak up</small></div><div class="header-controls"><nav aria-label="Main navigation"><button type="button" id="studentTab" aria-pressed="true" aria-controls="studentView">Report a concern</button><button type="button" id="analysisTab" aria-pressed="false" aria-controls="analysisView">Analysis</button><button type="button" id="policyTab" aria-pressed="false" aria-controls="policyView">Policy changes</button></nav><label class="theme-control" for="siteTheme"><span>Theme</span><select id="siteTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
+<header id="siteHeader"><div class="brand"><img class="brave-logo" src="brave-space-shield.webp" alt="Brave Space" width="550" height="376"><small class="brand-tagline">Safe space to speak up</small></div><div class="header-controls"><nav aria-label="Main navigation"><button type="button" id="studentTab" aria-pressed="true" aria-controls="studentView">Report a concern</button><button type="button" id="analysisTab" aria-pressed="false" aria-controls="analysisView">Analysis</button><button type="button" id="policyTab" aria-pressed="false" aria-controls="policyView">Policy changes</button><button type="button" id="alertsTab" aria-pressed="false" aria-controls="analysisPatterns">Alert Subscriptions</button></nav><label class="theme-control" for="siteTheme"><span>Theme</span><select id="siteTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
 <script>
 (()=>{const control=document.getElementById('siteTheme'),root=document.documentElement;control.value=root.dataset.theme||'light';control.addEventListener('change',()=>{const theme=control.value==='dark'?'dark':'light';root.dataset.theme=theme;try{localStorage.setItem('brave-space-theme',theme)}catch{}})})();
 </script>
@@ -269,13 +269,12 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <div class="hero themed-hero"><div class="themed-copy"><h1 id="analysisHeading" tabindex="-1">Analysis</h1><p>Explore reports, trends, and public policies.</p></div></div>
 <div id="analysisTabs" class="analysis-tabs" role="tablist" aria-label="Analysis sections">
 <button type="button" id="analysisAreaTab" role="tab" aria-selected="true" aria-controls="analysisAreaPane" data-section="local">School &amp; area reports</button>
-<button type="button" id="analysisAlertsTab" role="tab" aria-selected="false" aria-controls="analysisPatterns" data-section="alerts" tabindex="-1">Alert Subscriptions</button>
 <button type="button" id="analysisMapsTab" role="tab" aria-selected="false" aria-controls="usView" data-section="maps" tabindex="-1">U.S. heat maps</button>
 <button type="button" id="analysisMonthlyTab" role="tab" aria-selected="false" aria-controls="monthlyView" data-section="monthly" tabindex="-1">Monthly reports</button>
 </div>
 <section id="analysisAreaPane" role="tabpanel" aria-labelledby="analysisAreaTab" tabindex="0">
 <section class="card" id="localAnalysis" aria-label="Choose an area">
-<div class="actions" id="analysisModes" role="group" aria-label="Analysis level">
+<div class="actions" id="analysisModes" role="group" aria-label="Area type">
 <button type="button" class="secondary" data-scope="school" aria-pressed="true">By school</button>
 <button type="button" class="secondary" data-scope="district" aria-pressed="false">By district</button>
 <button type="button" class="secondary" data-scope="city" aria-pressed="false">By city</button>
@@ -309,9 +308,19 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <p id="analysisStatus" role="status"></p>
 </section>
 </section>
-<section id="analysisPatterns" role="tabpanel" aria-labelledby="analysisAlertsTab" tabindex="0" hidden>
-<section class="card panel">
-<h2 id="analysisPatternsTitle" tabindex="-1">Alert Subscriptions</h2>
+<section id="usView" role="tabpanel" aria-labelledby="analysisMapsTab" tabindex="0" hidden><div class="card panel"><h2>U.S.-wide analysis</h2><p class="muted">Explore state and territory totals. These are simulated or device-local reports, not live school statistics.</p></div><section class="card"><div class="fields"><label>Area<select id="usArea"></select></label><label>Data to display<select id="usSource"><option value="sample">Simulated U.S. examples</option><option value="local">Practice reports in this browser</option></select></label><label>Month<input type="month" id="usMonth" required></label></div><div id="usReport" aria-live="polite"></div></section>
+<section id="usMapView" aria-label="U.S. maps">
+<section class="card panel"><h2 id="usMapsHeading" tabindex="-1">U.S. heat maps</h2><p class="muted">Each concern has its own map and dot color. Darker areas show more practice reports, not higher risk. Select a state or territory to see its report summary.</p><div id="usMaps" class="heat-grid"></div><p class="muted">Gray with dashed outlines means no data. A light solid area can have data with zero reports for that concern. Map boundaries: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2025.html" target="_blank" rel="noopener">U.S. Census Bureau, 2025</a>.</p></section>
+
+</section>
+</section>
+<section id="monthlyView" role="tabpanel" aria-labelledby="analysisMonthlyTab" tabindex="0" hidden><div class="card panel"><h2 id="usMonthlyHeading" tabindex="-1">Monthly school report</h2><p class="muted">Pick a school and month to review reports saved in this browser. Nothing is sent automatically.</p></div>
+<section class="card"><div class="fields"><label>School<select id="monthlySchool"></select></label><label>Month<input type="month" id="reportMonth" required></label></div><section class="monthly-heat" aria-labelledby="monthlyHeatTitle"><h2 id="monthlyHeatTitle">U.S. heat map</h2><p class="muted"><strong>Simulated examples, not real incidents.</strong> This map is separate from the selected school’s practice reports.</p><div class="monthly-controls"><label>Concern<select id="monthlyHeatMetric"><option>Bullying</option><option>Vaping</option><option>Drugs</option><option>Restroom cleanliness</option><option>Drugs or vaping</option><option>Bad touch</option></select></label><label>State or territory<select id="monthlyHeatArea"><option value="">Choose an area</option></select></label></div><div id="monthlyHeatMap"></div><div id="monthlyHeatLegend" class="monthly-heat-legend"></div><p id="monthlyHeatDetail" class="monthly-heat-detail" role="status"></p><button type="button" class="secondary" id="policyFromMonthly">Explore state policies and trends</button></section><div id="monthlyReport" aria-live="polite"></div><div class="actions"><button id="downloadMonthly" class="primary">Download summary CSV</button><button id="previewMonthly" class="secondary">Preview email route</button></div></section></section>
+</section>
+<section id="analysisPatterns" aria-labelledby="analysisPatternsTitle" hidden>
+<div class="hero themed-hero"><div class="themed-copy"><h1 id="analysisPatternsTitle" tabindex="-1">Alert Subscriptions</h1><p>Set thresholds for repeat reports by area and concern.</p></div></div>
+<div id="alertsAreaPicker"></div>
+<section class="card panel"><h2>Subscription settings</h2>
 <p class="muted">Checks the last 14 calendar days, regardless of the month selected. To reach the threshold, reports must match the same school, concern, place, and hour of day.</p>
 <form id="analysisAlertForm">
 <div class="fields">
@@ -338,18 +347,9 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <div id="analysisPatternCards" class="chart-grid" aria-live="polite"></div>
 </section>
 </section>
-<section id="usView" role="tabpanel" aria-labelledby="analysisMapsTab" tabindex="0" hidden><div class="card panel"><h2>U.S.-wide analysis</h2><p class="muted">Explore state and territory totals. These are simulated or device-local reports, not live school statistics.</p></div><section class="card"><div class="fields"><label>Area<select id="usArea"></select></label><label>Data to display<select id="usSource"><option value="sample">Simulated U.S. examples</option><option value="local">Practice reports in this browser</option></select></label><label>Month<input type="month" id="usMonth" required></label></div><div id="usReport" aria-live="polite"></div></section>
-<section id="usMapView" aria-label="U.S. maps">
-<section class="card panel"><h2 id="usMapsHeading" tabindex="-1">U.S. heat maps</h2><p class="muted">Each concern has its own map and dot color. Darker areas show more practice reports, not higher risk. Select a state or territory to see its report summary.</p><div id="usMaps" class="heat-grid"></div><p class="muted">Gray with dashed outlines means no data. A light solid area can have data with zero reports for that concern. Map boundaries: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2025.html" target="_blank" rel="noopener">U.S. Census Bureau, 2025</a>.</p></section>
-
-</section>
-</section>
-<section id="monthlyView" role="tabpanel" aria-labelledby="analysisMonthlyTab" tabindex="0" hidden><div class="card panel"><h2 id="usMonthlyHeading" tabindex="-1">Monthly school report</h2><p class="muted">Pick a school and month to review reports saved in this browser. Nothing is sent automatically.</p></div>
-<section class="card"><div class="fields"><label>School<select id="monthlySchool"></select></label><label>Month<input type="month" id="reportMonth" required></label></div><section class="monthly-heat" aria-labelledby="monthlyHeatTitle"><h2 id="monthlyHeatTitle">U.S. heat map</h2><p class="muted"><strong>Simulated examples, not real incidents.</strong> This map is separate from the selected school’s practice reports.</p><div class="monthly-controls"><label>Concern<select id="monthlyHeatMetric"><option>Bullying</option><option>Vaping</option><option>Drugs</option><option>Restroom cleanliness</option><option>Drugs or vaping</option><option>Bad touch</option></select></label><label>State or territory<select id="monthlyHeatArea"><option value="">Choose an area</option></select></label></div><div id="monthlyHeatMap"></div><div id="monthlyHeatLegend" class="monthly-heat-legend"></div><p id="monthlyHeatDetail" class="monthly-heat-detail" role="status"></p><button type="button" class="secondary" id="policyFromMonthly">Explore state policies and trends</button></section><div id="monthlyReport" aria-live="polite"></div><div class="actions"><button id="downloadMonthly" class="primary">Download summary CSV</button><button id="previewMonthly" class="secondary">Preview email route</button></div></section></section>
-</section>
-<section id="staffView" hidden><div class="hero themed-hero"><div class="themed-copy"><div class="kicker">Staff demo</div><h1>See where support is needed.</h1><p>Review individual reports and follow up. Alert Subscriptions are in Analysis.</p></div><svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true"><circle cx="151" cy="64" r="60" fill="#24486d"/><path d="M28 72q0-13 13-13h50q12 0 12 12v27q0 12-12 12H65l-19 11v-11h-5q-13 0-13-13z" fill="#6ca9be"/><path d="M81 21q0-14 14-14h91q15 0 15 15v44q0 15-15 15h-12v17l-27-17H96q-15 0-15-15z" fill="#d1f3e9"/><path d="M142 31c-8-11-22-3-18 7 3 9 18 19 18 19s15-10 18-19c4-10-10-18-18-7z" fill="#d15573"/><path d="M47 81h35M47 93h23" stroke="#172e51" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="87" r="5" fill="#ffc653"/><circle cx="70" cy="33" r="4" fill="#ffc653"/></svg></div>
+<section id="staffView" hidden><div class="hero themed-hero"><div class="themed-copy"><div class="kicker">Staff demo</div><h1>See where support is needed.</h1><p>Review individual reports and follow up. Open Alert Subscriptions from the top navigation.</p></div><svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true"><circle cx="151" cy="64" r="60" fill="#24486d"/><path d="M28 72q0-13 13-13h50q12 0 12 12v27q0 12-12 12H65l-19 11v-11h-5q-13 0-13-13z" fill="#6ca9be"/><path d="M81 21q0-14 14-14h91q15 0 15 15v44q0 15-15 15h-12v17l-27-17H96q-15 0-15-15z" fill="#d1f3e9"/><path d="M142 31c-8-11-22-3-18 7 3 9 18 19 18 19s15-10 18-19c4-10-10-18-18-7z" fill="#d15573"/><path d="M47 81h35M47 93h23" stroke="#172e51" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="87" r="5" fill="#ffc653"/><circle cx="70" cy="33" r="4" fill="#ffc653"/></svg></div>
 <div class="card panel"><label>View reports for<select id="staffSchool"></select></label></div><div class="metrics panel"><div class="card metric"><strong id="nReports">0</strong>Reports</div><div class="card metric"><strong id="nOpen">0</strong>New reports</div></div>
-<div class="grid"><section class="card"><h2>Find Alert Subscriptions</h2><p class="muted">All Alert Subscriptions are together in Analysis.</p><button type="button" class="secondary" id="staffOpenPatterns">Open school alert subscriptions</button></section>
+<div class="grid"><section class="card"><h2>Find Alert Subscriptions</h2><p class="muted">Open Alert Subscriptions from the top navigation.</p><button type="button" class="secondary" id="staffOpenPatterns">Open school alert subscriptions</button></section>
 <aside class="card"><h2>Try it out</h2><p class="muted">Use fictional scenarios when testing. Save reports for the same school, place, concern and hour to test pattern alerts.</p><button class="secondary" id="reset">Reset demo data</button></aside></div>
 <section class="card panel" aria-labelledby="followTitle"><h2 id="followTitle">Staff follow-up queue</h2>
 <p class="muted">Review each report, record when action is taken, and verify the outcome before closing it. Assignments and reminders are shown here only. Nothing is sent.</p>
@@ -1212,7 +1212,7 @@ function openAnalysisPatterns(mode,key){
   const selection=existing||(mode==='school'?[key,campusLabel(key),'']:null);
   if(selection)analysisPinned.set(mode,new Map([[key,selection]]));
  }
- analysisSection='alerts';view('analysis');
+ view('alerts');
  if(analysisOptions.some(r=>r[0]===key)){$('analysisPlace').value=key;$('analysisPeer').value='';renderAnalysis()}
  $('analysisPatternsTitle').focus();
 }
@@ -1247,6 +1247,11 @@ $('analysisOpenPolicies').onclick=()=>{view('policy');$('policyTab').focus()};
 
 let analysisSection='local';
 const analysisTabs=[...$('analysisTabs').querySelectorAll('[role=tab]')];
+function mountAreaPicker(paneId,alerts){
+ const pane=$(paneId),picker=$('localAnalysis');
+ if(pane.firstElementChild!==picker)pane.prepend(picker);
+ $('analysisMonthWrap').hidden=alerts;
+}
 function showAnalysisSection(){
  for(const tab of analysisTabs){
   const active=tab.dataset.section===analysisSection;
@@ -1254,11 +1259,8 @@ function showAnalysisSection(){
   tab.tabIndex=active?0:-1;
   $(tab.getAttribute('aria-controls')).hidden=!active;
  }
- if(analysisSection==='local'||analysisSection==='alerts'){
-  const alerts=analysisSection==='alerts';
-  const pane=$(alerts?'analysisPatterns':'analysisAreaPane');
-  if(pane.firstElementChild!==$('localAnalysis'))pane.prepend($('localAnalysis'));
-  $('analysisMonthWrap').hidden=alerts;
+ if(analysisSection==='local'){
+  mountAreaPicker('analysisAreaPane',false);
   initAnalysis();
  }else if(analysisSection==='monthly')paintMonthly();
  else{loadGeo();paintUS()}
@@ -1284,17 +1286,18 @@ function jumpToHeading(id){
 function goToView(mode,heading){view(mode);jumpToHeading(heading)}
 $('policyJumps').onclick=e=>{const heading=e.target.closest('button[data-heading]')?.dataset.heading;if(heading)jumpToHeading(heading)};
 function view(mode){
- const analysis=mode==='analysis',email=mode==='email',policy=mode==='policy',student=!analysis&&!email&&!policy;
- $('analysisView').hidden=!analysis;
+ const analysis=mode==='analysis',email=mode==='email',policy=mode==='policy',alerts=mode==='alerts',student=!analysis&&!email&&!policy&&!alerts;
+ $('analysisView').hidden=!analysis;$('analysisPatterns').hidden=!alerts;
  $('policyView').hidden=!policy;$('studentView').hidden=!student;$('emailView').hidden=!email;
- for(const [id,active] of [['studentTab',student],['analysisTab',analysis],['policyTab',policy]])$(id).setAttribute('aria-pressed',String(active));
+ for(const [id,active] of [['studentTab',student],['analysisTab',analysis],['policyTab',policy],['alertsTab',alerts]])$(id).setAttribute('aria-pressed',String(active));
  if(analysis)showAnalysisSection();
+ if(alerts){mountAreaPicker('alertsAreaPicker',true);initAnalysis();}
  if(email)drawEmail();if(policy){drawPolicy();openLocalPolicies()}
 }
 
 function dates(){const d=new Date();$('day').max=dateKey(d);$('day').value=dateKey(d);$('time').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 setupUS();setupMonthlyHeatMap();setupSpecial();$('specialView').ontoggle=()=>{if($('specialView').open){loadSpecial();drawSpecial()}};setupPolicy();setupPolicyHelper();fillRoutes('0614400');$('previewMonthly').onclick=openMonthlyEmail;$('saveEmailPreview').onclick=saveEmailPreview;$('emailDistrict').onchange=()=>{emailDraftSchool=null;emailDraftMonth=null;$('previewSaved').textContent='';drawEmail()};fillSchools('staffSchool');fillSchools('monthlySchool');setupCampusSearch();$('reportMonth').value=daysAgo(0).slice(0,7);$('reportMonth').max=$('reportMonth').value;$('monthlySchool').onchange=paintMonthly;$('reportMonth').onchange=paintMonthly;$('downloadMonthly').onclick=downloadMonthly;$('staffSchool').onchange=paint;dates();
-$('studentTab').onclick=()=>goToView(false,'studentHeading');$('analysisTab').onclick=()=>goToView('analysis','analysisHeading');$('staffOpenPatterns').onclick=()=>openAnalysisPatterns('school',$('staffSchool').value);$('boardOpenPatterns').onclick=()=>openAnalysisPatterns('district','0614400');
+$('studentTab').onclick=()=>goToView(false,'studentHeading');$('analysisTab').onclick=()=>goToView('analysis','analysisHeading');$('alertsTab').onclick=()=>goToView('alerts','analysisPatternsTitle');$('staffOpenPatterns').onclick=()=>openAnalysisPatterns('school',$('staffSchool').value);$('boardOpenPatterns').onclick=()=>openAnalysisPatterns('district','0614400');
 $('followFilter').onchange=()=>{$('followNotice').textContent='';paint()};
 $('staffSchool').addEventListener('change',()=>{$('followNotice').textContent=''});
 $('reset').onclick=()=>{if(!confirm('Clear saved reports on this device? The shared school directory stays unchanged.'))return;db={...seed(),campuses:db.campuses};save();$('report').reset();$('staffSchool').value='';dates();reportNotice();paint()};
