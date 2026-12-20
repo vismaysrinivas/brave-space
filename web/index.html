@@ -11,7 +11,7 @@
 #report .classic-concerns .choice{--pop:#ff4238;--edge:#9d181b;box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;margin:0;width:100%;max-width:9.2rem;min-width:0;aspect-ratio:1;border-radius:50%;border:2px solid var(--edge);box-shadow:0 4px 0 var(--edge);background:var(--pop);color:#14213b;font-weight:850;text-align:center;line-height:1.13;padding:.4rem;cursor:pointer;font-size:clamp(.79rem,1.6vw,1.08rem)}
 #report .classic-concerns .choice.saw{--pop:#ff861c;--edge:#a64109}
 #report .classic-concerns .choice.substance{--pop:#62f535;--edge:#287d12}
-#report .classic-concerns .choice.cleanup{--pop:#f2ff32;--edge:#777d0a}
+#report .classic-concerns .choice.bad-touch{--pop:#f2ff32;--edge:#777d0a}
 .classic-concerns .choice input{position:absolute;opacity:0;width:1px;height:1px;padding:0;margin:0}
 .classic-concerns .choice-icon{display:grid;place-items:center;width:1.95rem;height:1.95rem;flex-shrink:0;border-radius:50%;background:#ffffffa0}
 .classic-concerns .choice-icon svg{width:1.18rem;height:1.18rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -228,6 +228,14 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 .place-tile[data-campus-tile="5"]{--campus-bg:#fff1b7;--campus-icon:#fffbec;--campus-edge:#866014}
 .place-tile[data-campus-tile="6"]{--campus-bg:#ffddeb;--campus-icon:#fff1f7;--campus-edge:#934364}
 .place-tile[data-campus-tile="7"]{--campus-bg:#d2f3ee;--campus-icon:#eefbf8;--campus-edge:#1f7369}
+
+/* Reinforce selection with a check and a ring, not color alone. */
+#report .classic-concerns .groups:has(input:checked) .choice:not(:has(input:checked)){filter:saturate(.48)}
+#report .classic-concerns .choice:has(input:checked){box-shadow:inset 0 0 0 3px white,0 0 0 4px #172f54,0 6px 0 4px #172f54}
+[data-theme="dark"] #report .classic-concerns .choice:has(input:checked){box-shadow:inset 0 0 0 3px #172f54,0 0 0 4px #c8baff,0 6px 0 4px #c8baff}
+#report .classic-concerns .choice:has(input:checked) .choice-icon{position:relative;background:#172f54;color:white}
+#report .classic-concerns .choice:has(input:checked) .choice-icon svg{visibility:hidden}
+#report .classic-concerns .choice:has(input:checked) .choice-icon::after{content:"";position:absolute;width:.64rem;height:.36rem;border:solid white;border-width:0 0 3px 3px;transform:translateY(-1px) rotate(-45deg)}
 </style>
 <a class="skip-to-main" href="#mainContent">Skip to main content</a>
 <header id="siteHeader"><div class="brand"><img class="brave-logo" src="brave-space-shield.webp" alt="Brave Space" width="550" height="376"><small class="brand-tagline">Safe space to speak up</small></div><div class="header-controls"><nav aria-label="Main navigation"><button type="button" id="studentTab" aria-pressed="true" aria-controls="studentView">Report a concern</button><button type="button" id="analysisTab" aria-pressed="false" aria-controls="analysisView">Analysis</button><button type="button" id="policyTab" aria-pressed="false" aria-controls="policyView">Policy changes</button></nav><label class="theme-control" for="siteTheme"><span>Theme</span><select id="siteTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
@@ -249,9 +257,10 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <div class="fields"><label>School name<input id="customCampusName" maxlength="100"></label><label>City<input id="customCampusCity" maxlength="64"></label><label>School type<select id="customCampusType"><option>Public</option><option>Private</option></select></label></div>
 <button class="secondary" type="button" id="saveCampus">Add school</button></details>
 </div>
-<fieldset class="classic-concerns"><legend>Pick a concern</legend><div class="groups"><label class="choice self"><input type="radio" name="kind" value="I was bullied" required><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 10h10M7 14h6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-5 3V5Z"/></svg></span><span>I got bullied</span></label><label class="choice saw"><input type="radio" name="kind" value="I saw bullying"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg></span><span>I saw bullying</span></label><label class="choice substance"><input type="radio" name="kind" value="I saw drugs or vaping"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 2.6 20h18.8L12 3Z M12 9v4m0 3v1"/></svg></span><span>I saw drugs or vaping</span></label><label class="choice cleanup"><input type="radio" name="kind" value="A restroom needs cleaning"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 3h7v8H4z M11 11h10c0 4-2 7-6 8v2H8l1-5-4-5 M6 6h2"/></svg></span><span>I saw a dirty restroom</span></label></div></fieldset>
+<fieldset class="classic-concerns"><legend>Pick a concern</legend><div class="groups"><label class="choice self"><input type="radio" name="kind" value="I was bullied" required><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 10h10M7 14h6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-5 3V5Z"/></svg></span><span>I got bullied</span></label><label class="choice saw"><input type="radio" name="kind" value="I saw bullying"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg></span><span>I saw bullying</span></label><label class="choice substance"><input type="radio" name="kind" value="I saw drugs or vaping"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 2.6 20h18.8L12 3Z M12 9v4m0 3v1"/></svg></span><span>I saw drugs or vaping</span></label><label class="choice bad-touch"><input type="radio" name="kind" value="Bad touch" aria-describedby="badTouchHelp"><span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-3Z M12 8v4m0 3v.1"/></svg></span><span>Bad touch</span></label></div></fieldset>
+<p id="badTouchHelp" class="muted" role="status" hidden><strong>If someone touched you in a way that felt unsafe or uncomfortable, tell a trusted adult as soon as you can.</strong> It’s not your fault. Use a made-up example here. Saving a report won’t notify anyone.</p>
 <div class="report-geo"><a id="classicGeoTab" href="./" target="_blank" rel="noopener noreferrer" hidden>Open in a new tab</a><p id="classicGeoStatus" role="status"></p><p id="classicGeoHelp">Choose a school or use your nearby city instead. The city is saved only in this browser with your practice report. GPS coordinates are never saved or sent.</p></div>
-<div class="report-submit"><fieldset class="place-picker"><legend>Where was it?</legend><div class="place-grid"><label class="place-tile" data-campus-tile="1"><input type="radio" name="incidentPlace" value="Playground" required><span class="place-icon" style="--tile-icon:#d5efe8" aria-hidden="true">🛝</span><span class="place-name">Playground</span></label><label class="place-tile" data-campus-tile="2"><input type="radio" name="incidentPlace" value="Restroom"><span class="place-icon" style="--tile-icon:#dce9ff" aria-hidden="true">🚻</span><span class="place-name">Restroom</span></label><label class="place-tile" data-campus-tile="3"><input type="radio" name="incidentPlace" value="Hallway"><span class="place-icon" style="--tile-icon:#e9e1ff" aria-hidden="true">🚪</span><span class="place-name">Hallway</span></label><label class="place-tile" data-campus-tile="4"><input type="radio" name="incidentPlace" value="Classroom"><span class="place-icon" style="--tile-icon:#fce9cb" aria-hidden="true">🧑‍🏫</span><span class="place-name">Classroom</span></label><label class="place-tile" data-campus-tile="5"><input type="radio" name="incidentPlace" value="Cafeteria"><span class="place-icon" style="--tile-icon:#fae2e8" aria-hidden="true">🍽️</span><span class="place-name">Cafeteria</span></label><label class="place-tile" data-campus-tile="6"><input type="radio" name="incidentPlace" value="Bus area"><span class="place-icon" style="--tile-icon:#d8eff3" aria-hidden="true">🚏</span><span class="place-name">Bus area</span></label><label class="place-tile" data-campus-tile="7"><input type="radio" name="incidentPlace" value="Other school area"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🏫</span><span class="place-name">Other school area</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="On a school bus"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🚌</span><span class="place-name">On a school bus</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Walking to or from school"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🚶</span><span class="place-name">Walking to or from school</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Field trip or off-campus event"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🗺️</span><span class="place-name">Field trip or off-campus event</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Off-campus after-school program"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🎨</span><span class="place-name">Off-campus after-school program</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Online or in a group chat"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">💬</span><span class="place-name">Online or in a group chat</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Other off-campus location"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">📍</span><span class="place-name">Other off-campus location</span></label></div></fieldset>
+<div class="report-submit"><fieldset id="incidentPlacePicker" class="place-picker"><legend>Where was it?</legend><div class="place-grid"><label class="place-tile" data-campus-tile="1"><input type="radio" name="incidentPlace" value="Playground" required><span class="place-icon" style="--tile-icon:#d5efe8" aria-hidden="true">🛝</span><span class="place-name">Playground</span></label><label class="place-tile" data-campus-tile="2"><input type="radio" name="incidentPlace" value="Restroom"><span class="place-icon" style="--tile-icon:#dce9ff" aria-hidden="true">🚻</span><span class="place-name">Restroom</span></label><label class="place-tile" data-campus-tile="3"><input type="radio" name="incidentPlace" value="Hallway"><span class="place-icon" style="--tile-icon:#e9e1ff" aria-hidden="true">🚪</span><span class="place-name">Hallway</span></label><label class="place-tile" data-campus-tile="4"><input type="radio" name="incidentPlace" value="Classroom"><span class="place-icon" style="--tile-icon:#fce9cb" aria-hidden="true">🧑‍🏫</span><span class="place-name">Classroom</span></label><label class="place-tile" data-campus-tile="5"><input type="radio" name="incidentPlace" value="Cafeteria"><span class="place-icon" style="--tile-icon:#fae2e8" aria-hidden="true">🍽️</span><span class="place-name">Cafeteria</span></label><label class="place-tile" data-campus-tile="6"><input type="radio" name="incidentPlace" value="Bus area"><span class="place-icon" style="--tile-icon:#d8eff3" aria-hidden="true">🚏</span><span class="place-name">Bus area</span></label><label class="place-tile" data-campus-tile="7"><input type="radio" name="incidentPlace" value="Other school area"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🏫</span><span class="place-name">Other school area</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="On a school bus"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🚌</span><span class="place-name">On a school bus</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Walking to or from school"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🚶</span><span class="place-name">Walking to or from school</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Field trip or off-campus event"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🗺️</span><span class="place-name">Field trip or off-campus event</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Off-campus after-school program"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🎨</span><span class="place-name">Off-campus after-school program</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Online or in a group chat"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">💬</span><span class="place-name">Online or in a group chat</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Other off-campus location"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">📍</span><span class="place-name">Other off-campus location</span></label></div></fieldset>
 <details id="simpleExtras"><summary>More details (optional)</summary><div class="fields"><label>Date<input id="day" type="date" required></label><label>Time<input id="time" type="time" required></label></div><label class="review-choice">Who should review this?<select id="reviewer" required><option value="">Choose a role</option><option>Principal</option><option>Teacher</option><option>Counselor</option><option>Yard-duty staff</option><option>Facilities staff</option><option>FUSD Board (pattern summary)</option><option>Not sure</option></select><small>Board view shows totals only, not individual reports.</small></label></details>
 <button class="primary" type="submit">Save report</button>
 <div id="receipt" role="status" aria-live="polite" aria-atomic="true"></div></div></form></div>
@@ -315,14 +324,14 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <div class="fields">
 <label>Bullying reports<input id="analysisBullyingLimit" type="number" min="2" max="100" step="1" placeholder="e.g. 3"></label>
 <label>Drugs or vaping reports<input id="analysisSubstanceLimit" type="number" min="2" max="100" step="1" placeholder="e.g. 4"></label>
-<label>Restroom cleanliness reports<input id="analysisRestroomLimit" type="number" min="2" max="100" step="1" placeholder="e.g. 5"></label>
+<label>Bad touch reports<input id="analysisBadTouchLimit" type="number" min="2" max="100" step="1" placeholder="e.g. 5"></label>
 </div>
 <p class="muted" id="analysisThresholdHelp">Set any of these to 2–100 reports. Leave a field blank to keep its saved setting. Use Remove below to delete a saved alert.</p>
 </fieldset>
 <label id="analysisAllThreshold" hidden>Threshold for all concerns (reports)<input id="analysisAlertThreshold" type="number" min="2" max="100" step="1" value="3" disabled></label>
 <p class="muted" id="analysisAlertAreaHelp">Use the area filters above to change the school, district, city, or state. If you’re comparing two areas, choose which one to save an alert for.</p>
-<p class="muted">Preferences are saved in this browser. Email delivery isn’t active.</p>
-<button type="submit" id="saveAnalysisAlert" class="secondary">Save alert preferences</button>
+<p class="muted">Subscriptions are saved in this browser. Email delivery isn’t active.</p>
+<button type="submit" id="saveAnalysisAlert" class="primary">Subscribe</button>
 <p id="analysisPreferenceStatus" role="status"></p>
 </form>
 <ul id="analysisPreferenceList" aria-label="Saved alert preferences"></ul>
@@ -336,7 +345,7 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 </section>
 </section>
 <section id="monthlyView" role="tabpanel" aria-labelledby="analysisMonthlyTab" tabindex="0" hidden><div class="card panel"><h2 id="usMonthlyHeading" tabindex="-1">Monthly school report</h2><p class="muted">Pick a school and month to review reports saved in this browser. Nothing is sent automatically.</p></div>
-<section class="card"><div class="fields"><label>School<select id="monthlySchool"></select></label><label>Month<input type="month" id="reportMonth" required></label></div><section class="monthly-heat" aria-labelledby="monthlyHeatTitle"><h2 id="monthlyHeatTitle">U.S. heat map</h2><p class="muted"><strong>Simulated examples, not real incidents.</strong> This map is separate from the selected school’s practice reports.</p><div class="monthly-controls"><label>Concern<select id="monthlyHeatMetric"><option>Bullying</option><option>Vaping</option><option>Drugs</option><option>Restroom cleanliness</option><option>Drugs or vaping</option></select></label><label>State or territory<select id="monthlyHeatArea"><option value="">Choose an area</option></select></label></div><div id="monthlyHeatMap"></div><div id="monthlyHeatLegend" class="monthly-heat-legend"></div><p id="monthlyHeatDetail" class="monthly-heat-detail" role="status"></p><button type="button" class="secondary" id="policyFromMonthly">Explore state policies and trends</button></section><div id="monthlyReport" aria-live="polite"></div><div class="actions"><button id="downloadMonthly" class="primary">Download summary CSV</button><button id="previewMonthly" class="secondary">Preview email route</button></div></section></section>
+<section class="card"><div class="fields"><label>School<select id="monthlySchool"></select></label><label>Month<input type="month" id="reportMonth" required></label></div><section class="monthly-heat" aria-labelledby="monthlyHeatTitle"><h2 id="monthlyHeatTitle">U.S. heat map</h2><p class="muted"><strong>Simulated examples, not real incidents.</strong> This map is separate from the selected school’s practice reports.</p><div class="monthly-controls"><label>Concern<select id="monthlyHeatMetric"><option>Bullying</option><option>Vaping</option><option>Drugs</option><option>Restroom cleanliness</option><option>Drugs or vaping</option><option>Bad touch</option></select></label><label>State or territory<select id="monthlyHeatArea"><option value="">Choose an area</option></select></label></div><div id="monthlyHeatMap"></div><div id="monthlyHeatLegend" class="monthly-heat-legend"></div><p id="monthlyHeatDetail" class="monthly-heat-detail" role="status"></p><button type="button" class="secondary" id="policyFromMonthly">Explore state policies and trends</button></section><div id="monthlyReport" aria-live="polite"></div><div class="actions"><button id="downloadMonthly" class="primary">Download summary CSV</button><button id="previewMonthly" class="secondary">Preview email route</button></div></section></section>
 </section>
 <section id="staffView" hidden><div class="hero themed-hero"><div class="themed-copy"><div class="kicker">Staff demo</div><h1>See where support is needed.</h1><p>Review individual reports and follow up. Alert Subscriptions are in Analysis.</p></div><svg viewBox="0 0 240 130" width="240" height="130" aria-hidden="true"><circle cx="151" cy="64" r="60" fill="#24486d"/><path d="M28 72q0-13 13-13h50q12 0 12 12v27q0 12-12 12H65l-19 11v-11h-5q-13 0-13-13z" fill="#6ca9be"/><path d="M81 21q0-14 14-14h91q15 0 15 15v44q0 15-15 15h-12v17l-27-17H96q-15 0-15-15z" fill="#d1f3e9"/><path d="M142 31c-8-11-22-3-18 7 3 9 18 19 18 19s15-10 18-19c4-10-10-18-18-7z" fill="#d15573"/><path d="M47 81h35M47 93h23" stroke="#172e51" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="87" r="5" fill="#ffc653"/><circle cx="70" cy="33" r="4" fill="#ffc653"/></svg></div>
 <div class="card panel"><label>View reports for<select id="staffSchool"></select></label></div><div class="metrics panel"><div class="card metric"><strong id="nReports">0</strong>Reports</div><div class="card metric"><strong id="nOpen">0</strong>New reports</div></div>
@@ -400,7 +409,7 @@ function seed(){return {rows:[],seen:{},campuses:{}}}
 let db=seed();try{const o=JSON.parse(localStorage.getItem(key));if(o&&Array.isArray(o.rows)&&o.seen)db={...seed(),...o}}catch{}
 for(const id of Object.keys(db.campuses||{}))if(id!==demo)allowedSchools.add(id);
 function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{return false}}
-function category(kind){return ({'I saw drugs':'Drugs','I saw vaping':'Vaping','I saw drugs or vaping':'Drugs or vaping','A restroom needs cleaning':'Restroom cleanliness'})[kind]||'Bullying'}
+function category(kind){return ({'I saw drugs':'Drugs','I saw vaping':'Vaping','I saw drugs or vaping':'Drugs or vaping','A restroom needs cleaning':'Restroom cleanliness','Bad touch':'Bad touch'})[kind]||'Bullying'}
 function group(rows,today,cutoff,threshold=3,categoryFor=category){const out=new Map();for(const r of rows){if(r.day<cutoff||r.day>today)continue;const hour=Number(r.time.slice(0,2)),type=categoryFor(r.kind),school=schoolOf(r),id=(school===demo?'':school+'|'+(r.city||'')+'|')+r.place+'|'+hour+(type==='Bullying'?'':'|'+type);
 if(!out.has(id))out.set(id,{id,place:r.place,hour,type,school,rows:[]});out.get(id).rows.push(r)}
 return [...out.values()].filter(g=>g.rows.length>=threshold).sort((a,b)=>b.rows.length-a.rows.length||a.place.localeCompare(b.place)||a.hour-b.hour)}
@@ -413,7 +422,7 @@ function followStatus(r){return Object.hasOwn(followLabels,r.follow?.state)?r.fo
 function followRole(r){
  if(schoolOf(r)==='Location only')return 'Needs school assignment';
  const c=category(r.kind);
- return c==='Bullying'?'Student support team':c==='Restroom cleanliness'?'Facilities team':'School administrator';
+ return c==='Bullying'||c==='Bad touch'?'Student support team':c==='Restroom cleanliness'?'Facilities team':'School administrator';
 }
 function followDay(n,days){
  const d=new Date(n);
@@ -479,7 +488,7 @@ function paint(){
  paintFollow(rows,recent);
 }
 function monthSummary(rows,school,month){
- const counts={'Bullying':0,'Vaping':0,'Drugs':0,'Restroom cleanliness':0,'Drugs or vaping':0};
+ const counts={'Bullying':0,'Vaping':0,'Drugs':0,'Restroom cleanliness':0,'Drugs or vaping':0,'Bad touch':0};
  for(const r of rows)if(schoolOf(r)===school&&r.day.slice(0,7)===month)counts[category(r.kind)]++;
  return {counts,total:Object.values(counts).reduce((a,b)=>a+b,0)};
 }
@@ -523,15 +532,15 @@ function csvSummary(rows,school,month){
 }
 function downloadMonthly(){const picked=monthChoice();if(!picked)return;const {school,month}=picked;const u=URL.createObjectURL(new Blob([csvSummary(db.rows,school,month)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='school-buddy-demo-'+campusLabel(school).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')+'-'+month+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 const US='United States', regions='Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|District of Columbia|American Samoa|Guam|Northern Mariana Islands|Puerto Rico|U.S. Virgin Islands'.split('|');
-const concernLabels=['Bullying','Vaping','Drugs','Restroom cleanliness','Drugs or vaping'];
+const concernLabels=['Bullying','Vaping','Drugs','Restroom cleanliness','Drugs or vaping','Bad touch'];
 const usExamples={'California':[12,5,2,8],'District of Columbia':[6,1,0,3],'New York':[10,3,1,6],'Texas':[8,4,1,7],'Washington':[7,2,1,4],'Puerto Rico':[5,1,0,4]};
 function usTallies(rows,month,mode){
  const map=new Map();
  if(mode==='sample'){
-  if(month===daysAgo(0).slice(0,7))for(const [state,values] of Object.entries(usExamples))map.set(state,[...values,0]);
+  if(month===daysAgo(0).slice(0,7))for(const [state,values] of Object.entries(usExamples))map.set(state,concernLabels.map((_,i)=>values[i]??0));
  }else{
   for(const r of rows){if(r.day.slice(0,7)!==month||schoolOf(r)===demo||!allowedSchools.has(schoolOf(r)))continue;
-   const state=regionByCode[campusFor(r.school)?.state]||(fusdSchools.has(r.school)?'California':null);if(!state)continue;if(!map.has(state))map.set(state,[0,0,0,0,0]);map.get(state)[concernLabels.indexOf(category(r.kind))]++;}
+   const state=regionByCode[campusFor(r.school)?.state]||(fusdSchools.has(r.school)?'California':null);if(!state)continue;if(!map.has(state))map.set(state,concernLabels.map(()=>0));map.get(state)[concernLabels.indexOf(category(r.kind))]++;}
  }return map;
 }
 const regionCodes='AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC AS GU MP PR VI'.split(' ');
@@ -544,7 +553,8 @@ const heatPalettes=[
  ['#6d42a3','#eee5fa','#d2bce9','#7450ac','#4d2b81'],
  ['#a15712','#faebd9','#efc48f','#9a4b10','#71390c'],
  ['#16736a','#d7f0eb','#9ad5ca','#297268','#17453f'],
- ['#2f5b99','#deebfa','#aac4eb','#4a70af','#204274']
+ ['#2f5b99','#deebfa','#aac4eb','#4a70af','#204274'],
+ ['#75631b','#f7edc4','#e8ce75','#8a6c13','#5f470a']
 ];
 const svgNS='http://www.w3.org/2000/svg';
 let geo=null,geoPending=false;
@@ -711,7 +721,7 @@ function policyTally(month,mode){
  const current=daysAgo(0).slice(0,7),map=usTallies([],month,'sample');
  for(const [area,series] of Object.entries(policyDemoHistory)){
   const index=[policyMonth(current,-2).key,policyMonth(current,-1).key,current].indexOf(month);
-  if(index>=0)map.set(area,series[index]);
+  if(index>=0)map.set(area,concernLabels.map((_,i)=>series[index][i]??0));
  }
  return map;
 }
@@ -1114,7 +1124,7 @@ function validAlertThreshold(n){return Number.isInteger(n)&&n>=2&&n<=100}
 const analysisThresholdFields=[
  ['Bullying','analysisBullyingLimit'],
  ['Drugs or vaping','analysisSubstanceLimit'],
- ['Restroom cleanliness','analysisRestroomLimit']
+ ['Bad touch','analysisBadTouchLimit']
 ];
 function preferencesForArea(scope,key){return analysisAlertPrefs.filter(p=>p.scope===scope&&p.key===key)}
 function patternsForSubscriptions(rows,now,cutoff,prefs){
@@ -1188,7 +1198,7 @@ $('analysisAlertForm').onsubmit=(event)=>{
  }
  if(next.length>30){$('analysisPreferenceStatus').textContent='Remove an existing preference before adding another.';return}
  analysisAlertPrefs=next;
- saveAnalysisPrefs('Preferences saved in this browser. No emails will be sent.');
+ saveAnalysisPrefs('Subscription saved in this browser. No emails will be sent.');
  renderAnalysisPatterns();
 };
 applyAlertThresholdMode();
@@ -1400,10 +1410,17 @@ $('classicGeo').onchange=async()=>{
   simpleCity=area;simpleSchoolText();status.textContent=area?'Using nearby city: '+area+'. No school selected.':'No nearby city found. Choose a school instead.';
  }catch(e){if(run!==simpleGeoRun||!box.checked)return;status.textContent=e?.code===1?'Location wasn’t allowed. You can choose a school instead.':'Couldn’t find your area. Choose a school instead.';}
 };
-$('report').onsubmit=e=>{e.preventDefault();if(!simpleTimeEdited)dates();const get=id=>$(id).value;const byLocation=$('classicGeo').checked;if(byLocation&&!simpleCity){reportNotice('Wait for a nearby city or choose a school instead.','warning',true);return;}const r={school:byLocation?'Location only':get('school'),day:get('day'),time:get('time'),place:document.querySelector('input[name=incidentPlace]:checked')?.value||'',reviewer:get('reviewer'),kind:document.querySelector('input[name=kind]:checked')?.value||''};if(byLocation)r.city=simpleCity;
+const selectedConcern=()=>$('report').querySelector('input[name=kind]:checked')?.value||'';
+function syncConcernHelp(){
+ $('badTouchHelp').hidden=selectedConcern()!=='Bad touch';
+}
+$('report').querySelector('.classic-concerns').addEventListener('change',syncConcernHelp);
+window.addEventListener('pageshow',syncConcernHelp);
+syncConcernHelp();
+$('report').onsubmit=e=>{e.preventDefault();if(!simpleTimeEdited)dates();const get=id=>$(id).value;const byLocation=$('classicGeo').checked;if(byLocation&&!simpleCity){reportNotice('Wait for a nearby city or choose a school instead.','warning',true);return;}const r={school:byLocation?'Location only':get('school'),day:get('day'),time:get('time'),place:document.querySelector('input[name=incidentPlace]:checked')?.value||'',reviewer:get('reviewer'),kind:selectedConcern()};if(byLocation)r.city=simpleCity;
 if(!['Principal','Teacher','Counselor','Yard-duty staff','Facilities staff','FUSD Board (pattern summary)','Not sure'].includes(r.reviewer)){reportNotice('Choose who should review this, or select Not sure.','warning',true);return}
 if(!byLocation&&!allowedSchools.has(r.school)){reportNotice('Choose a school or use your location.','warning');if($('simpleSchoolPicker').hidden)$('simpleSchool').click();else $('campusState').focus();return}const now=new Date(),when=new Date(r.day+'T'+r.time);
-if(!r.place||!['I saw drugs','I saw vaping','I saw drugs or vaping','I saw bullying','I was bullied','A restroom needs cleaning'].includes(r.kind)||!Number.isFinite(when.getTime())||when>now){reportNotice('Choose a valid incident date and time that is not in the future.','warning',true);return}
+if(!r.place||!['I saw drugs','I saw vaping','I saw drugs or vaping','I saw bullying','I was bullied','Bad touch'].includes(r.kind)||!Number.isFinite(when.getTime())||when>now){reportNotice('Choose a valid incident date and time that is not in the future.','warning',true);return}
 if(db.rows.some(o=>schoolOf(o)===r.school&&o.day===r.day&&o.time===r.time&&o.place===r.place&&o.kind===r.kind&&(o.city||'')===(r.city||''))){reportNotice('That report was already saved. No duplicate added.','info',true);return}
-r.receivedAt=Date.now();db.rows.push(r);$('staffSchool').value=r.school;if(!byLocation)$('monthlySchool').value=r.school;const persisted=save();const placeChosen=document.querySelector('input[name=incidentPlace]:checked');if(placeChosen)placeChosen.checked=false;const chosen=document.querySelector('input[name=kind]:checked');if(chosen)chosen.checked=false;if(byLocation){$('classicGeo').checked=false;$('classicGeo').onchange();}paint();reportNotice(persisted?'✓ Report saved on this device. Your school was not notified.':'Report kept for this session only. Browser storage is unavailable. Your school was not notified.',persisted?'success':'warning',true)};
+r.receivedAt=Date.now();db.rows.push(r);$('staffSchool').value=r.school;if(!byLocation)$('monthlySchool').value=r.school;const persisted=save();const placeChosen=document.querySelector('input[name=incidentPlace]:checked');if(placeChosen)placeChosen.checked=false;const chosen=document.querySelector('input[name=kind]:checked');if(chosen)chosen.checked=false;syncConcernHelp();if(byLocation){$('classicGeo').checked=false;$('classicGeo').onchange();}paint();reportNotice(persisted?'✓ Report saved on this device. Your school was not notified.':'Report kept for this session only. Browser storage is unavailable. Your school was not notified.',persisted?'success':'warning',true)};
 </script></html>
