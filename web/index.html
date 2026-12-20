@@ -264,6 +264,33 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 .heat-scale-key li{display:flex;align-items:center;gap:.3rem;font-size:.88rem}
 .heat-scale-chip{display:inline-block;min-width:.8rem;height:.8rem;border:1px solid #546a7e;border-radius:.15rem}
 .heat-scale-empty{border-style:dashed}
+
+.drill-picker{max-width:30rem;margin:0 0 1rem}
+.drill-intro{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem .75rem;margin-bottom:.5rem}
+.drill-intro strong,.drill-intro .muted{display:block}
+.drill-intro .muted{font-size:.88rem}
+.drill-toggle{position:relative;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;cursor:pointer;font-weight:740;margin:0}
+.drill-toggle input,.drill-segments input,.drill-sr-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:0}
+.drill-toggle-track{width:2.85rem;height:1.55rem;border:1px solid #7888a9;border-radius:2rem;display:block;position:relative;background:#dfe6f5;transition:background .18s ease}
+.drill-toggle-track::after{content:"";width:1.09rem;height:1.09rem;border-radius:50%;position:absolute;left:.2rem;top:.16rem;background:#fff;box-shadow:0 1px 3px #182c6766;transition:transform .18s ease}
+.drill-toggle input:checked + .drill-toggle-track{background:#6049b8;border-color:#6049b8}
+.drill-toggle input:checked + .drill-toggle-track::after{transform:translateX(1.24rem)}
+.drill-toggle input:focus-visible + .drill-toggle-track,.drill-segments input:focus-visible + span{outline:3px solid #c77715;outline-offset:2px}
+.drill-level-group{min-width:0;border:0;padding:0;margin:0}
+.drill-segments{--knob:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:.25rem;border:1px solid #a7b4d1;border-radius:1.1rem;background:#edf1fb;position:relative;isolation:isolate}
+.drill-segments[data-level="city"]{--knob:1}
+.drill-segments[data-level="school"]{--knob:2}
+.drill-segments::before{content:"";position:absolute;z-index:-1;left:.25rem;top:.25rem;bottom:.25rem;width:calc((100% - .5rem)/3);border-radius:.85rem;background:linear-gradient(115deg,#6538a1,#4d47b3 63%,#285584);transform:translateX(calc(var(--knob)*100%));transition:transform .24s cubic-bezier(.22,.75,.23,1);box-shadow:0 2px 5px #392a7759}
+.drill-segments label{margin:0;cursor:pointer;min-width:0}
+.drill-segments label span{display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;border-radius:.85rem;color:#263959;font-size:clamp(.83rem,2.8vw,1rem);font-weight:770}
+.drill-segments input:checked + span{color:#fff}
+.drill-segments svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+[data-theme="dark"] .drill-segments{background:#232d49;border-color:#6f7a9e}
+[data-theme="dark"] .drill-segments label span{color:#e6edff}
+[data-theme="dark"] .drill-segments input:checked + span{color:#fff}
+[data-theme="dark"] .drill-toggle-track{background:#2e3d5e}
+[data-theme="dark"] .drill-toggle input:checked + .drill-toggle-track{background:#6049b8}
+@media(prefers-reduced-motion:reduce){.drill-toggle-track,.drill-toggle-track::after,.drill-segments::before{transition:none}}
 </style>
 <a class="skip-to-main" href="#mainContent">Skip to main content</a>
 <header id="siteHeader"><div class="brand"><img class="brave-logo" src="brave-space-shield.webp" alt="Brave Space" width="550" height="376"><small class="brand-tagline">Safe space to speak up</small></div><div class="header-controls"><nav aria-label="Main navigation"><button type="button" id="studentTab" aria-pressed="true" aria-controls="studentView">Report a concern</button><button type="button" id="analysisTab" aria-pressed="false" aria-controls="analysisView">Analysis</button><button type="button" id="policyTab" aria-pressed="false" aria-controls="policyView">Policy changes</button><button type="button" id="alertsTab" aria-pressed="false" aria-controls="analysisPatterns">Alert Subscriptions</button></nav><label class="theme-control" for="siteTheme"><span>Theme</span><select id="siteTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
@@ -296,8 +323,23 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <section id="analysisView" hidden>
 <div class="hero themed-hero"><div class="themed-copy"><h1 id="analysisHeading" tabindex="-1">U.S.-wide analysis</h1><p>Zoom in from the country to a state or city, or look up a school’s data.</p></div></div>
 <section class="card panel" aria-label="Analysis filters">
+<div class="drill-picker">
+<div class="drill-intro">
+<div><strong>Map view</strong><span id="drillViewName" class="muted">United States</span></div>
+<label class="drill-toggle"><input type="checkbox" role="switch" id="drillToggle" aria-controls="drillLevelGroup"><span class="drill-toggle-track" aria-hidden="true"></span><span>Drill down</span></label>
+</div>
+<fieldset id="drillLevelGroup" class="drill-level-group" hidden>
+<legend class="drill-sr-text">Drill-down level</legend>
+<div class="drill-segments" id="drillSegments" data-level="state">
+<label><input type="radio" name="drillLevel" value="state" checked><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>State</span></label>
+<label><input type="radio" name="drillLevel" value="city"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10h6v11m0-17h7v17M8 13v1m0 3v1m6-11v1m0 3v1m0 3v1"/></svg>City</span></label>
+<label><input type="radio" name="drillLevel" value="school"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21V10l9-5 9 5v11H3Zm9-16V2h5m-8 19v-6h6v6m-3-11h.01"/></svg>School</span></label>
+</div>
+</fieldset>
+</div>
+<input id="usLevel" type="hidden" value="country">
 <div class="fields">
-<label>View<select id="usLevel"><option value="country">United States</option><option value="state">State or territory</option><option value="city">City</option><option value="school">School data</option></select></label>
+
 <label id="usAreaWrap" hidden>State or territory<select id="usArea"></select></label>
 <label id="usCityWrap" hidden>City<select id="usCity"></select></label>
 <label class="map-filter">Concern<select id="usConcern"><option value="">All concerns</option></select></label>
@@ -828,11 +870,12 @@ function setupUS(){
  const picker=$('usArea');for(const area of [US,...regions])add(picker,'option',area).value=area;
  for(const concern of concernLabels)add($('usConcern'),'option',concern).value=concern;
  picker.value=US;$('usLevel').value='country';$('usSource').value='sample';$('usMonth').value=daysAgo(0).slice(0,7);$('usMonth').max=$('usMonth').value;
- $('usLevel').onchange=showAnalysisSection;
+ $('drillToggle').onchange=()=>chooseDrillLevel($('drillToggle').checked?lastDrillLevel:'country');
+ $('drillLevelGroup').onchange=e=>{if(e.target.name==='drillLevel')chooseDrillLevel(e.target.value)};
  $('usArea').onchange=()=>{$('usCity').value='';paintUS()};
  $('usCity').onchange=()=>{const c=heatCities(db.rows,$('usMonth').value,$('usSource').value).find(c=>heatCityKey(c)===$('usCity').value);if(c)drillCity(c);else paintUS()};
  for(const id of ['usSource','usMonth','usConcern'])$(id).onchange=paintUS;
- $('usBackCountry').onclick=()=>{$('usArea').value=US;$('usLevel').value='country';$('usCity').value='';showAnalysisSection();$('usLevel').focus()};
+ $('usBackCountry').onclick=()=>{$('usArea').value=US;$('usCity').value='';chooseDrillLevel('country');$('drillToggle').focus()};
  $('usBackState').onclick=()=>drillState($('usArea').value);
 }
 const emailRoutes={
@@ -1458,7 +1501,23 @@ function mountAreaPicker(paneId,alerts){
  $('analysisModes').hidden=!alerts;
  $('analysisPeerWrap').hidden=!alerts;
 }
+let lastDrillLevel='state';
+const drillLevelNames={country:'United States',state:'State or territory',city:'City',school:'School data'};
+function chooseDrillLevel(level){
+ if(!Object.hasOwn(drillLevelNames,level))return;
+ $('usLevel').value=level;showAnalysisSection();
+}
+function syncDrillPicker(){
+ const level=$('usLevel').value,active=level!=='country';
+ if(active)lastDrillLevel=level;
+ $('drillToggle').checked=active;
+ $('drillLevelGroup').hidden=!active;
+ $('drillSegments').dataset.level=lastDrillLevel;
+ for(const input of $('drillLevelGroup').querySelectorAll('input[name=drillLevel]'))input.checked=input.value===lastDrillLevel;
+ $('drillViewName').textContent=drillLevelNames[level];
+}
 function showAnalysisSection(){
+ syncDrillPicker();
  const school=$('usLevel').value==='school';
  $('analysisAreaPane').hidden=!school;
  $('usView').hidden=school;
