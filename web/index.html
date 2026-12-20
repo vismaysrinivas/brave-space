@@ -243,6 +243,20 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 .city-heat-tile[aria-pressed="true"]{outline:2px solid #7650bd;outline-offset:2px}
 .city-heat-tile strong{padding:.12rem .4rem;border:1px solid #61768c;border-radius:.4rem;background:#fff;color:#14213b}
 .country-heat-count{font-size:1.15rem;font-weight:750;margin:.3rem 0}
+
+#analysisView [hidden]{display:none!important}
+#usMaps{max-width:56rem;margin:.5rem auto}
+#usMaps .geo-map{max-height:32rem}
+.city-map-dot{cursor:pointer;stroke:#182e4c;vector-effect:non-scaling-stroke;stroke-width:1.5}
+.city-map-dot:hover,.city-map-dot:focus-visible,.city-map-dot[aria-pressed=true]{stroke:#a95708;stroke-width:4;outline:none}
+
+.analysis-trend{margin-top:1rem}
+.analysis-trend-line{display:block;width:100%;max-height:11rem;color:#6542ab}
+[data-theme="dark"] .analysis-trend-line{color:#c8baff}
+.analysis-trend-change{font-weight:760}
+.analysis-trend-months{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.35rem;margin:.3rem 0}
+.analysis-trend-months li{display:grid;text-align:center;font-size:.86rem}
+@media(max-width:500px){.analysis-trend-months{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <a class="skip-to-main" href="#mainContent">Skip to main content</a>
 <header id="siteHeader"><div class="brand"><img class="brave-logo" src="brave-space-shield.webp" alt="Brave Space" width="550" height="376"><small class="brand-tagline">Safe space to speak up</small></div><div class="header-controls"><nav aria-label="Main navigation"><button type="button" id="studentTab" aria-pressed="true" aria-controls="studentView">Report a concern</button><button type="button" id="analysisTab" aria-pressed="false" aria-controls="analysisView">Analysis</button><button type="button" id="policyTab" aria-pressed="false" aria-controls="policyView">Policy changes</button><button type="button" id="alertsTab" aria-pressed="false" aria-controls="analysisPatterns">Alert Subscriptions</button></nav><label class="theme-control" for="siteTheme"><span>Theme</span><select id="siteTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
@@ -273,13 +287,19 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <div id="receipt" role="status" aria-live="polite" aria-atomic="true"></div></div></form></div>
 <p class="report-foot">Saving a report doesn’t notify your school. For a real concern, tell a trusted adult.</p></section>
 <section id="analysisView" hidden>
-<div class="hero themed-hero"><div class="themed-copy"><h1 id="analysisHeading" tabindex="-1">Analysis</h1><p>Explore reports, trends, and public policies.</p></div></div>
-<div id="analysisTabs" class="analysis-tabs" role="tablist" aria-label="Analysis sections">
-<button type="button" id="analysisAreaTab" role="tab" aria-selected="true" aria-controls="analysisAreaPane" data-section="local">School &amp; area reports</button>
-<button type="button" id="analysisMapsTab" role="tab" aria-selected="false" aria-controls="usView" data-section="maps" tabindex="-1">U.S. heat maps</button>
-<button type="button" id="analysisMonthlyTab" role="tab" aria-selected="false" aria-controls="monthlyView" data-section="monthly" tabindex="-1">Monthly reports</button>
+<div class="hero themed-hero"><div class="themed-copy"><h1 id="analysisHeading" tabindex="-1">U.S.-wide analysis</h1><p>Zoom in from the country to a state or city, or look up a school’s data.</p></div></div>
+<section class="card panel" aria-label="Analysis filters">
+<div class="fields">
+<label>View<select id="usLevel"><option value="country">United States</option><option value="state">State or territory</option><option value="city">City</option><option value="school">School data</option></select></label>
+<label id="usAreaWrap" hidden>State or territory<select id="usArea"></select></label>
+<label id="usCityWrap" hidden>City<select id="usCity"></select></label>
+<label class="map-filter">Concern<select id="usConcern"><option value="">All concerns</option></select></label>
+<label class="map-filter">Data to display<select id="usSource"><option value="sample">Fictional sample data</option><option value="local">Reports in this browser</option></select></label>
+<label class="map-filter">Month<input type="month" id="usMonth" required></label>
 </div>
-<section id="analysisAreaPane" role="tabpanel" aria-labelledby="analysisAreaTab" tabindex="0">
+<div class="actions" id="usDrillNav" aria-label="Map drill-down"><button type="button" class="secondary" id="usBackCountry" hidden>Back to U.S. map</button><button type="button" class="secondary" id="usBackState" hidden>Back to state map</button></div>
+</section>
+<section id="analysisAreaPane" aria-label="School data" hidden>
 <section class="card" id="localAnalysis" aria-label="Choose an area">
 <div class="actions" id="analysisModes" role="group" aria-label="Area type">
 <button type="button" class="secondary" data-scope="school" aria-pressed="true">By school</button>
@@ -292,11 +312,11 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <p id="analysisDirectoryStatus" class="muted" role="status"></p>
 </section>
 
-<div class="fields"><label><span id="analysisLabel">School</span><select id="analysisPlace"></select></label><label>Compare with<select id="analysisPeer"></select></label><label id="analysisMonthWrap">Month<input id="analysisMonth" type="month"></label></div>
+<div class="fields"><label><span id="analysisLabel">School</span><select id="analysisPlace"></select></label><label id="analysisPeerWrap">Compare with<select id="analysisPeer"></select></label><label id="analysisMonthWrap">Month<input id="analysisMonth" type="month"></label></div>
 </section>
 <section class="card panel">
 <p class="muted">Report counts are only from this browser. A zero does not mean an area had no incidents.</p>
-<div id="analysisReports" class="chart-grid" aria-live="polite"></div>
+<div id="analysisReports" class="chart-grid" aria-live="polite"></div><div id="schoolTrends" aria-live="polite"></div>
 </section>
 <details class="card panel" id="specialView" hidden>
 <summary>Special Education schools</summary>
@@ -308,20 +328,22 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <h2 id="analysisHeatTitle">School location heat map</h2><p class="muted">Darker tiles mean more matching reports saved on this device, not greater risk. Tiles are not a campus floor plan.</p>
 <label>Heat map concern<select id="analysisHeatConcern"><option value="">All concerns</option></select></label><div id="analysisHeatCards" class="chart-grid" aria-live="polite"></div>
 </section>
-<section class="card panel"><h2>Public policy changes</h2>
+<section class="card panel" id="analysisLegacyPolicies" hidden><h2>Public policy changes</h2>
 <p class="muted">A starter set of official sources. A listed policy or change does not prove that it reduced incidents.</p>
 <div id="analysisPolicies" class="chart-grid"></div>
 <div class="actions"><button type="button" class="secondary" id="analysisOpenPolicies">Open Policy Changes</button></div>
 <p id="analysisStatus" role="status"></p>
 </section>
 </section>
-<section id="usView" role="tabpanel" aria-labelledby="analysisMapsTab" tabindex="0" hidden><div class="card panel"><h2>U.S.-wide analysis</h2><p class="muted">Explore state and territory totals. These are simulated or device-local reports, not live school statistics.</p></div><section class="card"><div class="fields"><label>Map level<select id="usLevel"><option value="state">By state</option><option value="city">By city</option><option value="country">U.S. total</option></select></label><label id="usAreaWrap">State or territory<select id="usArea"></select></label><label id="usCityWrap" hidden>City<select id="usCity"></select></label><label>Data to display<select id="usSource"><option value="sample">Simulated U.S. examples</option><option value="local">Practice reports in this browser</option></select></label><label>Month<input type="month" id="usMonth" required></label></div><div id="usReport" aria-live="polite"></div></section>
-<section id="usMapView" aria-label="U.S. maps">
-<section class="card panel"><h2 id="usMapsHeading" tabindex="-1">U.S. heat maps</h2><p class="muted">Switch between city tiles, the state map, and the U.S. total. These views use the same reports. Darker colors mean higher counts, not higher risk.</p><div id="usMaps" class="heat-grid"></div><p class="muted">Gray with dashed outlines means no data. A light solid area can have zero reports for that concern. City tiles show counts, not geographic boundaries. Map boundaries: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2025.html" target="_blank" rel="noopener">U.S. Census Bureau, 2025</a>.</p></section>
-
+<section id="usView" aria-labelledby="usMapsHeading">
+<section class="card panel" id="usMapView"><h2 id="usMapsHeading" tabindex="-1">United States</h2>
+<p id="usMapGuide" class="muted">Choose a state on the map to zoom in.</p>
+<div id="usMaps"></div>
+<p class="muted">Darker colors mean higher report counts, not higher risk. Dashed areas have no data. City dots are approximate city centers, not incident locations. State boundaries: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2025.html" target="_blank" rel="noopener noreferrer">U.S. Census Bureau</a>.</p>
+<div id="usReport" aria-live="polite"></div><div id="usTrends" aria-live="polite"></div>
 </section>
 </section>
-<section id="monthlyView" role="tabpanel" aria-labelledby="analysisMonthlyTab" tabindex="0" hidden><div class="card panel"><h2 id="usMonthlyHeading" tabindex="-1">Monthly school report</h2><p class="muted">Pick a school and month to review reports saved in this browser. Nothing is sent automatically.</p></div>
+<section id="monthlyView" aria-labelledby="usMonthlyHeading" hidden><div class="card panel"><h2 id="usMonthlyHeading" tabindex="-1">Monthly school report</h2><p class="muted">Pick a school and month to review reports saved in this browser. Nothing is sent automatically.</p></div>
 <section class="card"><div class="fields"><label>School<select id="monthlySchool"></select></label><label>Month<input type="month" id="reportMonth" required></label></div><section class="monthly-heat" aria-labelledby="monthlyHeatTitle"><h2 id="monthlyHeatTitle">U.S. heat map</h2><p class="muted"><strong>Simulated examples, not real incidents.</strong> This map is separate from the selected school’s practice reports.</p><div class="monthly-controls"><label>Concern<select id="monthlyHeatMetric"><option>Bullying</option><option>Vaping</option><option>Drugs</option><option>Restroom cleanliness</option><option>Drugs or vaping</option><option>Bad touch</option></select></label><label>State or territory<select id="monthlyHeatArea"><option value="">Choose an area</option></select></label></div><div id="monthlyHeatMap"></div><div id="monthlyHeatLegend" class="monthly-heat-legend"></div><p id="monthlyHeatDetail" class="monthly-heat-detail" role="status"></p><button type="button" class="secondary" id="policyFromMonthly">Explore state policies and trends</button></section><div id="monthlyReport" aria-live="polite"></div><div class="actions"><button id="downloadMonthly" class="primary">Download summary CSV</button><button id="previewMonthly" class="secondary">Preview email route</button></div></section></section>
 </section>
 <section id="analysisPatterns" aria-labelledby="analysisPatternsTitle" hidden>
@@ -553,8 +575,16 @@ const sampleCities=[
 const emptyHeatCounts=()=>concernLabels.map(()=>0);
 const addHeatCounts=(into,from)=>into.forEach((n,i)=>{into[i]=n+(from[i]??0)});
 const heatTotal=counts=>counts.reduce((a,n)=>a+n,0);
+function monthNumber(key){const [y,m]=key.split('-').map(Number);return y*12+m-1}
+function fictionalMonthCounts(counts,age,cityIndex){
+ if(age===0)return counts;
+ return counts.map((n,i)=>n?Math.max(0,Math.round(n*(1+(((age*3+cityIndex+i*2)%9)-4)*.12))):0);
+}
 function heatCities(rows,month,mode){
- if(mode==='sample')return month===daysAgo(0).slice(0,7)?sampleCities.map(([city,state,counts])=>({city,state,counts})): [];
+ if(mode==='sample'){
+  const age=monthNumber(daysAgo(0).slice(0,7))-monthNumber(month);
+  return age>=0&&age<6?sampleCities.map(([city,state,counts],i)=>({city,state,counts:fictionalMonthCounts(counts,age,i)})):[];
+ }
  const cities=new Map();
  for(const r of rows){
   const school=schoolOf(r);
@@ -619,7 +649,7 @@ function paintMonthlyMap(load=true){
  for(const [color,txt] of [['#eef1f2','No sample data'],[heatPalettes[metric][1],'Lower count'],[heatPalettes[metric][4],'Higher count']]){
   const item=add(legend,'span','','monthly-legend-item'),swatch=add(item,'i','');swatch.style.backgroundColor=color;swatch.setAttribute('aria-hidden','true');add(item,'span',txt);
  }
- if(!map.size)detail.textContent='No U.S. sample data for this month. Choose the current month to see examples.';
+ if(!map.size)detail.textContent='No U.S. sample data for this month. Choose one of the latest six months to see examples.';
  else if(!monthlyArea)detail.textContent='Select a state or territory to see its example count.';
  else detail.textContent=monthlyArea+' · '+label+': '+(map.has(monthlyArea)?map.get(monthlyArea)[metric]+' simulated reports':'No sample data');
 }
@@ -629,64 +659,144 @@ function setupMonthlyHeatMap(){
  picker.onchange=()=>{monthlyArea=picker.value;paintMonthlyMap();};
  $('monthlyHeatMetric').onchange=()=>paintMonthlyMap();
 }
-function paintMap(map,cities,scope,level,summary){
- const parent=$('usMaps');parent.replaceChildren();
- if(level!=='city'&&!geo){add(parent,'p',geoPending?'Loading Census boundaries…':'Census boundaries unavailable. The counts are still shown above.','muted');return}
- const drawCities=level==='city', country=level==='country',selected=$('usArea').value;
- for(const [i,metric] of concernLabels.entries()){
-  const card=add(parent,'section','','heat-card');card.style.setProperty('--heat-dot',heatPalettes[i][0]);
-  const title=add(card,'h3',''),dot=add(title,'span','','heat-dot');dot.setAttribute('aria-hidden','true');add(title,'span',metric);
-  if(drawCities){
-   if(!cities.length){add(card,'p','No city data for this selection.','muted');continue}
-   const grid=add(card,'div','','city-heat-tiles'),max=Math.max(1,...cities.map(c=>c.counts[i]));
-   for(const city of cities){
-    const key=heatCityKey(city),n=city.counts[i],b=add(grid,'button','','city-heat-tile');b.type='button';
-    b.style.background=heatFill(i,n,max);b.style.color=n>0&&n/max>.5?'#fff':'#14213b';
-    b.setAttribute('aria-pressed',String($('usCity').value===key));
-    add(b,'span',selected===US?city.city+', '+city.state:city.city);add(b,'strong',String(n));
-    b.onclick=()=>{$('usCity').value=key;paintUS();focusHeatReport()};
-   }
-   continue;
-  }
-  if(country)add(card,'p',scope.length?summary[i]+' reports in this dataset':'No data','country-heat-count');
-  const svg=svgEl('svg',{viewBox:'0 0 645 528',class:'geo-map',role:country?'img':'group','aria-label':country?metric+' U.S. total: '+(scope.length?summary[i]+' reports':'no data'):metric+' U.S. map by state'});
-  const max=Math.max(1,...[...map.values()].map(v=>v[i]));
-  for(const [code,name,d] of geo.states){
-   const area=regionByCode[code]||name,c=map.get(area),n=c?c[i]:null;
-   if(country){
-    const fill=scope.length?heatFill(i,summary[i],Math.max(1,...summary)):'#eef1f2';svg.append(svgEl('path',{d,fill,stroke:'#76889d','stroke-width':.5,'fill-rule':'evenodd'}));
-   }else choicePath(svg,d,area+' · '+metric+': '+(n===null?'no data':n+' reports'),heatFill(i,n,max),area===selected,()=>{$('usArea').value=area;paintUS();focusHeatReport()});
-  }
-  for(const [code,b] of Object.entries(geo.insets))svg.append(svgEl('text',{x:b[0]+b[2]/2,y:b[1]+b[3]+17,'text-anchor':'middle'},code));
-  card.append(svg);
- }
+const demoCityPoints={
+ 'Fremont':[23,182.9],'San José':[23.4,186.4],'Sacramento':[33,169.2],
+ 'Portland':[49,63.3],'Salem':[42.8,70.7],'Seattle':[61.2,33.8],'Tacoma':[58.6,38.7],
+ 'Austin':[306.8,336.5],'Houston':[338,344.5],'New York City':[579,147.5],
+ 'Buffalo':[518.4,126.1],'Washington':[550.7,182.2],'Burlington':[574.1,89.3],'San Juan':[341.8,469.4]
+};
+let mapCitiesIndex=null,mapCitiesLoad=null;
+function fetchMapCityIndex(){
+ if(mapCitiesLoad||mapCitiesIndex||!window.DecompressionStream)return;
+ mapCitiesLoad=fetch('location-index.bin').then(r=>{
+  if(!r.ok||!r.body)throw Error('City centers unavailable');
+  return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()
+ }).then(index=>{
+  mapCitiesIndex=new Map(index.points.map(([lat,lon,i])=>[analysisBrowseNorm(index.areas[i]),[lat/10000,lon/10000]]));
+  if(!$('analysisView').hidden&&!$('usView').hidden)paintUS()
+ }).catch(()=>{});
 }
-function focusHeatReport(){const h=$('usReport').querySelector('h2');if(h){h.tabIndex=-1;h.focus()}}
+function cityMapPoint(c,mode){
+ if(mode==='sample')return demoCityPoints[c.city];
+ const code=codeByRegion[c.state];
+ if(!code||geo?.insets[code])return null;
+ const coords=mapCitiesIndex?.get(analysisBrowseNorm(c.city+', '+code));if(!coords)return null;
+ const d=Math.PI/180,[lat,lon]=coords,n=(Math.sin(29.5*d)+Math.sin(45.5*d))/2,c0=1+Math.sin(29.5*d)*(2*n-Math.sin(29.5*d));
+ const r=Math.sqrt(c0-2*n*Math.sin(lat*d))/n,t=n*(lon+96)*d;
+ return [329.654+871.785*r*Math.sin(t),-911.061+872.385*r*Math.cos(t)];
+}
+function drillState(area){
+ $('usArea').value=area;$('usLevel').value='state';$('usCity').value='';showAnalysisSection();focusHeatReport();
+}
+function drillCity(c){
+ $('usLevel').value='city';$('usArea').value=c.state;showAnalysisSection();
+ $('usCity').value=heatCityKey(c);paintUS();focusHeatReport();
+}
+function mapPathBounds(path){
+ const p=path.match(/-?\d+(?:\.\d+)?/g).map(Number),x=p.filter((_,i)=>i%2===0),y=p.filter((_,i)=>i%2!==0);
+ const l=Math.min(...x),t=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-t,pad=Math.max(3,.13*Math.max(w,h));
+ return [l-pad,t-pad,w+2*pad,h+2*pad];
+}
+function paintMap(map,cities,area,chosen,level,mode,metric){
+ const parent=$('usMaps');parent.replaceChildren();
+ if(!geo){add(parent,'p',geoPending?'Loading map…':'Map boundaries could not load. The report counts are still shown below.','muted');return}
+ const label=metric<0?'All concerns':concernLabels[metric],countFor=counts=>metric<0?heatTotal(counts):counts[metric],palette=metric<0?4:metric;
+ const zoomed=area!==US,shape=zoomed&&geo.states.find(([code,name])=>(regionByCode[code]||name)===area);
+ const pin=chosen&&cityMapPoint(chosen,mode),vb=pin?[pin[0]-13,pin[1]-10,26,20]:shape?mapPathBounds(shape[2]):[0,0,645,528];
+ const svg=svgEl('svg',{viewBox:vb.join(' '),class:'geo-map',role:'group','aria-label':label+' heat map for '+(chosen?chosen.city:area)});
+ const max=Math.max(1,...[...map.values()].map(countFor));
+ for(const [code,name,d] of geo.states){
+  const state=regionByCode[code]||name,c=map.get(state),n=c?countFor(c):null;
+  if(zoomed&&state!==area){svg.append(svgEl('path',{d,fill:'#eef1f2','aria-hidden':'true'}));continue}
+  if(!zoomed&&level!=='city')choicePath(svg,d,state+' · '+(n===null?'no data':n+' reports'),heatFill(palette,n,max),false,()=>drillState(state));
+  else svg.append(svgEl('path',{d,fill:heatFill(palette,n,max)||'#eef1f2','data-empty':n===null,'aria-hidden':'true'}));
+ }
+ if(!zoomed&&!pin)for(const [code,b] of Object.entries(geo.insets))svg.append(svgEl('text',{x:b[0]+b[2]/2,y:b[1]+b[3]+17,'text-anchor':'middle'},code));
+ if(zoomed||level==='city'){
+  const maxCity=Math.max(1,...cities.map(c=>countFor(c.counts))),scale=Math.max(.48,vb[2]/95);
+  for(const c of cities){
+   const pt=cityMapPoint(c,mode);if(!pt)continue;
+   const n=countFor(c.counts),active=chosen&&heatCityKey(c)===heatCityKey(chosen);
+   // Keep marker sizes readable in the zoomed viewport.
+   const el=svgEl('circle',{cx:pt[0],cy:pt[1],r:scale*(.95+1.15*Math.sqrt(n/maxCity)),fill:heatFill(palette,n,maxCity),class:'city-map-dot',role:'button',tabindex:0,'aria-label':c.city+', '+c.state+' · '+n+' reports','aria-pressed':!!active});
+   el.append(svgEl('title',{},c.city+' · '+n+' reports'));el.onclick=()=>drillCity(c);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();drillCity(c)}};svg.append(el);
+  }
+ }
+ parent.append(svg);
+}
+function focusHeatReport(){$('usMapsHeading').focus({preventScroll:true});$('usMapsHeading').scrollIntoView({block:'nearest'})}
 function paintUS(){
- const level=$('usLevel').value,area=level==='country'?US:$('usArea').value,mode=$('usSource').value,m=$('usMonth').value,panel=$('usReport');
- $('usAreaWrap').hidden=level==='country';$('usCityWrap').hidden=level!=='city';panel.replaceChildren();
+ const level=$('usLevel').value;
+ if(level==='school')return;
+ const area=level==='country'?US:$('usArea').value,mode=$('usSource').value,m=$('usMonth').value,panel=$('usReport');
+ const metric=concernLabels.indexOf($('usConcern').value),trend=$('usTrends');trend.replaceChildren();
+ $('usAreaWrap').hidden=level==='country';$('usCityWrap').hidden=level!=='city';
+ $('usBackCountry').hidden=level==='country';$('usBackState').hidden=level!=='city'||area===US;panel.replaceChildren();
  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)||m>daysAgo(0).slice(0,7)){add(panel,'p','Choose a valid month.','muted');$('usMaps').replaceChildren();return}
- const cities=heatCities(db.rows,m,mode), map=heatStateTotals(cities);
+ const cities=heatCities(db.rows,m,mode),map=heatStateTotals(cities);
  const scoped=cities.filter(c=>area===US||area===c.state).sort((a,b)=>a.city.localeCompare(b.city)||a.state.localeCompare(b.state));
- const picker=$('usCity'),before=picker.value;picker.replaceChildren();add(picker,'option','All cities with data').value='';
- for(const c of scoped)add(picker,'option',c.city+(area===US?', '+c.state:'')).value=heatCityKey(c);
+ const picker=$('usCity'),before=picker.value;picker.replaceChildren();add(picker,'option','Choose a city').value='';
+ for(const c of scoped)if(c.city!=='City not available')add(picker,'option',c.city+(area===US?', '+c.state:'')).value=heatCityKey(c);
  if(scoped.some(c=>heatCityKey(c)===before))picker.value=before;
  const chosen=level==='city'?scoped.find(c=>heatCityKey(c)===picker.value):null;
+ if(mode==='local'&&level!=='country')fetchMapCityIndex();
  const shown=chosen?[chosen]:scoped, totals=emptyHeatCounts();for(const {counts} of shown)addHeatCounts(totals,counts);
- paintMap(map,scoped,shown,level,totals);
- add(panel,'h2',chosen?chosen.city+', '+chosen.state:area);
- add(panel,'p',mode==='sample'?'Fictional example counts for the current month, not real incidents. Only selected cities have sample data. City totals add up to the state and U.S. totals.':'Reports saved in this browser, grouped by the selected school’s city when available. Reports without a school are not included.','muted');
+ $('usMapsHeading').textContent=chosen?chosen.city+', '+chosen.state:area;
+ $('usMapGuide').textContent=chosen?(!cityMapPoint(chosen,mode)?'A city center isn’t available for this entry. Its counts are below the state map.':'Showing the selected city. Go back to see the full state.'):level==='city'?'Choose a city dot or use the City menu.':area===US?'Choose a state on the map to zoom in.':'Choose a city dot to zoom in further, or use the View menu to see school data.';
+ paintMap(map,scoped,area,chosen,level,mode,metric);
+ add(panel,'h3','Report totals');
+ add(panel,'p',mode==='sample'?'Fictional example counts, not real incidents.':'Reports saved in this browser. Reports without a known school are not included.','muted');
+ const measure=metric<0?'All concerns':concernLabels[metric];
+ renderMonthlyTrend(trend,m,key=>{
+  const matching=heatCities(db.rows,key,mode).filter(c=>(area===US||area===c.state)&&(!chosen||heatCityKey(c)===heatCityKey(chosen)));
+  if(mode==='sample'&&!matching.length)return null;
+  return matching.reduce((n,c)=>n+(metric<0?heatTotal(c.counts):c.counts[metric]),0);
+ },measure,mode==='sample'?'Fictional data. Only the latest six calendar months contain examples.':'Only reports saved in this browser are counted.');
  if(!shown.length){add(panel,'p','No data for this selection.','muted');return}
  add(panel,'p',heatTotal(totals)+' '+(mode==='sample'?'sample':'practice')+' reports in the selection.');
- const charts=add(panel,'div','','chart-grid');
- barChart(charts,'Reports by concern',concernLabels.map((key,i)=>[key,totals[i]]));
- const groups=level==='city'&&!chosen?scoped.map(c=>[c.city+(area===US?', '+c.state:''),heatTotal(c.counts)]):area===US&&level!=='city'?[...map].map(([name,counts])=>[name,heatTotal(counts)]):[];
- if(groups.length)barChart(charts,level==='city'?'Totals by city with data':'Totals by state or territory with data',groups.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),true);
+ barChart(panel,'Reports by concern',concernLabels.map((key,i)=>[key,totals[i]]));
+ if((level==='state'||level==='city')&&!chosen&&scoped.length){
+  const cityLinks=add(panel,'div','','actions');
+  for(const c of scoped){if(c.city==='City not available')continue;const b=add(cityLinks,'button',c.city+(area===US?', '+c.state:'')+' · '+heatTotal(c.counts),'secondary');b.type='button';b.onclick=()=>drillCity(c)}
+ }
+}
+function renderMonthlyTrend(host,end,count,measure,caption){
+ const [year,month]=end.split('-').map(Number);
+ if(!year||!month)return;
+ const months=Array.from({length:6},(_,i)=>{
+  const d=new Date(year,month-1+i-5,1,12),key=dateKey(d).slice(0,7);
+  return {label:d.toLocaleDateString(undefined,{month:'short'}),year:d.getFullYear(),count:count(key)};
+ });
+ const card=add(host,'section','','chart analysis-trend');add(card,'h3','Monthly trends');
+ add(card,'p',measure+' · '+caption,'muted');
+ const max=Math.max(1,...months.map(m=>m.count??0)),last=months[5].count,prev=months[4].count;
+ if(last!==null&&prev!==null){
+  const change=last-prev;
+  add(card,'p',change===0?'No change from the previous month.':(change>0?'Up ':'Down ')+Math.abs(change)+' '+(Math.abs(change)===1?'report':'reports')+' from the previous month.','analysis-trend-change');
+ }else add(card,'p','Not enough data to compare the last two months.','muted');
+ const svg=svgEl('svg',{viewBox:'0 0 620 145',class:'analysis-trend-line',role:'img','aria-label':'Six-month trend: '+months.map(m=>m.label+' '+m.year+' '+(m.count===null?'no data':m.count)).join(', ')});
+ for(const y of [20,70,120])svg.append(svgEl('line',{x1:28,x2:592,y1:y,y2:y,stroke:'#8295aa','stroke-opacity':.5}));
+ let previous=null;
+ for(const [i,m] of months.entries()){
+  if(m.count===null){previous=null;continue}
+  const x=32+i*111,y=120-95*(m.count/max);
+  if(previous)svg.append(svgEl('line',{x1:previous.x,x2:x,y1:previous.y,y2:y,stroke:'currentColor','stroke-width':3}));
+  svg.append(svgEl('circle',{cx:x,cy:y,r:4.5,fill:'currentColor'}));previous={x,y};
+ }
+ card.append(svg);
+ const list=add(card,'ol','','analysis-trend-months');
+ for(const m of months){const li=add(list,'li','');add(li,'span',m.label+' '+m.year);add(li,'strong',m.count===null?'No data':String(m.count))}
 }
 function setupUS(){
- const picker=$('usArea');for(const area of [US,...regions]){const opt=add(picker,'option',area);opt.value=area}
- picker.value=US;$('usSource').value='sample';$('usMonth').value=daysAgo(0).slice(0,7);$('usMonth').max=$('usMonth').value;
- for(const id of ['usLevel','usArea','usSource','usMonth','usCity'])$(id).onchange=()=>{paintUS()};
+ const picker=$('usArea');for(const area of [US,...regions])add(picker,'option',area).value=area;
+ for(const concern of concernLabels)add($('usConcern'),'option',concern).value=concern;
+ picker.value=US;$('usLevel').value='country';$('usSource').value='sample';$('usMonth').value=daysAgo(0).slice(0,7);$('usMonth').max=$('usMonth').value;
+ $('usLevel').onchange=showAnalysisSection;
+ $('usArea').onchange=()=>{$('usCity').value='';paintUS()};
+ $('usCity').onchange=()=>{const c=heatCities(db.rows,$('usMonth').value,$('usSource').value).find(c=>heatCityKey(c)===$('usCity').value);if(c)drillCity(c);else paintUS()};
+ for(const id of ['usSource','usMonth','usConcern'])$(id).onchange=paintUS;
+ $('usBackCountry').onclick=()=>{$('usArea').value=US;$('usLevel').value='country';$('usCity').value='';showAnalysisSection();$('usLevel').focus()};
+ $('usBackState').onclick=()=>drillState($('usArea').value);
 }
 const emailRoutes={
  '0614400':['Fremont Unified School District','sss@fusdk12.net','https://fremontusd.aeries.net/enrollment/Default.aspx','Published Student Support contact for enrollment or address questions. Monthly report routing not confirmed.'],
@@ -1276,6 +1386,10 @@ function renderAnalysis(){
  const reports=$('analysisReports'),policies=$('analysisPolicies'),status=$('analysisStatus'),month=$('analysisMonth').value;
  reports.replaceChildren();policies.replaceChildren();
  const selected=analysisRows(),groups=selected.map(row=>({area:row[1],facts:analysisFacts(row)}));
+ const schoolTrend=$('schoolTrends');schoolTrend.replaceChildren();
+ if(analysisMode==='school'&&$('usLevel').value==='school'&&selected.length&&month){
+  const [school]=selected[0];renderMonthlyTrend(schoolTrend,month,key=>monthSummary(db.rows,school,key).total,'All concerns','Only reports saved in this browser are counted.');
+ }
  for(const [i,row] of selected.entries()){
   const [key,title]=row;
   const card=add(reports,'article','','chart');add(card,'h3',title);
@@ -1293,46 +1407,37 @@ function renderAnalysis(){
  }
  const comparable=selected.length===2&&selected[0][0]!==selected[1][0]&&groups.every(g=>g.facts.length);
  status.textContent=selected.length<2?'Choose a second place to compare published policies.':!comparable?'Choose two different places with published sources to compare policies.':'Both places have published sources to compare.';
- renderAnalysisHeat(selected,month);renderAnalysisPatterns(selected);
+ renderAnalysisPatterns(selected);
 }
 $('analysisModes').onclick=e=>{const b=e.target.closest('button[data-scope]');if(b){if(analysisMode!==b.dataset.scope){analysisMode=b.dataset.scope;$('analysisQuery').value='';loadAnalysisDirectory()}}};
 for(const id of ['analysisPlace','analysisPeer'])$(id).onchange=()=>{const pins=new Map(analysisRows().map(x=>[x[0],x]));analysisPinned.set(analysisMode,pins);renderAnalysis()};
 $('analysisMonth').onchange=renderAnalysis;
 $('analysisOpenPolicies').onclick=()=>{view('policy');$('policyTab').focus()};
 
-let analysisSection='local';
-const analysisTabs=[...$('analysisTabs').querySelectorAll('[role=tab]')];
 function mountAreaPicker(paneId,alerts){
  const pane=$(paneId),picker=$('localAnalysis');
  if(pane.firstElementChild!==picker)pane.prepend(picker);
  $('analysisMonthWrap').hidden=alerts;
+ $('analysisModes').hidden=!alerts;
+ $('analysisPeerWrap').hidden=!alerts;
 }
 function showAnalysisSection(){
- for(const tab of analysisTabs){
-  const active=tab.dataset.section===analysisSection;
-  tab.setAttribute('aria-selected',String(active));
-  tab.tabIndex=active?0:-1;
-  $(tab.getAttribute('aria-controls')).hidden=!active;
- }
- if(analysisSection==='local'){
+ const school=$('usLevel').value==='school';
+ $('analysisAreaPane').hidden=!school;
+ $('usView').hidden=school;
+ for(const label of $('analysisView').querySelectorAll('.map-filter'))label.hidden=school;
+ $('usAreaWrap').hidden=school||$('usLevel').value==='country';
+ $('usCityWrap').hidden=school||$('usLevel').value!=='city';
+ $('usDrillNav').hidden=school;
+ if(school){
   mountAreaPicker('analysisAreaPane',false);
+  analysisMode='school';$('analysisPeer').value='';
+  analysisSetupBrowse();
+  const state=codeByRegion[$('usArea').value];
+  if(state&&$('analysisBrowseState').value!==state){$('analysisBrowseState').value=state;$('analysisBrowseCounty').value='';$('analysisQuery').value=''}
   initAnalysis();
- }else if(analysisSection==='monthly')paintMonthly();
- else{loadGeo();paintUS()}
+ }else{loadGeo();paintUS()}
 }
-function selectAnalysisTab(tab){
- analysisSection=tab.dataset.section;
- showAnalysisSection();
- tab.focus({preventScroll:true});
-}
-$('analysisTabs').onclick=e=>{const tab=e.target.closest('[role=tab]');if(tab)selectAnalysisTab(tab)};
-$('analysisTabs').onkeydown=e=>{
- const index=analysisTabs.indexOf(e.target),last=analysisTabs.length-1;
- if(index<0)return;
- const next={ArrowLeft:(index+last)%(last+1),ArrowRight:(index+1)%(last+1),Home:0,End:last}[e.key];
- if(next===undefined)return;
- e.preventDefault();selectAnalysisTab(analysisTabs[next]);
-};
 function jumpToHeading(id){
  const target=$(id);
  target.focus({preventScroll:true});
