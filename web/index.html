@@ -257,6 +257,13 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 .analysis-trend-months{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.35rem;margin:.3rem 0}
 .analysis-trend-months li{display:grid;text-align:center;font-size:.86rem}
 @media(max-width:500px){.analysis-trend-months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+#usHeatScale{margin:.7rem 0;padding:.65rem .8rem;border:1px solid #8295aa80;border-radius:.7rem}
+.heat-scale-description{margin:.2rem 0;font-size:.95rem}
+.heat-scale-key{display:flex;flex-wrap:wrap;gap:.35rem .85rem;margin:.35rem 0 0;padding:0;list-style:none}
+.heat-scale-key li{display:flex;align-items:center;gap:.3rem;font-size:.88rem}
+.heat-scale-chip{display:inline-block;min-width:.8rem;height:.8rem;border:1px solid #546a7e;border-radius:.15rem}
+.heat-scale-empty{border-style:dashed}
 </style>
 <a class="skip-to-main" href="#mainContent">Skip to main content</a>
 <header id="siteHeader"><div class="brand"><img class="brave-logo" src="brave-space-shield.webp" alt="Brave Space" width="550" height="376"><small class="brand-tagline">Safe space to speak up</small></div><div class="header-controls"><nav aria-label="Main navigation"><button type="button" id="studentTab" aria-pressed="true" aria-controls="studentView">Report a concern</button><button type="button" id="analysisTab" aria-pressed="false" aria-controls="analysisView">Analysis</button><button type="button" id="policyTab" aria-pressed="false" aria-controls="policyView">Policy changes</button><button type="button" id="alertsTab" aria-pressed="false" aria-controls="analysisPatterns">Alert Subscriptions</button></nav><label class="theme-control" for="siteTheme"><span>Theme</span><select id="siteTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
@@ -338,7 +345,7 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <section id="usView" aria-labelledby="usMapsHeading">
 <section class="card panel" id="usMapView"><h2 id="usMapsHeading" tabindex="-1">United States</h2>
 <p id="usMapGuide" class="muted">Choose a state on the map to zoom in.</p>
-<div id="usMaps"></div>
+<div id="usHeatScale" aria-label="Heat levels"></div><div id="usMaps"></div>
 <p class="muted">Darker colors mean higher report counts, not higher risk. Dashed areas have no data. City dots are approximate city centers, not incident locations. State boundaries: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2025.html" target="_blank" rel="noopener noreferrer">U.S. Census Bureau</a>.</p>
 <div id="usReport" aria-live="polite"></div><div id="usTrends" aria-live="polite"></div>
 </section>
@@ -697,29 +704,58 @@ function mapPathBounds(path){
  const l=Math.min(...x),t=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-t,pad=Math.max(3,.13*Math.max(w,h));
  return [l-pad,t-pad,w+2*pad,h+2*pad];
 }
+const drillCount=(counts,metric)=>metric<0?heatTotal(counts):counts[metric];
+const drillHeatLevel=(n,max)=>n===0?0:Math.min(4,Math.max(1,Math.ceil(n*4/max)));
+function drillHeatColor(palette,n,max){
+ if(n===null)return '#eef1f2';
+ if(n===0)return '#bdebd4';
+ return heatPalettes[palette][drillHeatLevel(n,max)];
+}
+function renderHeatScale(host,palette,max,area,level,cityCount,stateCount,values){
+ host.replaceChildren();
+ const regional=area!==US||level==='city';
+ add(host,'strong',regional?'City heat levels':'State heat levels');
+ if(stateCount!==null)add(host,'p',area+' total for the selected concern: '+stateCount+' '+(stateCount===1?'report':'reports')+'.','heat-scale-description');
+ const key=add(host,'ul','','heat-scale-key');
+ function entry(color,text,empty=false){
+  const li=add(key,'li',''),chip=add(li,'span','','heat-scale-chip');chip.style.background=color;
+  if(empty)chip.classList.add('heat-scale-empty');
+  chip.setAttribute('aria-hidden','true');add(li,'span',text);
+ }
+ entry('#eef1f2','No data',true);entry('#bdebd4','0 reports');
+ if(values.length&&Math.max(...values)>0)for(let k=1;k<=4;k++){
+  const lo=Math.floor((k-1)*max/4)+1,hi=Math.floor(k*max/4);
+  if(lo<=hi)entry(heatPalettes[palette][k],'Level '+k+' · '+(lo===hi?String(lo):lo+'–'+hi)+' reports');
+ }
+ if(regional&&!cityCount)add(host,'p','No city data to color for this selection.','heat-scale-description');
+}
 function paintMap(map,cities,area,chosen,level,mode,metric){
- const parent=$('usMaps');parent.replaceChildren();
+ const parent=$('usMaps'),legend=$('usHeatScale');parent.replaceChildren();legend.replaceChildren();
  if(!geo){add(parent,'p',geoPending?'Loading map…':'Map boundaries could not load. The report counts are still shown below.','muted');return}
- const label=metric<0?'All concerns':concernLabels[metric],countFor=counts=>metric<0?heatTotal(counts):counts[metric],palette=metric<0?4:metric;
+ const label=metric<0?'All concerns':concernLabels[metric],countFor=counts=>drillCount(counts,metric),palette=metric<0?4:metric;
  const zoomed=area!==US,shape=zoomed&&geo.states.find(([code,name])=>(regionByCode[code]||name)===area);
  const pin=chosen&&cityMapPoint(chosen,mode),vb=pin?[pin[0]-13,pin[1]-10,26,20]:shape?mapPathBounds(shape[2]):[0,0,645,528];
  const svg=svgEl('svg',{viewBox:vb.join(' '),class:'geo-map',role:'group','aria-label':label+' heat map for '+(chosen?chosen.city:area)});
- const max=Math.max(1,...[...map.values()].map(countFor));
+ const max=Math.max(1,...[...map.values()].map(countFor)),maxCity=Math.max(1,...cities.map(c=>countFor(c.counts)));
+ const regional=zoomed||level==='city',stateCount=zoomed&&map.has(area)?countFor(map.get(area)):null;
+ renderHeatScale(legend,palette,regional?maxCity:max,area,level,cities.length,stateCount,regional?cities.map(c=>countFor(c.counts)):[...map.values()].map(countFor));
  for(const [code,name,d] of geo.states){
   const state=regionByCode[code]||name,c=map.get(state),n=c?countFor(c):null;
   if(zoomed&&state!==area){svg.append(svgEl('path',{d,fill:'#eef1f2','aria-hidden':'true'}));continue}
-  if(!zoomed&&level!=='city')choicePath(svg,d,state+' · '+(n===null?'no data':n+' reports'),heatFill(palette,n,max),false,()=>drillState(state));
-  else svg.append(svgEl('path',{d,fill:heatFill(palette,n,max)||'#eef1f2','data-empty':n===null,'aria-hidden':'true'}));
+  if(!zoomed&&level!=='city')choicePath(svg,d,state+' · '+(n===null?'no data':n+' reports'),drillHeatColor(palette,n,max),false,()=>drillState(state));
+  else svg.append(svgEl('path',{d,fill:zoomed&&n!==null?'#e9edf6':drillHeatColor(palette,n,max),'data-empty':n===null,'aria-hidden':'true'}));
  }
  if(!zoomed&&!pin)for(const [code,b] of Object.entries(geo.insets))svg.append(svgEl('text',{x:b[0]+b[2]/2,y:b[1]+b[3]+17,'text-anchor':'middle'},code));
  if(zoomed||level==='city'){
-  const maxCity=Math.max(1,...cities.map(c=>countFor(c.counts))),scale=Math.max(.48,vb[2]/95);
+  const scale=Math.max(.48,vb[2]/95);
   for(const c of cities){
    const pt=cityMapPoint(c,mode);if(!pt)continue;
    const n=countFor(c.counts),active=chosen&&heatCityKey(c)===heatCityKey(chosen);
    // Keep marker sizes readable in the zoomed viewport.
-   const el=svgEl('circle',{cx:pt[0],cy:pt[1],r:scale*(.95+1.15*Math.sqrt(n/maxCity)),fill:heatFill(palette,n,maxCity),class:'city-map-dot',role:'button',tabindex:0,'aria-label':c.city+', '+c.state+' · '+n+' reports','aria-pressed':!!active});
-   el.append(svgEl('title',{},c.city+' · '+n+' reports'));el.onclick=()=>drillCity(c);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();drillCity(c)}};svg.append(el);
+   const rating=n?'Level '+drillHeatLevel(n,maxCity)+' of 4':'Zero reports',color=drillHeatColor(palette,n,maxCity),radius=scale*(.95+1.15*Math.sqrt(n/maxCity));
+   if(n)svg.append(svgEl('circle',{cx:pt[0],cy:pt[1],r:radius*1.65,fill:color,opacity:.22,'pointer-events':'none','aria-hidden':'true'}));
+   const el=svgEl('circle',{cx:pt[0],cy:pt[1],r:radius,fill:color,class:'city-map-dot',role:'button',tabindex:0,'aria-label':c.city+', '+c.state+' · '+n+' reports · '+rating,'aria-pressed':!!active});
+   el.append(svgEl('title',{},c.city+' · '+n+' reports · '+rating));el.onclick=()=>drillCity(c);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();drillCity(c)}};svg.append(el);
   }
  }
  parent.append(svg);
@@ -732,7 +768,7 @@ function paintUS(){
  const metric=concernLabels.indexOf($('usConcern').value),trend=$('usTrends');trend.replaceChildren();
  $('usAreaWrap').hidden=level==='country';$('usCityWrap').hidden=level!=='city';
  $('usBackCountry').hidden=level==='country';$('usBackState').hidden=level!=='city'||area===US;panel.replaceChildren();
- if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)||m>daysAgo(0).slice(0,7)){add(panel,'p','Choose a valid month.','muted');$('usMaps').replaceChildren();return}
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)||m>daysAgo(0).slice(0,7)){add(panel,'p','Choose a valid month.','muted');$('usMaps').replaceChildren();$('usHeatScale').replaceChildren();return}
  const cities=heatCities(db.rows,m,mode),map=heatStateTotals(cities);
  const scoped=cities.filter(c=>area===US||area===c.state).sort((a,b)=>a.city.localeCompare(b.city)||a.state.localeCompare(b.state));
  const picker=$('usCity'),before=picker.value;picker.replaceChildren();add(picker,'option','Choose a city').value='';
@@ -757,7 +793,8 @@ function paintUS(){
  barChart(panel,'Reports by concern',concernLabels.map((key,i)=>[key,totals[i]]));
  if((level==='state'||level==='city')&&!chosen&&scoped.length){
   const cityLinks=add(panel,'div','','actions');
-  for(const c of scoped){if(c.city==='City not available')continue;const b=add(cityLinks,'button',c.city+(area===US?', '+c.state:'')+' · '+heatTotal(c.counts),'secondary');b.type='button';b.onclick=()=>drillCity(c)}
+  const max=Math.max(1,...scoped.map(c=>drillCount(c.counts,metric)));
+  for(const c of scoped){if(c.city==='City not available')continue;const n=drillCount(c.counts,metric),rating=n?' · Level '+drillHeatLevel(n,max):'';const b=add(cityLinks,'button',c.city+(area===US?', '+c.state:'')+' · '+n+' reports'+rating,'secondary');b.type='button';b.onclick=()=>drillCity(c)}
  }
 }
 function renderMonthlyTrend(host,end,count,measure,caption){
