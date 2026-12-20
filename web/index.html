@@ -313,8 +313,6 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 #insightForm fieldset{min-width:0;border:1px solid #8295aa88;border-radius:.7rem;padding:.55rem .7rem}
 #insightForm input,#insightForm select{max-width:100%}
 #insightForm button[type="submit"]{justify-self:start}
-.insight-opt-in{display:flex;align-items:center;gap:.45rem}
-.insight-opt-in input{width:auto}
 .insight-fact{border-top:1px solid #8295aa66;margin-top:.5rem}
 
 .calm-guide{margin-top:1rem;border-color:#94b5d5}
@@ -478,13 +476,12 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <div class="card panel">
 <h2>Safety Insights</h2>
 <p>Ask about reports, compare two schools, or see what official policy sources say about school safety reforms.</p>
-<p class="muted">Report answers use the latest counts in this browser or labeled sample data. This app does not have a live school incident feed. AI uses only official public policy excerpts, never student reports.</p>
+<p class="muted">Report answers use the latest counts in this browser or labeled sample data. This app does not have a live school incident feed. Policy answers cite official public sources and do not use student reports.</p>
 <form id="insightForm">
 <label>Look at<select id="insightScope"><option value="current">Current dashboard area</option><option value="school">Compare two schools</option></select></label>
 <div id="insightSchools" hidden><div class="chart-grid"><fieldset><legend>School A</legend><label>State<select id="insightStatea"></select></label><label>School name<input type="search" id="insightNamea" maxlength="100" autocomplete="off"></label><label>Matching school<select id="insightSchoola" disabled><option>Choose a match</option></select></label><p id="insightSearchStatusa" class="muted" role="status">Search the school directory.</p></fieldset><fieldset><legend>School B</legend><label>State<select id="insightStateb"></select></label><label>School name<input type="search" id="insightNameb" maxlength="100" autocomplete="off"></label><label>Matching school<select id="insightSchoolb" disabled><option>Choose a match</option></select></label><p id="insightSearchStatusb" class="muted" role="status">Search the school directory.</p></fieldset></div><label>Report month<input type="month" id="insightMonth"></label></div>
 <div id="insightExamples" class="actions" aria-label="Suggested questions"></div>
 <label>Ask a question<input id="insightQuestion" type="text" maxlength="240" required autocomplete="off" placeholder="What policy changes were documented this year?"></label>
-<label class="insight-opt-in"><input type="checkbox" id="insightAI" checked> Use on-device AI for policy answers when available</label>
 <button class="primary" type="submit">Answer question</button>
 </form><p id="insightStatus" role="status"></p><div id="insightAnswer" aria-live="polite"></div>
 </div></section>
@@ -1742,20 +1739,7 @@ async function insightAsk(e){
  if(seq!==insightRun)return;
  const groups=targets.map(t=>insightPolicyGroup(t,intent,ref,locals));insightRenderPolicy(panel,groups,intent);
  status.textContent='Source-based answer from the published reference list. Not a live policy search.';
- if(!$('insightAI').checked)return;
- const model=window.LanguageModel, eligible=groups.map((g,i)=>({i,g})).filter(x=>x.g.facts.length);
- if(!model?.availability||!eligible.length){status.textContent='On-device AI is unavailable for this answer. Showing official sources where available.';return}
- try{
-  const ready=await model.availability(policyAIOptions);if(seq!==insightRun)return;
-  if(ready!=='available'){status.textContent='Chrome’s on-device AI isn’t ready here. Showing source-based results.';return}
-  status.textContent='On-device AI is selecting relevant public policy details…';
-  // Only reviewed public source snippets and a preset question enter the model.
-  const filtered=eligible.map(({g},i)=>({area:'Public source group '+(i+1),facts:g.facts}));
-  const matches=await modelPolicyPicks(filtered,policyCompareQuestions[intent],model);
-  if(seq!==insightRun)return;
-  const picked=[];eligible.forEach(({i},j)=>{picked[i]=matches[j]});
-  insightRenderPolicy(panel,groups,intent,picked);status.textContent='AI-selected details from official sources. No student reports or question text went to the model.';
- }catch{if(seq===insightRun)status.textContent='The AI couldn’t finish. The source-based answer is shown.'}
+
 }
 function setupInsights(){
  const overview=$('dashboardOverviewTab'),insights=$('safetyInsightsTab');
