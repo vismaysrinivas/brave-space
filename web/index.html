@@ -302,6 +302,20 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 .policy-timeline time{font-weight:760}
 .policy-extra{margin-top:.9rem}
 .policy-extra>summary{font-weight:700;cursor:pointer;margin-bottom:.55rem}
+
+#siteHeader #alertsTab{white-space:nowrap;font-size:clamp(.74rem,2.8vw,.96rem);padding-inline:.38rem}
+@media(min-width:760px){#siteHeader nav{grid-template-columns:repeat(3,minmax(max-content,1fr))}}
+#dashboardTabs button[aria-selected="true"]{background:#6341ac}
+[data-theme="dark"] #dashboardTabs{background:var(--night-surface);border-color:var(--night-edge)}
+[data-theme="dark"] #dashboardTabs button{color:var(--night-text)}
+[data-theme="dark"] #dashboardTabs button:hover:not([aria-selected="true"]){background:#303153}
+#insightForm{display:grid;gap:.7rem}
+#insightForm fieldset{min-width:0;border:1px solid #8295aa88;border-radius:.7rem;padding:.55rem .7rem}
+#insightForm input,#insightForm select{max-width:100%}
+#insightForm button[type="submit"]{justify-self:start}
+.insight-opt-in{display:flex;align-items:center;gap:.45rem}
+.insight-opt-in input{width:auto}
+.insight-fact{border-top:1px solid #8295aa66;margin-top:.5rem}
 </style>
 <a class="skip-to-main" href="#mainContent">Skip to main content</a>
 <header id="siteHeader"><div class="brand"><img class="brave-logo" src="brave-space-shield.webp" alt="Brave Space" width="550" height="376"><small class="brand-tagline">Safe space to speak up</small></div><div class="header-controls"><nav aria-label="Main navigation"><button type="button" id="studentTab" aria-pressed="true" aria-controls="studentView">Report a concern</button><button type="button" id="analysisTab" aria-pressed="false" aria-controls="analysisView">Safety Dashboard</button><button type="button" id="alertsTab" aria-pressed="false" aria-controls="analysisPatterns">Alert Subscriptions</button></nav><label class="theme-control" for="siteTheme"><span>Theme</span><select id="siteTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
@@ -333,6 +347,11 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <p class="report-foot">Saving a report doesn’t notify your school. For a real concern, tell a trusted adult.</p></section>
 <section id="analysisView" hidden>
 <div class="hero themed-hero"><div class="themed-copy"><h1 id="analysisHeading" tabindex="-1">Safety Dashboard</h1><p>Zoom in from the country to a state or city, or look up a school’s data.</p></div></div>
+<div id="dashboardTabs" class="analysis-tabs" role="tablist" aria-label="Safety Dashboard views">
+<button id="dashboardOverviewTab" type="button" role="tab" aria-selected="true" aria-controls="dashboardOverview">Overview</button>
+<button id="safetyInsightsTab" type="button" role="tab" aria-selected="false" aria-controls="safetyInsights" tabindex="-1">Safety Insights</button>
+</div>
+<div id="dashboardOverview" role="tabpanel" aria-labelledby="dashboardOverviewTab" tabindex="0">
 <section class="card panel" aria-label="Analysis filters">
 <div class="drill-picker">
 <div class="drill-intro">
@@ -427,6 +446,21 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <label class="report-location-check"><input type="checkbox" id="helperAI"> Use on-device AI if it’s ready in Chrome</label>
 <div class="actions"><button type="button" class="primary" id="helperExplain">Explain a policy</button><button type="button" class="secondary" id="helperCompare">Compare two states</button></div>
 <p id="helperStatus" role="status"></p><div id="helperAnswer"></div></section></details></details>
+</div>
+<section id="safetyInsights" role="tabpanel" aria-labelledby="safetyInsightsTab" tabindex="0" hidden>
+<div class="card panel">
+<h2>Safety Insights</h2>
+<p>Ask about reports, compare two schools, or see what official policy sources say about school safety reforms.</p>
+<p class="muted">Report answers use the latest counts in this browser or labeled sample data. This app does not have a live school incident feed. AI uses only official public policy excerpts, never student reports.</p>
+<form id="insightForm">
+<label>Look at<select id="insightScope"><option value="current">Current dashboard area</option><option value="school">Compare two schools</option></select></label>
+<div id="insightSchools" hidden><div class="chart-grid"><fieldset><legend>School A</legend><label>State<select id="insightStatea"></select></label><label>School name<input type="search" id="insightNamea" maxlength="100" autocomplete="off"></label><label>Matching school<select id="insightSchoola" disabled><option>Choose a match</option></select></label><p id="insightSearchStatusa" class="muted" role="status">Search the school directory.</p></fieldset><fieldset><legend>School B</legend><label>State<select id="insightStateb"></select></label><label>School name<input type="search" id="insightNameb" maxlength="100" autocomplete="off"></label><label>Matching school<select id="insightSchoolb" disabled><option>Choose a match</option></select></label><p id="insightSearchStatusb" class="muted" role="status">Search the school directory.</p></fieldset></div><label>Report month<input type="month" id="insightMonth"></label></div>
+<div id="insightExamples" class="actions" aria-label="Suggested questions"></div>
+<label>Ask a question<input id="insightQuestion" type="text" maxlength="240" required autocomplete="off" placeholder="What policy changes were documented this year?"></label>
+<label class="insight-opt-in"><input type="checkbox" id="insightAI" checked> Use on-device AI for policy answers when available</label>
+<button class="primary" type="submit">Answer question</button>
+</form><p id="insightStatus" role="status"></p><div id="insightAnswer" aria-live="polite"></div>
+</div></section>
 </section>
 <section id="analysisPatterns" aria-labelledby="analysisPatternsTitle" hidden>
 <div class="hero themed-hero"><div class="themed-copy"><h1 id="analysisPatternsTitle" tabindex="-1">Alert Subscriptions</h1><p>Set thresholds for repeat reports by area and concern.</p></div></div>
@@ -1001,6 +1035,7 @@ function paintPolicyTimeline(){
 }
 function policyLink(parent,label,url){const link=add(parent,'a',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';return link}
 function openPolicyTimeline(){
+ setInsightTab(false);
  const details=$('policyView');details.open=true;paintPolicyTimeline();openLocalPolicies();jumpToHeading('policyHeading');
 }
 function setupPolicy(){
@@ -1543,8 +1578,178 @@ function view(mode){
  if(email)drawEmail();
 }
 
+const insightExamples={
+ counts:'How many reports are there this month?',
+ compare:'Compare the two schools this month.',
+ trends:'Are reports trending up or down?',
+ changes:'What policy changes were documented in the last year?',
+ reforms:'What school safety reforms or supports are listed?'
+};
+const insightScopes={current:'Current dashboard area',school:'Compare two schools'};
+const insightPicks={a:null,b:null},insightRuns={a:0,b:0};
+let insightRun=0;
+function setInsightTab(show){
+ $('dashboardOverview').hidden=show;$('safetyInsights').hidden=!show;
+ for(const [id,active] of [['dashboardOverviewTab',!show],['safetyInsightsTab',show]]){$(id).setAttribute('aria-selected',String(active));$(id).tabIndex=active?0:-1}
+}
+function insightSchoolLabel(s){return s.name+' · '+s.city+', '+s.state}
+function insightDedupSchools(list){return [...new Map(list.map(c=>[c.key,c])).values()]}
+async function insightSearch(side){
+ const state=$('insightState'+side).value, input=$('insightName'+side), words=analysisBrowseNorm(input.value).split(' ').filter(Boolean), select=$('insightSchool'+side), status=$('insightSearchStatus'+side),run=++insightRuns[side];
+ insightPicks[side]=null; select.replaceChildren();add(select,'option','Choose a match').value='';select.disabled=true;
+ if(!state||!words.length){status.textContent='Choose a state and type a school name.';return}
+ status.textContent='Searching the school directory…';
+ try{
+  const raw=await analysisBrowseFetch('campuses/'+state+'.json');if(run!==insightRuns[side])return;
+  const installed=Object.entries(db.campuses||{}).filter(([,c])=>c.state===state).map(([key,c])=>({...c,key}));
+  const stock=raw.map(([id,name,city,,priv])=>({key:(priv?'private:':'public:')+id,name,city,state,district:priv?'':id.slice(0,7),type:priv?'Private':'Public'}));
+  const all=insightDedupSchools([...stock,...installed]).filter(c=>words.every(word=>analysisBrowseNorm(c.name+' '+c.city).includes(word))).sort((a,b)=>a.name.localeCompare(b.name));
+  const shown=new Map(all.slice(0,40).map(c=>[c.key,c]));
+  for(const c of shown.values())add(select,'option',insightSchoolLabel(c)+' · '+c.type).value=c.key;
+  select.disabled=!shown.size;status.textContent=all.length?(all.length>40?'Showing 40 matches. Keep typing to narrow them.':all.length+' '+(all.length===1?'match':'matches')+'.'):'No schools match that name.';
+  select.onchange=()=>{insightPicks[side]=shown.get(select.value)||null};
+ }catch{if(run===insightRuns[side])status.textContent='The school directory could not load.'}
+}
+function insightIntent(raw){
+ const q=analysisBrowseNorm(raw);
+ if(/\b(who reported|who was bullied|name of (the )?student|student names|safer|safest|most dangerous|risk rating|who did it|prove|caused)\b/.test(q))return 'unavailable';
+ if(/\b(polic\w*|reform\w*|legislation|law|laws|regulation|rules|support|safety plan|safety plans)\b/.test(q))return /\b(chang\w*|last year|recent|updated|new)\b/.test(q)?'changes':/\b(handle|handling|investigat\w*|reported|reporting)\b/.test(q)?'handling':'prevention';
+ if(/\b(trend\w*|last month|previous month|increase\w*|decreas\w*|month over month|up or down|going up|going down)\b/.test(q))return 'trend';
+ if(/\b(compar\w*|how many|report\w*|count\w*|bully\w*|vaping|drugs|bad touch)\b/.test(q))return 'counts';
+ return 'unknown';
+}
+function insightMetric(raw){
+ const q=analysisBrowseNorm(raw);
+ if(q.includes('bad touch')||q.includes('unsafe touch'))return 'Bad touch';
+ if(q.includes('bully'))return 'Bullying';
+ if(q.includes('vaping')||q.includes('drug'))return 'Drugs or vaping';
+ if(q.includes('restroom'))return 'Restroom cleanliness';
+ return $('usConcern').value||'';
+}
+function metricTotal(counts,metric){
+ if(!metric)return counts.reduce((a,b)=>a+b,0);
+ if(metric==='Drugs or vaping')return ['Drugs or vaping','Vaping','Drugs'].reduce((a,key)=>a+(counts[concernLabels.indexOf(key)]||0),0);
+ return counts[concernLabels.indexOf(metric)]||0;
+}
+function insightSchoolCount(school,month,metric){
+ const keys=new Set([school.key]);
+ if(school.district==='0614400'){const alias=[...fusdSchools].find(x=>analysisBrowseNorm(x)===analysisBrowseNorm(school.name));if(alias)keys.add(alias)}
+ const tally=emptyHeatCounts();
+ for(const r of db.rows){if(!r.sample&&r.day?.slice(0,7)===month&&keys.has(schoolOf(r)))tally[concernLabels.indexOf(category(r.kind))]++}
+ return metricTotal(tally,metric);
+}
+function insightDashboardTarget(raw){
+ const level=$('usLevel').value, area=level==='country'?US:$('usArea').value, mode=$('usSource').value;
+ const namedState=insightNamedStates(raw)[0];
+ if(level==='school'&&!namedState){
+  const k=$('analysisPlace').value;const c=campusFor(k);const selected=$('analysisPlace').selectedOptions[0];
+  if(k&&selected)return {school:{...(c||{}),key:k,name:c?.name||selected.textContent,city:c?.city||'',state:c?.state||$('analysisBrowseState').value},label:selected.textContent};
+ }
+ return {area:namedState||area,city:!namedState&&level==='city'?$('usCity').value:'',mode,label:namedState||(!namedState&&level==='city'&&$('usCity').value?$('usCity').selectedOptions[0]?.textContent:area)};
+}
+function insightTargetCount(target,month,metric){
+ if(target.school)return insightSchoolCount(target.school,month,metric);
+ const cityRows=heatCities(db.rows,month,target.mode).filter(c=>(target.area===US||c.state===target.area)&&(!target.city||heatCityKey(c)===target.city));
+ if(!cityRows.length&&target.mode==='sample')return null;
+ return cityRows.reduce((n,c)=>n+metricTotal(c.counts,metric),0);
+}
+function insightNamedStates(raw){
+ const q=' '+analysisBrowseNorm(raw)+' ';
+ return [...regions].sort((a,b)=>b.length-a.length).filter(s=>q.includes(' '+analysisBrowseNorm(s)+' ')).filter((s,i,all)=>!all.slice(0,i).some(a=>(' '+analysisBrowseNorm(a)+' ').includes(' '+analysisBrowseNorm(s)+' '))).slice(0,2);
+}
+function insightSchoolPolicyRecords(school,locals){
+ const roster={'public:360007702253':'ps59','public:360007702675':'ps198'};
+ const candidates=[roster[school.key],school.district==='0634590'?'sfusd':'',school.district?.startsWith('3600')&&['new york','manhattan','bronx','brooklyn','queens','staten island'].includes(analysisBrowseNorm(school.city))?'nycps':''];
+ return candidates.filter(key=>key&&Object.hasOwn(locals,key)).flatMap(key=>locals[key].rows.map(([when,scope,text,publisher,url],i)=>({id:key+i,text:when+' · '+text,scope:scope+' · existing reference',publisher,url})));
+}
+function insightPolicyGroup(target,focus,ref,locals){
+ const state=target.school?regionByCode[target.school.state]:target.area;
+ const direct=target.school&&focus!=='changes'?insightSchoolPolicyRecords(target.school,locals):[];
+ const library=state===US?policiesInWindow(recentPolicyEvents,'all').map((e,i)=>({id:'date'+i,text:formatPolicyDate(e.date)+' · '+e.place+' · '+e.description,scope:e.stage,publisher:e.publisher,url:e.url})):policyEvidence(state,focus,ref);
+ return {direct:direct.length, title:target.label||state||'School', state, facts:[...direct,...library]};
+}
+function insightRenderPolicy(host,groups,focus,picks){
+ host.replaceChildren();
+ for(const [i,g] of groups.entries()){
+  const card=add(host,'article','','entry');add(card,'h3',g.title);
+  if(g.state!==US&&g.title!==g.state&&!g.direct)add(card,'p','No school-specific change is verified here. Where available, the sources below provide state or district context.','muted');
+  if(!g.facts.length){add(card,'p',focus==='changes'?'No dated changes are listed for this location in the last 12 months. This is not proof none occurred.':'No relevant public source is listed for this location.','muted');continue}
+  const indexed=picks?.[i]?.map(id=>g.facts.find(f=>f.id===id)).filter(Boolean),facts=indexed?.length?indexed:g.facts.slice(0,5);
+  for(const f of facts){const line=add(card,'div','','insight-fact');add(line,'p',f.text);add(line,'small',f.scope+' · ');policyLink(line,f.publisher,f.url)}
+ }
+}
+async function insightAsk(e){
+ e?.preventDefault();const seq=++insightRun, panel=$('insightAnswer'), status=$('insightStatus'), raw=$('insightQuestion').value.trim(),intent=insightIntent(raw);
+ panel.replaceChildren();status.textContent='';
+ if(intent==='unavailable'){status.textContent='This tool cannot identify students or rank school safety from report counts. Ask about totals, trends, or documented policy changes.';return}
+ if(intent==='unknown'){status.textContent='Try asking about report counts, monthly trends, school comparisons, or public policy changes.';return}
+ const schools=$('insightScope').value==='school', named=insightNamedStates(raw);
+ let targets;
+ if(schools){
+  const {a,b}=insightPicks;
+  if(!a||!b||a.key===b.key){status.textContent='Choose two different schools first.';return}
+  targets=[a,b].map(school=>({school,label:insightSchoolLabel(school)}));
+ }else if(['changes','handling','prevention'].includes(intent)&&named.length){
+  targets=named.map(area=>({area,label:area}));
+ }else targets=[insightDashboardTarget(raw)];
+ if(intent==='counts'||intent==='trend'){
+  const current=daysAgo(0).slice(0,7), manual=raw.match(/\b\d{4}-(?:0[1-9]|1[0-2])\b/)?.[0],month=manual||(targets[0].school?$('insightMonth').value:$('usMonth').value)||current;
+  if(month>current){status.textContent='Choose a month that is not in the future.';return}
+  const metric=insightMetric(raw), [y,m]=month.split('-').map(Number), previous=dateKey(new Date(y,m-2,1)).slice(0,7);
+  status.textContent='Calculated from the selected dataset, without AI.';
+  const cards=add(panel,'div','','chart-grid');
+  for(const t of targets){
+   const card=add(cards,'article','','chart');add(card,'h3',t.label);
+   const n=insightTargetCount(t,month,metric), prior=insightTargetCount(t,previous,metric);
+   add(card,'p',(metric||'All concerns')+' · '+month+': '+(n===null?'no data':n+' '+(n===1?'report':'reports'))+'.');
+   if(intent==='trend'){
+    if(n!==null&&prior!==null)add(card,'p',prior+' in '+previous+' · '+(n===prior?'no change':(n>prior?'up ':'down ')+Math.abs(n-prior))+' from that month.');
+    renderMonthlyTrend(card,month,k=>insightTargetCount(t,k,metric),metric||'All concerns',t.mode==='sample'?'Fictional data only.':'From this browser only.');
+   }
+   add(card,'p',t.mode==='sample'?'Fictional sample data, not real incident counts.':'Only reports saved in this browser; not live school incident data.','muted');
+  }
+  add(panel,'p','Counts are reports, not verified incidents. A difference doesn’t show which school is safer or whether a policy worked.','muted');return;
+ }
+ status.textContent='Looking up the documented public sources…';
+ const [ref,locals]=await Promise.all([helperReference().catch(()=>({})),analysisBrowseFetch('local-policy-reference.json').catch(()=>({}))]);
+ if(seq!==insightRun)return;
+ const groups=targets.map(t=>insightPolicyGroup(t,intent,ref,locals));insightRenderPolicy(panel,groups,intent);
+ status.textContent='Source-based answer from the published reference list. Not a live policy search.';
+ if(!$('insightAI').checked)return;
+ const model=window.LanguageModel, eligible=groups.map((g,i)=>({i,g})).filter(x=>x.g.facts.length);
+ if(!model?.availability||!eligible.length){status.textContent='On-device AI is unavailable for this answer. Showing official sources where available.';return}
+ try{
+  const ready=await model.availability(policyAIOptions);if(seq!==insightRun)return;
+  if(ready!=='available'){status.textContent='Chrome’s on-device AI isn’t ready here. Showing source-based results.';return}
+  status.textContent='On-device AI is selecting relevant public policy details…';
+  // Only reviewed public source snippets and a preset question enter the model.
+  const filtered=eligible.map(({g},i)=>({area:'Public source group '+(i+1),facts:g.facts}));
+  const matches=await modelPolicyPicks(filtered,policyCompareQuestions[intent],model);
+  if(seq!==insightRun)return;
+  const picked=[];eligible.forEach(({i},j)=>{picked[i]=matches[j]});
+  insightRenderPolicy(panel,groups,intent,picked);status.textContent='AI-selected details from official sources. No student reports or question text went to the model.';
+ }catch{if(seq===insightRun)status.textContent='The AI couldn’t finish. The source-based answer is shown.'}
+}
+function setupInsights(){
+ const overview=$('dashboardOverviewTab'),insights=$('safetyInsightsTab');
+ overview.onclick=()=>setInsightTab(false);insights.onclick=()=>setInsightTab(true);
+ $('dashboardTabs').onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+  e.preventDefault();const go=e.key==='Home'?false:e.key==='End'?true:e.target===overview;setInsightTab(go);(go?insights:overview).focus()
+ }};
+ const scope=$('insightScope');scope.onchange=()=>{$('insightSchools').hidden=scope.value!=='school';if(scope.value==='school')$('insightQuestion').value=insightExamples.compare};
+ for(const side of ['a','b']){
+  const st=$('insightState'+side);for(const [key,label] of Object.entries(regionByCode).sort((a,b)=>a[1].localeCompare(b[1])))add(st,'option',label).value=key;
+  st.value='CA';st.onchange=()=>insightSearch(side);
+  let wait;const input=$('insightName'+side);input.oninput=()=>{++insightRuns[side];insightPicks[side]=null;clearTimeout(wait);wait=setTimeout(()=>insightSearch(side),180)};
+ }
+ $('insightMonth').value=daysAgo(0).slice(0,7);$('insightMonth').max=$('insightMonth').value;
+ for(const [key,text] of Object.entries(insightExamples)){const b=add($('insightExamples'),'button',key==='counts'?'Latest counts':key==='compare'?'Compare schools':key==='trends'?'Monthly trend':key==='changes'?'Policy changes':'School safety reforms','secondary');b.type='button';b.onclick=()=>{if(key==='compare'){scope.value='school';scope.onchange()}$('insightQuestion').value=text;$('insightQuestion').focus()}}
+ $('insightForm').onsubmit=insightAsk;
+ $('insightQuestion').oninput=()=>{++insightRun};
+}
+
 function dates(){const d=new Date();$('day').max=dateKey(d);$('day').value=dateKey(d);$('time').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
-setupUS();setupMonthlyHeatMap();setupSpecial();$('specialView').ontoggle=()=>{if($('specialView').open){loadSpecial();drawSpecial()}};setupPolicy();setupPolicyHelper();fillRoutes('0614400');$('previewMonthly').onclick=openMonthlyEmail;$('saveEmailPreview').onclick=saveEmailPreview;$('emailDistrict').onchange=()=>{emailDraftSchool=null;emailDraftMonth=null;$('previewSaved').textContent='';drawEmail()};fillSchools('staffSchool');fillSchools('monthlySchool');setupCampusSearch();$('reportMonth').value=daysAgo(0).slice(0,7);$('reportMonth').max=$('reportMonth').value;$('monthlySchool').onchange=paintMonthly;$('reportMonth').onchange=paintMonthly;$('downloadMonthly').onclick=downloadMonthly;$('staffSchool').onchange=paint;dates();
+setupUS();setupInsights();setupMonthlyHeatMap();setupSpecial();$('specialView').ontoggle=()=>{if($('specialView').open){loadSpecial();drawSpecial()}};setupPolicy();setupPolicyHelper();fillRoutes('0614400');$('previewMonthly').onclick=openMonthlyEmail;$('saveEmailPreview').onclick=saveEmailPreview;$('emailDistrict').onchange=()=>{emailDraftSchool=null;emailDraftMonth=null;$('previewSaved').textContent='';drawEmail()};fillSchools('staffSchool');fillSchools('monthlySchool');setupCampusSearch();$('reportMonth').value=daysAgo(0).slice(0,7);$('reportMonth').max=$('reportMonth').value;$('monthlySchool').onchange=paintMonthly;$('reportMonth').onchange=paintMonthly;$('downloadMonthly').onclick=downloadMonthly;$('staffSchool').onchange=paint;dates();
 $('studentTab').onclick=()=>goToView(false,'studentHeading');$('analysisTab').onclick=()=>goToView('analysis','analysisHeading');$('alertsTab').onclick=()=>goToView('alerts','analysisPatternsTitle');$('staffOpenPatterns').onclick=()=>openAnalysisPatterns('school',$('staffSchool').value);$('boardOpenPatterns').onclick=()=>openAnalysisPatterns('district','0614400');
 $('followFilter').onchange=()=>{$('followNotice').textContent='';paint()};
 $('staffSchool').addEventListener('change',()=>{$('followNotice').textContent=''});
