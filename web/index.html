@@ -316,6 +316,14 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 .insight-opt-in{display:flex;align-items:center;gap:.45rem}
 .insight-opt-in input{width:auto}
 .insight-fact{border-top:1px solid #8295aa66;margin-top:.5rem}
+
+.calm-guide{margin-top:1rem;border-color:#94b5d5}
+.calm-guide>summary{font-weight:830;cursor:pointer;min-height:2.5rem;padding:.45rem 0}
+.calm-guide .actions{margin:.55rem 0}
+.calm-guide button[aria-pressed="true"]{outline:2px solid #8c61c8;outline-offset:2px}
+#calmAnswer:not(:empty){border-left:3px solid #8c61c8;margin:.8rem 0;padding:.25rem .8rem}
+#calmAnswer h3{margin:.15rem 0}
+#calmAnswer blockquote{margin:.35rem 0;font-weight:670}
 </style>
 <a class="skip-to-main" href="#mainContent">Skip to main content</a>
 <header id="siteHeader"><div class="brand"><img class="brave-logo" src="brave-space-shield.webp" alt="Brave Space" width="550" height="376"><small class="brand-tagline">Safe space to speak up</small></div><div class="header-controls"><nav aria-label="Main navigation"><button type="button" id="studentTab" aria-pressed="true" aria-controls="studentView">Report a concern</button><button type="button" id="analysisTab" aria-pressed="false" aria-controls="analysisView">Safety Dashboard</button><button type="button" id="alertsTab" aria-pressed="false" aria-controls="analysisPatterns">Alert Subscriptions</button></nav><label class="theme-control" for="siteTheme"><span>Theme</span><select id="siteTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header>
@@ -343,7 +351,26 @@ html:not([data-theme="dark"]) .simple-report .place-picker .place-tile[data-camp
 <div class="report-submit"><fieldset id="incidentPlacePicker" class="place-picker"><legend>Where was it?</legend><div class="place-grid"><label class="place-tile" data-campus-tile="1"><input type="radio" name="incidentPlace" value="Playground" required><span class="place-icon" style="--tile-icon:#d5efe8" aria-hidden="true">🛝</span><span class="place-name">Playground</span></label><label class="place-tile" data-campus-tile="2"><input type="radio" name="incidentPlace" value="Restroom"><span class="place-icon" style="--tile-icon:#dce9ff" aria-hidden="true">🚻</span><span class="place-name">Restroom</span></label><label class="place-tile" data-campus-tile="3"><input type="radio" name="incidentPlace" value="Hallway"><span class="place-icon" style="--tile-icon:#e9e1ff" aria-hidden="true">🚪</span><span class="place-name">Hallway</span></label><label class="place-tile" data-campus-tile="4"><input type="radio" name="incidentPlace" value="Classroom"><span class="place-icon" style="--tile-icon:#fce9cb" aria-hidden="true">🧑‍🏫</span><span class="place-name">Classroom</span></label><label class="place-tile" data-campus-tile="5"><input type="radio" name="incidentPlace" value="Cafeteria"><span class="place-icon" style="--tile-icon:#fae2e8" aria-hidden="true">🍽️</span><span class="place-name">Cafeteria</span></label><label class="place-tile" data-campus-tile="6"><input type="radio" name="incidentPlace" value="Bus area"><span class="place-icon" style="--tile-icon:#d8eff3" aria-hidden="true">🚏</span><span class="place-name">Bus area</span></label><label class="place-tile" data-campus-tile="7"><input type="radio" name="incidentPlace" value="Other school area"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🏫</span><span class="place-name">Other school area</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="On a school bus"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🚌</span><span class="place-name">On a school bus</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Walking to or from school"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🚶</span><span class="place-name">Walking to or from school</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Field trip or off-campus event"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🗺️</span><span class="place-name">Field trip or off-campus event</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Off-campus after-school program"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">🎨</span><span class="place-name">Off-campus after-school program</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Online or in a group chat"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">💬</span><span class="place-name">Online or in a group chat</span></label><label class="place-tile"><input type="radio" name="incidentPlace" value="Other off-campus location"><span class="place-icon" style="--tile-icon:#e4edf7" aria-hidden="true">📍</span><span class="place-name">Other off-campus location</span></label></div></fieldset>
 <details id="simpleExtras"><summary>More details (optional)</summary><div class="fields"><label>Date<input id="day" type="date" required></label><label>Time<input id="time" type="time" required></label></div><label class="review-choice">Who should review this?<select id="reviewer" required><option value="">Choose a role</option><option>Principal</option><option>Teacher</option><option>Counselor</option><option>Yard-duty staff</option><option>Facilities staff</option><option>FUSD Board (pattern summary)</option><option>Not sure</option></select><small>Board view shows totals only, not individual reports.</small></label></details>
 <button class="primary" type="submit">Save report</button>
-<div id="receipt" role="status" aria-live="polite" aria-atomic="true"></div></div></form></div>
+<div id="receipt" role="status" aria-live="polite" aria-atomic="true"></div>
+<button type="button" id="calmFromReceipt" class="secondary" hidden>Calm &amp; get help</button></div></form></div>
+
+<details class="card panel calm-guide" id="calmGuide">
+<summary id="calmSummary">Calm &amp; get help</summary>
+<p class="muted">This is a short support guide, not a counselor or emergency service. It does not read your report, save your answers, or contact anyone.</p>
+<p><strong>What would help right now?</strong></p>
+<div class="actions" id="calmChoices" role="group" aria-label="Choose the support you want">
+<button type="button" class="primary" data-calm="now" aria-pressed="false">I need help right now</button>
+<button type="button" class="secondary" data-calm="ground" aria-pressed="false">I feel safe but shaken</button>
+<button type="button" class="secondary" data-calm="tell" aria-pressed="false">Help me tell an adult</button>
+</div>
+<div id="calmAnswer" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="calmAIControls" hidden>
+<p class="muted">If you’re somewhere safe, supported Chrome browsers can use on-device AI to pick from two built-in exercises. Nothing from your report is used.</p>
+<button type="button" id="calmAI" class="secondary">Let on-device AI pick an exercise</button>
+<p id="calmAIStatus" role="status"></p>
+<a href="https://oxfordhealth.nhs.uk/camhs/self-care/sleep/relaxation/ground-yourself/" target="_blank" rel="noopener noreferrer">About grounding exercises</a>
+</div>
+</details>
 <p class="report-foot">Saving a report doesn’t notify your school. For a real concern, tell a trusted adult.</p></section>
 <section id="analysisView" hidden>
 <div class="hero themed-hero"><div class="themed-copy"><h1 id="analysisHeading" tabindex="-1">Safety Dashboard</h1><p>Zoom in from the country to a state or city, or look up a school’s data.</p></div></div>
@@ -1748,8 +1775,62 @@ function setupInsights(){
  $('insightQuestion').oninput=()=>{++insightRun};
 }
 
+const calmingCards={
+ notice:{title:'Notice what’s around you',steps:['If you’re somewhere safe, look around and name three things you can see.','Notice two things you can feel, like your feet touching the floor.','Listen for one sound. Take your time; you can stop if it doesn’t feel helpful.']},
+ steady:{title:'Find a steady spot',steps:['Sit or stand somewhere you feel comfortable.','Notice your feet on the ground or your back against a chair.','Let yourself breathe normally and notice one thing near you. There’s no need to take a deep breath.']}
+};
+let calmTurn=0;
+function paintCalmingCard(host,id){
+ const guide=calmingCards[id];host.replaceChildren();add(host,'h3',guide.title);
+ const list=add(host,'ol','');for(const step of guide.steps)add(list,'li',step);
+ add(host,'p','You can tell a trusted adult even if you aren’t ready to explain what happened.','muted');
+}
+function showCalmChoice(choice){
+ ++calmTurn;
+ const target=$('calmAnswer');target.replaceChildren();$('calmAIStatus').textContent='';
+ $('calmAIControls').hidden=choice!=='ground';
+ for(const button of $('calmChoices').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.calm===choice));
+ if(choice==='now'){
+  add(target,'h3','Get help now');
+  add(target,'p','If you can, go to a nearby trusted adult right away. Say “I don’t feel safe. I need help now.” You don’t need to finish this report first.');
+  add(target,'p','If you’re in immediate danger or need emergency help in the U.S., call 911.');
+  policyLink(target,'When to call 911','https://www.911.gov/calling-911/');
+ }else if(choice==='tell'){
+  add(target,'h3','You can start with one sentence');
+  add(target,'blockquote','“Something happened and I need help. Can we talk somewhere private?”');
+  add(target,'p','Try a teacher, counselor, parent, or another adult you trust. If the first person doesn’t help, tell another trusted adult.');
+  policyLink(target,'How to start a conversation with a trusted adult','https://www.stopbullying.gov/resources/how-to-talk-about-bullying');
+ }else if(choice==='ground')paintCalmingCard(target,'notice');
+}
+async function chooseCalmExercise(){
+ // No report, typed text, or safety response enters the model. It chooses a fixed exercise ID only.
+ const run=++calmTurn,model=window.LanguageModel,status=$('calmAIStatus');
+ if(!model?.availability){status.textContent='On-device AI isn’t available here. You can use the exercise above.';return}
+ let session;
+ try{
+  const available=await model.availability();if(run!==calmTurn)return;
+  if(available!=='available'){status.textContent='On-device AI isn’t ready here. You can use the exercise above.';return}
+  status.textContent='Choosing from the built-in exercises…';
+  session=await model.create();if(run!==calmTurn)return;
+  const result=await session.prompt('Select one of these two short optional grounding exercises. Return only a valid choice: notice (name nearby sights, sensations, and a sound), or steady (notice contact with the floor or chair).',{responseConstraint:{type:'object',properties:{exercise:{type:'string',enum:['notice','steady']}},required:['exercise'],additionalProperties:false}});
+  if(run!==calmTurn)return;
+  const {exercise}=JSON.parse(result);if(!Object.hasOwn(calmingCards,exercise))throw Error('Unexpected exercise');
+  paintCalmingCard($('calmAnswer'),exercise);status.textContent='On-device AI selected a built-in exercise. It didn’t read your report.';
+ }catch{if(run===calmTurn)status.textContent='AI couldn’t choose an exercise. You can still use the one above.'}
+ finally{session?.destroy?.()}
+}
+function setupCalmGuide(){
+ $('calmChoices').onclick=e=>{const choice=e.target.closest('[data-calm]')?.dataset.calm;if(choice)showCalmChoice(choice)};
+ $('calmAI').onclick=chooseCalmExercise;
+ $('calmFromReceipt').onclick=()=>{const guide=$('calmGuide');guide.open=true;$('calmSummary').focus();};
+ $('calmGuide').ontoggle=()=>{if(!$('calmGuide').open){
+  ++calmTurn;$('calmAnswer').replaceChildren();$('calmAIStatus').textContent='';$('calmAIControls').hidden=true;
+  for(const b of $('calmChoices').querySelectorAll('button'))b.setAttribute('aria-pressed','false');
+ }};
+}
+
 function dates(){const d=new Date();$('day').max=dateKey(d);$('day').value=dateKey(d);$('time').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
-setupUS();setupInsights();setupMonthlyHeatMap();setupSpecial();$('specialView').ontoggle=()=>{if($('specialView').open){loadSpecial();drawSpecial()}};setupPolicy();setupPolicyHelper();fillRoutes('0614400');$('previewMonthly').onclick=openMonthlyEmail;$('saveEmailPreview').onclick=saveEmailPreview;$('emailDistrict').onchange=()=>{emailDraftSchool=null;emailDraftMonth=null;$('previewSaved').textContent='';drawEmail()};fillSchools('staffSchool');fillSchools('monthlySchool');setupCampusSearch();$('reportMonth').value=daysAgo(0).slice(0,7);$('reportMonth').max=$('reportMonth').value;$('monthlySchool').onchange=paintMonthly;$('reportMonth').onchange=paintMonthly;$('downloadMonthly').onclick=downloadMonthly;$('staffSchool').onchange=paint;dates();
+setupUS();setupInsights();setupCalmGuide();setupMonthlyHeatMap();setupSpecial();$('specialView').ontoggle=()=>{if($('specialView').open){loadSpecial();drawSpecial()}};setupPolicy();setupPolicyHelper();fillRoutes('0614400');$('previewMonthly').onclick=openMonthlyEmail;$('saveEmailPreview').onclick=saveEmailPreview;$('emailDistrict').onchange=()=>{emailDraftSchool=null;emailDraftMonth=null;$('previewSaved').textContent='';drawEmail()};fillSchools('staffSchool');fillSchools('monthlySchool');setupCampusSearch();$('reportMonth').value=daysAgo(0).slice(0,7);$('reportMonth').max=$('reportMonth').value;$('monthlySchool').onchange=paintMonthly;$('reportMonth').onchange=paintMonthly;$('downloadMonthly').onclick=downloadMonthly;$('staffSchool').onchange=paint;dates();
 $('studentTab').onclick=()=>goToView(false,'studentHeading');$('analysisTab').onclick=()=>goToView('analysis','analysisHeading');$('alertsTab').onclick=()=>goToView('alerts','analysisPatternsTitle');$('staffOpenPatterns').onclick=()=>openAnalysisPatterns('school',$('staffSchool').value);$('boardOpenPatterns').onclick=()=>openAnalysisPatterns('district','0614400');
 $('followFilter').onchange=()=>{$('followNotice').textContent='';paint()};
 $('staffSchool').addEventListener('change',()=>{$('followNotice').textContent=''});
@@ -1878,5 +1959,5 @@ if(!['Principal','Teacher','Counselor','Yard-duty staff','Facilities staff','FUS
 if(!byLocation&&!allowedSchools.has(r.school)){reportNotice('Choose a school or use your location.','warning');if($('simpleSchoolPicker').hidden)$('simpleSchool').click();else $('campusState').focus();return}const now=new Date(),when=new Date(r.day+'T'+r.time);
 if(!r.place||!['I saw drugs','I saw vaping','I saw drugs or vaping','I saw bullying','I was bullied','Bad touch'].includes(r.kind)||!Number.isFinite(when.getTime())||when>now){reportNotice('Choose a valid incident date and time that is not in the future.','warning',true);return}
 if(db.rows.some(o=>schoolOf(o)===r.school&&o.day===r.day&&o.time===r.time&&o.place===r.place&&o.kind===r.kind&&(o.city||'')===(r.city||''))){reportNotice('That report was already saved. No duplicate added.','info',true);return}
-r.receivedAt=Date.now();db.rows.push(r);$('staffSchool').value=r.school;if(!byLocation)$('monthlySchool').value=r.school;const persisted=save();const placeChosen=document.querySelector('input[name=incidentPlace]:checked');if(placeChosen)placeChosen.checked=false;const chosen=document.querySelector('input[name=kind]:checked');if(chosen)chosen.checked=false;syncConcernHelp();if(byLocation){$('classicGeo').checked=false;$('classicGeo').onchange();}paint();reportNotice(persisted?'✓ Report saved on this device. Your school was not notified.':'Report kept for this session only. Browser storage is unavailable. Your school was not notified.',persisted?'success':'warning',true)};
+r.receivedAt=Date.now();db.rows.push(r);$('staffSchool').value=r.school;if(!byLocation)$('monthlySchool').value=r.school;const persisted=save();const placeChosen=document.querySelector('input[name=incidentPlace]:checked');if(placeChosen)placeChosen.checked=false;const chosen=document.querySelector('input[name=kind]:checked');if(chosen)chosen.checked=false;syncConcernHelp();if(byLocation){$('classicGeo').checked=false;$('classicGeo').onchange();}paint();$('calmFromReceipt').hidden=false;reportNotice(persisted?'✓ Report saved on this device. Your school was not notified.':'Report kept for this session only. Browser storage is unavailable. Your school was not notified.',persisted?'success':'warning',true)};
 </script></html>
